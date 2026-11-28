@@ -4,88 +4,85 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
 <link rel="stylesheet" href="../brand/colors/palette.css">
 <style>
-@page{size:Letter;margin:0}
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--font-body);color:var(--purple);font-size:12px;line-height:1.35}
+body{margin:0;width:760px;background:#fff;font-family:var(--font-body);color:var(--purple);font-size:21px;line-height:1.4}
 h1,h2{font-family:var(--font-heading);font-weight:400;margin:0}
-html,body{height:auto}header{background:var(--purple-logo);color:#fff;padding:14px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}
-header img{height:72px;display:block}
-header .t{text-align:right}
-header h1{font-size:30px}
-header p{margin:4px 0 0;color:var(--gold-light);font-size:12px}
-main{padding:14px 40px 4px}
-h2{font-size:16px;margin:11px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--gold)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
-.grid b{display:block;font-size:10.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
-table{width:100%;border-collapse:collapse}
-th,td{padding:4px 8px;text-align:left;border-bottom:1px solid var(--border)}
-th{background:var(--purple-light);font-weight:600}
-td.r,th.r{text-align:right}
-.total td{font-weight:600;background:var(--purple-light)}
-ul{margin:0;padding-left:18px}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff}
-.card p{margin:2px 0}
-.big{background:var(--purple);color:#fff;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;margin:6px 0}
-.big span:last-child{color:var(--gold-light);font-weight:600}
-.note{color:var(--muted);font-size:11px;margin-top:8px}
-footer{background:var(--purple-logo);color:#fff;padding:12px 40px;display:flex;justify-content:space-between;font-size:12px;border-top:4px solid var(--gold);margin-top:8px}
-footer b{color:var(--gold-light)}
+header{background:var(--purple-logo);color:#fff;padding:36px 44px 30px;text-align:center;border-bottom:6px solid var(--gold)}
+header img{height:130px;display:block;margin:0 auto 14px}
+header h1{font-size:40px}
+header p{margin:6px 0 0;color:var(--gold-light);font-size:20px}
+main{padding:10px 44px 20px}
+section{margin-top:30px}
+h2{font-size:30px;padding-bottom:8px;border-bottom:3px solid var(--gold);margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--border)}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:600;text-align:right}
+.row.total{background:var(--purple-light);padding:14px 16px;border:0;border-radius:12px;margin-top:10px;font-size:24px}
+.row.total span:first-child{color:var(--purple);font-weight:600}
+ul{margin:0;padding:0;list-style:none}
+li{padding:9px 0 9px 36px;position:relative;border-bottom:1px solid var(--border)}
+li::before{content:"";position:absolute;left:6px;top:17px;width:12px;height:12px;background:var(--gold);border-radius:50%}
+.big{background:var(--purple);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.big small{display:block;color:var(--gold-light);font-size:19px}
+.big b{display:block;font-size:38px;font-weight:600;margin-top:2px}
+.card{border:2px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card p{margin:3px 0}
+.note{background:var(--purple-light);border-radius:12px;padding:14px 18px;font-size:19px}
+footer{background:var(--purple-logo);color:#fff;padding:26px 44px;text-align:center;border-top:6px solid var(--gold);margin-top:14px}
+footer b{color:var(--gold-light);font-weight:600}
 </style></head><body>
 <header>
   <img src="../brand/logos/logo77.jpeg" alt="77Rentals">
-  <div class="t"><h1>Cotización de hospedaje</h1><p>77rentals.com</p></div>
+  <h1>Cotización de hospedaje</h1>
+  <p>Para Aida Ordóñez</p>
 </header>
 <main>
-<h2>Datos de la reserva</h2>
-<div class="grid">
-  <div><b>Cliente</b>Aida Ordóñez</div>
-  <div><b>Ciudad y sector</b>Cartagena, Laguito</div>
-  <div><b>Edificio</b>Conquistador, pisos 17, 11 y 10</div>
-  <div><b>Huéspedes</b>15 personas</div>
-  <div><b>Check in</b>25 de enero de 2027, 3:00 pm</div>
-  <div><b>Check out</b>29 de enero de 2027, 11:30 am</div>
-</div>
+<section><h2>Tu reserva</h2>
+  <div class="row"><span>Ciudad</span><span>Cartagena</span></div>
+  <div class="row"><span>Sector</span><span>Laguito</span></div>
+  <div class="row"><span>Edificio</span><span>Conquistador, pisos 17, 11 y 10</span></div>
+  <div class="row"><span>Check in</span><span>25 de enero de 2027, 3:00 pm</span></div>
+  <div class="row"><span>Check out</span><span>29 de enero de 2027, 11:30 am</span></div>
+  <div class="row"><span>Huéspedes</span><span>15 personas</span></div>
+</section>
 
-<h2>Alojamiento</h2>
-<table>
-<tr><th>Unidad</th><th class="r">Cantidad</th><th class="r">Capacidad</th></tr>
-<tr><td>Apartamento</td><td class="r">2</td><td class="r">6 personas cada uno</td></tr>
-<tr><td>Estudio</td><td class="r">1</td><td class="r">3 personas</td></tr>
-<tr class="total"><td>Total</td><td class="r">3 unidades</td><td class="r">15 personas</td></tr>
-</table>
+<section><h2>Alojamiento</h2>
+  <div class="row"><span>2 apartamentos</span><span>6 personas cada uno</span></div>
+  <div class="row"><span>1 estudio</span><span>3 personas</span></div>
+</section>
 
-<h2>Valor</h2>
-<table>
-<tr><td>Total por noche (las 3 unidades)</td><td class="r">$990.000</td></tr>
-<tr><td>Noches (25 al 29 de enero)</td><td class="r">4</td></tr>
-<tr class="total"><td>Total del hospedaje</td><td class="r">$3.960.000 COP</td></tr>
-</table>
+<section><h2>Valor</h2>
+  <div class="row"><span>Total por noche</span><span>$990.000</span></div>
+  <div class="row"><span>Noches</span><span>4</span></div>
+  <div class="row total"><span>Total hospedaje</span><span>$3.960.000</span></div>
+</section>
 
-<h2>Incluye</h2>
-<ul>
-<li>1 aseo de check out</li>
-<li>Toalla de uso exclusivo para cada huésped en los apartamentos</li>
-<li>Jabón de manos</li>
-<li>Jabón de loza</li>
-<li>Esponja de loza</li>
-</ul>
+<section><h2>Incluye</h2>
+  <ul>
+  <li>1 aseo de check out</li>
+  <li>Toalla de uso exclusivo para cada huésped en los apartamentos</li>
+  <li>Jabón de manos</li>
+  <li>Jabón de loza</li>
+  <li>Esponja de loza</li>
+  </ul>
+</section>
 
-<h2>Forma de pago</h2>
-<div class="big"><span>20% de anticipo para reservar</span><span>$792.000</span></div>
-<div class="big"><span>80% al momento de entregarles el hospedaje</span><span>$3.168.000</span></div>
+<section><h2>Forma de pago</h2>
+  <div class="big"><small>20% de anticipo para reservar</small><b>$792.000</b></div>
+  <div class="big"><small>80% al momento de entregarles el hospedaje</small><b>$3.168.000</b></div>
+</section>
 
-<h2>Datos para pago</h2>
-<div class="pay">
-<div class="card"><p><b>Claudia Moreno Velosa</b></p>
-<p>Bancolombia, cuenta de ahorros: 20444432854</p>
-<p>Nequi: 304 673 6241</p>
-<p>Davivienda, ahorros: 488 446 486 604</p>
-<p>Llave Bancolombia: @claudia8523</p></div>
-<div class="card"><p><b>Roberto Carlos Ruiz Gómez</b></p>
-<p>BBVA, cuenta de ahorros: 0142274059</p></div>
-</div>
-<p class="note">Si necesitas el link para pagar con tarjeta de crédito, avísanos. El pago por ese medio tiene un recargo del 7%.</p>
+<section><h2>Datos para pago</h2>
+  <div class="card"><h3>Claudia Moreno Velosa</h3>
+    <p>Bancolombia, ahorros: <b>20444432854</b></p>
+    <p>Nequi: <b>304 673 6241</b></p>
+    <p>Davivienda, ahorros: <b>488 446 486 604</b></p>
+    <p>Llave Bancolombia: <b>@claudia8523</b></p></div>
+  <div class="card"><h3>Roberto Carlos Ruiz Gómez</h3>
+    <p>BBVA, ahorros: <b>0142274059</b></p></div>
+  <div class="note">Si necesitas el link para pagar con tarjeta de crédito, avísanos. Ese medio tiene un recargo del 7%.</div>
+</section>
 </main>
-<footer><span>Tu anfitriona: <b>Claudia Moreno</b></span><span>WhatsApp: <b>+57 304 673 6241</b> (wa.me/573046736241)</span></footer>
+<footer>Tu anfitriona: <b>Claudia Moreno</b><br>WhatsApp <b>+57 304 673 6241</b></footer>
 </body></html>
