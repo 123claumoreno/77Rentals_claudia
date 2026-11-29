@@ -29,7 +29,7 @@
   header img { height: 24mm; display: block; margin: 0 auto; }
   .stripe { height: 3mm; margin-top: 4mm; background: repeating-linear-gradient(90deg, var(--pink) 0 14mm, var(--orange) 14mm 28mm, var(--gold) 28mm 42mm, var(--lime) 42mm 56mm, var(--teal) 56mm 70mm, var(--sky) 70mm 84mm); }
 
-  .hero { text-align: center; padding: 7mm 12mm 3mm; }
+  .hero { text-align: center; padding: 5mm 12mm 2mm; }
   .tag { display: inline-block; font-family: var(--font-punch); letter-spacing: .12em; font-size: 20pt; background: var(--lime); color: var(--purple-dark); padding: 1mm 6mm; border-radius: 2mm; transform: rotate(-3deg); }
   h1 { font-family: var(--font-fun); font-weight: 700; font-size: 41pt; line-height: 1.0; margin-top: 4mm; text-transform: uppercase; letter-spacing: .01em; }
   h1 .a { color: var(--gold-light); }
@@ -37,13 +37,13 @@
   .script { font-family: var(--font-script); font-size: 26pt; color: var(--teal); margin-top: 1mm; transform: rotate(-2deg); display: inline-block; }
   .cities { margin-top: 2mm; font-size: 11.5pt; font-weight: 600; letter-spacing: .08em; color: var(--gold-light); }
 
-  ol { list-style: none; display: flex; flex-direction: column; gap: 4mm; padding: 4mm 14mm 0; flex: 1; justify-content: center; }
-  li { display: grid; grid-template-columns: 22mm 1fr; gap: 5mm; align-items: center; border-radius: 5mm; padding: 4mm 6mm 4mm 4mm; color: var(--purple-dark); box-shadow: 1.6mm 1.6mm 0 rgba(0,0,0,.28); }
+  ol { list-style: none; display: flex; flex-direction: column; gap: 3mm; padding: 2mm 14mm 0; flex: 1; justify-content: center; }
+  li { display: grid; grid-template-columns: 19mm 1fr; gap: 5mm; align-items: center; border-radius: 5mm; padding: 3mm 6mm 3mm 4mm; color: var(--purple-dark); box-shadow: 1.6mm 1.6mm 0 rgba(0,0,0,.28); }
   li:nth-child(1) { background: var(--gold-light); transform: rotate(-.8deg); }
   li:nth-child(2) { background: var(--teal); transform: rotate(.7deg); }
   li:nth-child(3) { background: var(--white); transform: rotate(-.6deg); }
   li:nth-child(4) { background: var(--orange); transform: rotate(.8deg); }
-  .num { width: 20mm; height: 20mm; border-radius: 50%; background: var(--purple); color: var(--white); font-family: var(--font-punch); font-size: 34pt; display: flex; align-items: center; justify-content: center; border: 1.2mm solid var(--pink); padding-top: 1mm; }
+  .num { width: 17mm; height: 17mm; border-radius: 50%; background: var(--purple); color: var(--white); font-family: var(--font-punch); font-size: 34pt; display: flex; align-items: center; justify-content: center; border: 1.2mm solid var(--pink); padding-top: 1mm; }
   li:nth-child(2) .num { border-color: var(--lime); }
   li:nth-child(3) .num { border-color: var(--gold); }
   li:nth-child(4) .num { border-color: var(--gold-light); }
@@ -52,7 +52,9 @@
   .step-text b { font-weight: 600; }
   .pill { display: inline-block; background: var(--purple); color: var(--white); font-family: var(--font-punch); letter-spacing: .06em; font-size: 14pt; padding: .2mm 3mm; border-radius: 2mm; transform: rotate(-2deg); }
 
-  footer { margin-top: 4mm; background: var(--purple-logo); border-top: 1.4mm solid var(--gold); padding: 6mm 14mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
+  .promo { margin: 4mm 14mm 0; background: var(--pink); color: var(--white); text-align: center; font-family: var(--font-punch); letter-spacing: .06em; font-size: 17pt; padding: 2.2mm 4mm 1.6mm; border-radius: 3mm; transform: rotate(-.8deg); box-shadow: 1.6mm 1.6mm 0 rgba(0,0,0,.28); }
+  .promo b { color: var(--lime); font-weight: 400; }
+  footer { margin-top: 4mm; padding-top: 5mm !important; padding-bottom: 5mm !important; background: var(--purple-logo); border-top: 1.4mm solid var(--gold); padding: 6mm 14mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
   .host-small { font-family: var(--font-script); font-size: 15pt; color: var(--pink); }
   .host-name { font-family: var(--font-heading); font-size: 25pt; line-height: 1.1; margin-top: .5mm; }
   .contact { margin-top: 2.5mm; font-size: 12.5pt; line-height: 1.55; }
@@ -74,14 +76,14 @@
 
   <div class="hero">
     <div class="tag">BLACK FRIDAY</div>
-    <h1><span class="a">Tiquetes baratos</span><br>en <span class="b">4 pasos</span></h1>
-    <div class="script">¡Viaja este fin de semana!</div>
-    <div class="cities">CARTAGENA · SANTA MARTA · BOGOTÁ</div>
+    <h1><span class="a">Arma tu viaje</span><br>en <span class="b">4 pasos</span></h1>
+    <div class="script">¡Vuelo + hospedaje!</div>
+    <div class="cities">HOSPEDAJE EN CARTAGENA · SANTA MARTA · BOGOTÁ</div>
   </div>
 
   <ol>
     <li><div class="num">1</div><div>
-      <div class="step-title">Entra a Skyscanner</div>
+      <div class="step-title">Busca tu vuelo en Skyscanner</div>
       <div class="step-text">Compara los precios de los vuelos <b>según las fechas que necesites</b>.</div>
     </div></li>
     <li><div class="num">2</div><div>
@@ -89,7 +91,7 @@
       <div class="step-text">Entra directo a la <b>aerolínea con los mejores precios</b> para las fechas que necesitas.</div>
     </div></li>
     <li><div class="num">3</div><div>
-      <div class="step-title">¿Ya compraste tus tiquetes? Escríbenos</div>
+      <div class="step-title">Escríbenos y reserva tu hospedaje</div>
       <div class="step-text">Envíanos <b>ciudad, fechas y número de personas</b> y te enviamos la mejor opción.</div>
     </div></li>
     <li><div class="num">4</div><div>
@@ -97,6 +99,8 @@
       <div class="step-text">El saldo lo pagas al momento de la entrega del apartamento.</div>
     </div></li>
   </ol>
+
+  <div class="promo">PREGUNTA POR LOS <b>DESCUENTOS DE ESTE FIN DE SEMANA</b></div>
 
   <footer>
     <div>
