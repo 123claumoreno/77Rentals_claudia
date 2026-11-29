@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ironman Cartagena 77Rentals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<style>
+  :root { --purple:#341D63; --purple-dark:#251547; --purple-logo:#3B2055; --purple-light:#F1EEF6; --gold:#CBA54D; --gold-light:#E0C585; --white:#fff; --muted:#6F677E;
+    --font-heading:'Fraunces',Georgia,serif; --font-body:'General Sans',system-ui,sans-serif; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--white); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--purple-dark), var(--purple)); }
+  header { background: var(--purple-logo); text-align: center; padding: 6mm 0 5mm; border-bottom: .5mm solid var(--gold); }
+  header img { height: 25mm; display: block; margin: 0 auto; }
+  .hero { text-align: center; padding: 11mm 18mm 6mm; }
+  .kicker { font-size: 10.5pt; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-light); }
+  h1 { font-family: var(--font-heading); font-weight: 400; font-size: 40pt; line-height: 1.08; margin-top: 4mm; }
+  h1 em { color: var(--gold-light); font-style: italic; }
+  .rule { width: 26mm; height: .8mm; background: var(--gold); margin: 6mm auto 0; }
+  .lead { margin: 6mm auto 0; max-width: 150mm; font-size: 14pt; line-height: 1.45; color: var(--purple-light); }
+  ol { list-style: none; flex: 1; padding: 4mm 22mm 0; display: flex; flex-direction: column; justify-content: center; }
+  li { display: grid; grid-template-columns: 24mm 1fr; align-items: center; column-gap: 7mm; padding: 5.5mm 0; border-top: .3mm solid rgba(203,165,77,.55); }
+  li:last-child { border-bottom: .3mm solid rgba(203,165,77,.55); }
+  .num { font-family: var(--font-heading); font-size: 44pt; line-height: 1; color: var(--gold); text-align: center; }
+  .t { font-family: var(--font-heading); font-size: 19pt; line-height: 1.2; }
+  .d { font-size: 12pt; line-height: 1.45; margin-top: 1.6mm; color: var(--purple-light); }
+  .d b { color: var(--gold-light); font-weight: 600; }
+  .thanks { text-align: center; margin: 6mm 22mm 0; font-family: var(--font-heading); font-style: italic; font-size: 15pt; color: var(--gold-light); }
+  footer { background: var(--white); color: var(--purple); padding: 8mm 22mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm; border-top: 1.2mm solid var(--gold); margin-top: 6mm; }
+  .hs { font-size: 9pt; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+  .hn { font-family: var(--font-heading); font-size: 25pt; line-height: 1.1; margin-top: 1mm; }
+  .c { margin-top: 2.5mm; font-size: 12pt; line-height: 1.55; } .c b { font-weight: 600; }
+  .qr { text-align: center; flex: none; } .qr img { width: 27mm; height: 27mm; display: block; }
+  .qr small { display: block; font-size: 7.5pt; font-weight: 600; margin-top: 1.5mm; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header><img src="../../brand/logos/logo77.jpeg" alt="77Rentals"></header>
+  <div class="hero">
+    <div class="kicker">Recomendación para nuestros huéspedes</div>
+    <h1>Hoy es <em>Ironman</em><br>en Cartagena</h1>
+    <div class="rule"></div>
+    <p class="lead">Varias de las calles principales de la ciudad estarán cerradas por la carrera.</p>
+  </div>
+  <ol>
+    <li><div class="num">1</div><div>
+      <div class="t">Ten presente tu check-in y tu check-out</div>
+      <div class="d">Si llegas o sales hoy, <b>planea con tiempo de sobra</b> para moverte.</div></div></li>
+    <li><div class="num">2</div><div>
+      <div class="t">Si vas al aeropuerto, sal con anticipación</div>
+      <div class="d">Con las vías cerradas, el trayecto puede <b>tardar más de lo normal</b>.</div></div></li>
+    <li><div class="num">3</div><div>
+      <div class="t">Si llegas hoy, busca otra ruta</div>
+      <div class="d">Piensa en <b>alternativas de transporte</b> desde el aeropuerto hasta tu hospedaje.</div></div></li>
+  </ol>
+  <p class="thanks">Gracias por tu comprensión. ¡Mucho ánimo a quienes compiten!</p>
+  <footer>
+    <div><div class="hs">Your host</div><div class="hn">Claudia Moreno</div>
+      <div class="c"><b>WhatsApp</b> 304 673 6241<br>77rentals.com · @co77rentals</div></div>
+    <div class="qr"><img src="../checkout/qr-whatsapp.svg" alt="QR WhatsApp"><small>ESCRÍBENOS</small></div>
+  </footer>
+</div>
+</body></html>
