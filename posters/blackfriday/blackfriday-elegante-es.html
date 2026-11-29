@@ -9,6 +9,7 @@
   :root {
     --purple: #341D63; --purple-dark: #251547; --purple-logo: #3B2055; --purple-light: #F1EEF6;
     --gold: #CBA54D; --gold-light: #E0C585; --white: #FFFFFF;
+    --teal: #12C2B3; --orange: #FF8A1F; --pink: #FF3D8B;
     --font-heading: 'Fraunces', Georgia, serif;
     --font-body: 'General Sans', system-ui, sans-serif;
   }
@@ -32,6 +33,10 @@
   li { display: grid; grid-template-columns: 24mm 1fr; align-items: center; column-gap: 7mm; padding: 5mm 0; border-top: .3mm solid rgba(203,165,77,.55); }
   li:last-child { border-bottom: .3mm solid rgba(203,165,77,.55); }
   .num { font-family: var(--font-heading); font-weight: 400; font-size: 46pt; line-height: 1; color: var(--gold); text-align: center; }
+  li:nth-child(1) .num { color: var(--gold-light); }
+  li:nth-child(2) .num { color: var(--teal); }
+  li:nth-child(3) .num { color: var(--pink); }
+  li:nth-child(4) .num { color: var(--orange); }
   .step-title { font-family: var(--font-heading); font-size: 19pt; line-height: 1.2; }
   .step-text { font-size: 12pt; line-height: 1.45; margin-top: 1.6mm; color: var(--purple-light); }
   .step-text b { color: var(--gold-light); font-weight: 600; }
