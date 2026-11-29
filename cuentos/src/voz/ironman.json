@@ -1,0 +1,368 @@
+[
+ {
+  "texto": "Hoy Cartagena amaneció nadando, pedaleando y corriendo.",
+  "dicho": "Hoy Cartagena amaneció nadando, pedaleando y corriendo.",
+  "vozId": "W1hAcdh0RNsPYUA7fkJh",
+  "dur": 4.156,
+  "palabras": [
+   {
+    "w": "Hoy",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "Cartagena",
+    "s": 0.32,
+    "e": 0.88
+   },
+   {
+    "w": "amaneció",
+    "s": 1,
+    "e": 1.44
+   },
+   {
+    "w": "nadando,",
+    "s": 1.52,
+    "e": 2.24
+   },
+   {
+    "w": "pedaleando",
+    "s": 2.32,
+    "e": 2.96
+   },
+   {
+    "w": "y",
+    "s": 3.12,
+    "e": 3.2
+   },
+   {
+    "w": "corriendo.",
+    "s": 3.28,
+    "e": 4.08
+   }
+  ]
+ },
+ {
+  "texto": "La familia se puso los tenis: ¡hoy es el Ironman!",
+  "dicho": "La familia se puso los tenis: ¡hoy es el Áironman!",
+  "vozId": "W1hAcdh0RNsPYUA7fkJh",
+  "dur": 3.84,
+  "palabras": [
+   {
+    "w": "La",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "familia",
+    "s": 0.16,
+    "e": 0.56
+   },
+   {
+    "w": "se",
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "w": "puso",
+    "s": 0.88,
+    "e": 1.12
+   },
+   {
+    "w": "los",
+    "s": 1.2,
+    "e": 1.28
+   },
+   {
+    "w": "tenis:",
+    "s": 1.36,
+    "e": 2.1
+   },
+   {
+    "w": "¡hoy",
+    "s": 2.12,
+    "e": 2.32
+   },
+   {
+    "w": "es",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "w": "el",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "w": "Áironman!",
+    "s": 2.72,
+    "e": 3.84
+   }
+  ]
+ },
+ {
+  "texto": "Desde muy temprano, varias calles amanecieron cerradas.",
+  "dicho": "Desde muy temprano, varias calles amanecieron cerradas.",
+  "vozId": "W1hAcdh0RNsPYUA7fkJh",
+  "dur": 4,
+  "palabras": [
+   {
+    "w": "Desde",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "muy",
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "w": "temprano,",
+    "s": 0.68,
+    "e": 1.36
+   },
+   {
+    "w": "varias",
+    "s": 1.44,
+    "e": 1.76
+   },
+   {
+    "w": "calles",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "w": "amanecieron",
+    "s": 2.16,
+    "e": 2.8
+   },
+   {
+    "w": "cerradas.",
+    "s": 2.92,
+    "e": 4
+   }
+  ]
+ },
+ {
+  "texto": "El Centro Histórico sigue cerrado hasta las 4 de la tarde.",
+  "dicho": "El Centro Histórico sigue cerrado hasta las cuatro de la tarde.",
+  "vozId": "W1hAcdh0RNsPYUA7fkJh",
+  "dur": 3.84,
+  "palabras": [
+   {
+    "w": "El",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "Centro",
+    "s": 0.16,
+    "e": 0.44
+   },
+   {
+    "w": "Histórico",
+    "s": 0.48,
+    "e": 1.12
+   },
+   {
+    "w": "sigue",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "w": "cerrado",
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "w": "hasta",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "w": "las",
+    "s": 2.28,
+    "e": 2.4
+   },
+   {
+    "w": "cuatro",
+    "s": 2.48,
+    "e": 2.8
+   },
+   {
+    "w": "de",
+    "s": 2.84,
+    "e": 2.88
+   },
+   {
+    "w": "la",
+    "s": 2.96,
+    "e": 3.04
+   },
+   {
+    "w": "tarde.",
+    "s": 3.16,
+    "e": 3.84
+   }
+  ]
+ },
+ {
+  "texto": "¿Check-in o check-out hoy? Sal con tiempo de sobra.",
+  "dicho": "¿Chek-in o chek-áut hoy? Sal con tiempo de sobra.",
+  "vozId": "W1hAcdh0RNsPYUA7fkJh",
+  "dur": 4.234,
+  "palabras": [
+   {
+    "w": "¿Chek-in",
+    "s": 0,
+    "e": 0.64
+   },
+   {
+    "w": "o",
+    "s": 0.76,
+    "e": 0.88
+   },
+   {
+    "w": "chek-áut",
+    "s": 0.96,
+    "e": 1.44
+   },
+   {
+    "w": "hoy?",
+    "s": 1.52,
+    "e": 2.24
+   },
+   {
+    "w": "Sal",
+    "s": 2.32,
+    "e": 2.48
+   },
+   {
+    "w": "con",
+    "s": 2.6,
+    "e": 2.72
+   },
+   {
+    "w": "tiempo",
+    "s": 2.8,
+    "e": 3.12
+   },
+   {
+    "w": "de",
+    "s": 3.16,
+    "e": 3.2
+   },
+   {
+    "w": "sobra.",
+    "s": 3.28,
+    "e": 4.16
+   }
+  ]
+ },
+ {
+  "texto": "¿Vas o vienes del aeropuerto? Escríbenos y te ayudamos con la ruta.",
+  "dicho": "¿Vas o vienes del aeropuerto? Escríbenos y te ayudamos con la ruta.",
+  "vozId": "W1hAcdh0RNsPYUA7fkJh",
+  "dur": 4.861,
+  "palabras": [
+   {
+    "w": "¿Vas",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "o",
+    "s": 0.56,
+    "e": 0.72
+   },
+   {
+    "w": "vienes",
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "w": "del",
+    "s": 1.16,
+    "e": 1.2
+   },
+   {
+    "w": "aeropuerto?",
+    "s": 1.28,
+    "e": 2.32
+   },
+   {
+    "w": "Escríbenos",
+    "s": 2.36,
+    "e": 3.04
+   },
+   {
+    "w": "y",
+    "s": 3.12,
+    "e": 3.16
+   },
+   {
+    "w": "te",
+    "s": 3.2,
+    "e": 3.28
+   },
+   {
+    "w": "ayudamos",
+    "s": 3.32,
+    "e": 3.76
+   },
+   {
+    "w": "con",
+    "s": 3.84,
+    "e": 3.92
+   },
+   {
+    "w": "la",
+    "s": 3.96,
+    "e": 4
+   },
+   {
+    "w": "ruta.",
+    "s": 4.08,
+    "e": 4.8
+   }
+  ]
+ },
+ {
+  "texto": "¡Mucho ánimo a quienes corren hoy!",
+  "dicho": "¡Mucho ánimo a quienes corren hoy!",
+  "vozId": "W1hAcdh0RNsPYUA7fkJh",
+  "dur": 2.24,
+  "palabras": [
+   {
+    "w": "¡Mucho",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "ánimo",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "w": "a",
+    "s": 0.84,
+    "e": 0.88
+   },
+   {
+    "w": "quienes",
+    "s": 0.96,
+    "e": 1.28
+   },
+   {
+    "w": "corren",
+    "s": 1.36,
+    "e": 1.68
+   },
+   {
+    "w": "hoy!",
+    "s": 1.72,
+    "e": 2.24
+   }
+  ]
+ }
+]
