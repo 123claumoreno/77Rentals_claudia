@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ironman Cartagena aviso 77Rentals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<style>
+  /* 1080x1920 vertical, 30 s. Frames are drawn by render(t) so the export is deterministic. */
+  :root { --purple:#341D63; --purple-dark:#251547; --purple-light:#F1EEF6; --purple-logo:#3B2055; --gold:#CBA54D; --gold-light:#E0C585; --white:#fff;
+    --font-heading:'Fraunces',Georgia,serif; --font-body:'General Sans',system-ui,sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--purple-logo); }
+  body { font-family: var(--font-body); color: var(--white); position: relative; }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 100px; opacity: 0; }
+  .logo { width: 420px; display: block; }
+  .kicker { font-size: 34px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-light); }
+  .title { font-family: var(--font-heading); font-weight: 400; font-size: 124px; line-height: 1.06; margin-top: 26px; }
+  .title em { color: var(--gold-light); font-style: italic; }
+  .rule { width: 120px; height: 7px; border-radius: 4px; background: var(--gold); margin: 50px auto 0; }
+  .sub { font-size: 46px; line-height: 1.4; color: var(--purple-light); margin-top: 48px; text-wrap: balance; }
+  .st { font-family: var(--font-heading); font-size: 100px; line-height: 1.1; text-wrap: balance; }
+  .st em { color: var(--gold-light); font-style: italic; }
+  .sd { font-size: 50px; line-height: 1.4; color: var(--gold-light); margin-top: 44px; text-wrap: balance; }
+  .art { color: var(--gold-light); display: block; }
+  .scenic { width: 920px; height: 640px; border-radius: 40px; overflow: hidden; margin-bottom: 70px; border: 4px solid rgba(203,165,77,.45); background: linear-gradient(180deg, #2B1856 0%, #4A2A86 60%, #6A3FA0 100%); }
+  .scenic svg { width: 100%; height: 100%; display: block; }
+  .ring { width: 460px; height: 460px; border-radius: 50%; background: rgba(255,255,255,.06); border: 4px solid rgba(203,165,77,.45); display: flex; align-items: center; justify-content: center; margin-bottom: 70px; color: var(--gold-light); }
+  .ring svg { width: 290px; height: 290px; }
+  .thanks { font-family: var(--font-heading); font-size: 92px; line-height: 1.1; margin-top: 60px; }
+  .thanks span { color: var(--gold-light); display: block; margin-top: 10px; font-style: italic; }
+  .host { margin-top: 56px; font-size: 30px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-light); }
+  .hostname { font-family: var(--font-heading); font-size: 76px; margin-top: 10px; }
+  .qr { background: var(--white); border-radius: 28px; padding: 22px; margin-top: 46px; }
+  .qr img { width: 230px; height: 230px; display: block; }
+  .qr small { display: block; color: var(--purple); font-size: 24px; font-weight: 600; letter-spacing: .06em; margin-top: 12px; }
+  .contact { font-size: 42px; line-height: 1.5; margin-top: 36px; }
+  .contact b { font-weight: 600; color: var(--gold-light); }
+  .dots { position: absolute; top: 250px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; opacity: 0; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.22); } .dot.on { background: var(--gold); }
+</style>
+</head>
+<body>
+<div class="dots" id="dots"></div>
+<div id="stage"></div>
+<script>
+const stage = document.getElementById('stage');
+const add = (html) => { const d = document.createElement('div'); d.className = 'scene'; d.innerHTML = html; stage.appendChild(d); return d; };
+const svg = (inner, cls = '') => `<svg class="art ${cls}" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+
+const ART = {
+  barrier: `<path d="M20 108V40M100 108V40"/><rect x="8" y="40" width="104" height="20" rx="4"/><path d="M26 60l-12-20M50 60L38 40M74 60L62 40M98 60L86 40"/><rect x="8" y="68" width="104" height="20" rx="4"/><path d="M26 88L14 68M50 88L38 68M74 88L62 68M98 88L86 68"/><path d="M12 108h24M84 108h24"/>`,
+  clock: `<circle cx="60" cy="60" r="44"/><path d="M60 22v6M98 60h-6M60 98v-6M22 60h6"/><path d="M60 60V30"/><path d="M60 60V42" stroke-width="7"/><circle cx="60" cy="60" r="3.5" fill="currentColor"/>`,
+  plane: `<path d="M12 64L108 26L72 98L58 72z"/><path d="M58 72L108 26"/><path d="M58 72l-6 22 14-14"/>`,
+};
+
+// ---- Cartagena shoreline with runners (drawn each frame) ----
+function runner(ph, bib) {
+  const R = (d) => d * Math.PI / 180, P = (x, y, len, a) => [x + len * Math.sin(R(a)), y + len * Math.cos(R(a))];
+  const leg = (p) => { const a = 38 * Math.sin(p), k = P(0, 0, 18, a), b = a - 50 * (0.5 + 0.5 * Math.cos(p)), f = P(k[0], k[1], 18, b); return `M0 0L${k[0].toFixed(1)} ${k[1].toFixed(1)}L${f[0].toFixed(1)} ${f[1].toFixed(1)}`; };
+  const arm = (p) => { const a = -45 * Math.sin(p), s = [4, -30], e = P(s[0], s[1], 13, a - 10), b = a + 70, h = P(e[0], e[1], 12, b); return `M${s[0]} ${s[1]}L${e[0].toFixed(1)} ${e[1].toFixed(1)}L${h[0].toFixed(1)} ${h[1].toFixed(1)}`; };
+  return `<g stroke="#F1EEF6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="${leg(ph)}"/><path d="${leg(ph + Math.PI)}" stroke="#C9BFE0"/>
+    <path d="M0 0L4 -32"/><path d="${arm(ph + Math.PI)}" stroke="#C9BFE0"/>
+    <circle cx="8" cy="-42" r="6.5" fill="#F1EEF6"/><path d="M2 -48a8 8 0 0 1 12 -1" stroke="${bib}" stroke-width="3"/>
+    <path d="M-1 -22L5 -22L6 -34L1 -34Z" fill="${bib}" stroke="${bib}" stroke-width="2"/>
+    <path d="${arm(ph)}"/></g>`;
+}
+function wave(y, amp, ph, fill, op) {
+  let d = `M0 ${y}`; for (let x = 0; x <= 920; x += 20) d += ` L${x} ${(y + amp * Math.sin(x / 70 + ph)).toFixed(1)}`;
+  return `<path d="${d} L920 640 L0 640Z" fill="${fill}" opacity="${op}"/>`;
+}
+const palm = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#CBA54D" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0 0C4 -40 2 -70 10 -100"/><path d="M10 -100C-10 -112 -34 -104 -46 -88M10 -100C-6 -122 -26 -128 -44 -124M10 -100C28 -116 48 -112 60 -98M10 -100C30 -102 46 -86 52 -70"/></g>`;
+function skyline() {
+  // generic colonial skyline: walls with a bastion, a church dome and two towers
+  return `<g fill="#1B0F3A" stroke="none">
+    <rect x="0" y="330" width="920" height="40"/>
+    <rect x="40" y="300" width="130" height="40"/><rect x="40" y="292" width="14" height="10"/><rect x="70" y="292" width="14" height="10"/><rect x="100" y="292" width="14" height="10"/><rect x="130" y="292" width="14" height="10"/>
+    <rect x="230" y="250" width="70" height="90"/><path d="M230 250 L265 205 L300 250Z"/>
+    <rect x="340" y="270" width="110" height="70"/><path d="M350 270a45 45 0 0 1 90 0z"/><rect x="392" y="214" width="6" height="26"/>
+    <rect x="500" y="230" width="46" height="110"/><path d="M500 230L523 190L546 230Z"/>
+    <rect x="590" y="285" width="130" height="55"/><rect x="750" y="300" width="130" height="40"/>
+  </g>
+  <g fill="#E0C585" opacity=".75"><rect x="257" y="275" width="10" height="18"/><rect x="513" y="260" width="9" height="16"/><rect x="368" y="300" width="9" height="14"/><rect x="408" y="300" width="9" height="14"/></g>`;
+}
+function scenic(t) {
+  const ph = t * 8.5;
+  const runners = [[2, 1.9, 452, '#12C2B3'], [1, 2.4, 476, '#FF8A1F'], [0, 3.0, 498, '#CBA54D']].map(([i, s, y, bib]) => {
+    const x = ((t * 110 * (0.9 + i * 0.12) + i * 380) % 1300) - 200;
+    return `<g transform="translate(${x.toFixed(1)} ${y + 6 * Math.abs(Math.sin(ph + i))}) scale(${s})">${runner(ph + i * 1.3, bib)}</g>`;
+  }).join('');
+  return `<svg viewBox="0 0 920 640">
+    <circle cx="700" cy="150" r="60" fill="#CBA54D" opacity=".95"/>
+    <g transform="translate(0 20)">${skyline()}</g>
+    ${palm(80, 380, 1)}${palm(860, 372, .9)}
+    ${wave(372, 7, t * 1.8, '#4F2F8C', 1)}${wave(392, 8, t * 1.5 + 1, '#6E47AE', 1)}${wave(408, 6, t * 1.2 + 2, '#8E69C8', .9)}
+    <rect x="0" y="430" width="920" height="210" fill="#E0C585" opacity=".22"/>
+    ${runners}
+  </svg>`;
+}
+
+const intro = add(`<img class="logo" src="../../brand/logos/logo77.jpeg" alt="">
+  <div class="kicker" style="margin-top:80px">Aviso para huéspedes</div>
+  <div class="title">Hoy es <em>Ironman</em><br>en Cartagena</div><div class="rule"></div>`);
+const sc1 = add(`<div class="scenic" id="scenic"></div><div class="st">Cartagena <em>corre</em> hoy</div><div class="sd">Varias de las calles principales estarán cerradas por la carrera.</div>`);
+const sc2 = add(`<div class="ring">${svg(ART.barrier)}</div><div class="st">Vías <em>cerradas</em></div><div class="sd">Algunas avenidas y calles principales no tendrán paso.</div>`);
+const sc3 = add(`<div class="ring">${svg(ART.clock)}</div><div class="st">¿Check-in o check-out hoy?</div><div class="sd">Ten presente tu hora y planea con tiempo de sobra.</div>`);
+const sc4 = add(`<div class="ring">${svg(ART.plane)}</div><div class="st">¿Vas o llegas del <em>aeropuerto</em>?</div><div class="sd">Sal con anticipación y busca alternativas de transporte del aeropuerto a tu hospedaje.</div>`);
+const outro = add(`<img class="logo" src="../../brand/logos/logo77.jpeg" alt="" style="width:360px">
+  <div class="thanks">Gracias por tu comprensión<span>¡Mucho ánimo a quienes compiten!</span></div>
+  <div class="host">Your host</div><div class="hostname">Claudia Moreno</div>
+  <div class="qr"><img src="../../posters/checkout/qr-whatsapp.svg" alt=""><small>ESCRÍBENOS</small></div>
+  <div class="contact"><b>WhatsApp</b> 304 673 6241<br>77rentals.com · @co77rentals</div>`);
+const scenicEl = sc1.querySelector('#scenic');
+
+const dotsEl = document.getElementById('dots');
+const SCN = [[0, 4.0, intro], [4.0, 11.5, sc1], [11.5, 16.5, sc2], [16.5, 21.5, sc3], [21.5, 26.5, sc4], [26.5, 31, outro]];
+for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.className = 'dot'; dotsEl.appendChild(d); }
+
+const clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - Math.pow(1 - clamp(x), 3), IN = 0.4, OUT = 0.3;
+function show(el, t, a, b, { first = false, last = false } = {}) {
+  if (t < a - 0.01 || t > b + 0.01) { el.style.opacity = 0; return; }
+  const fin = first ? 1 : ease((t - a) / IN), fout = last ? 1 : 1 - ease((t - (b - OUT)) / OUT);
+  el.style.opacity = Math.min(fin, fout); el.style.transform = `translateY(${(1 - fin) * 60 - (1 - fout) * 30}px)`;
+}
+window.render = function (t) {
+  SCN.forEach(([a, b, el], i) => show(el, t, a, b, { first: i === 0, last: i === SCN.length - 1 }));
+  [...intro.children].forEach((ch, i) => { const k = ease((t - 0.1 - i * 0.14) / 0.5); ch.style.opacity = k; ch.style.transform = `translateY(${(1 - k) * 40}px)`; });
+  if (t >= 4 && t <= 11.9) scenicEl.innerHTML = scenic(t);
+  const cur = SCN.findIndex(([a, b]) => t >= a && t < b) - 1;
+  dotsEl.style.opacity = cur >= 0 && cur < 4 ? 1 : 0;
+  [...dotsEl.children].forEach((d, i) => d.classList.toggle('on', i <= cur));
+};
+render(0);
+</script>
+</body>
+</html>
