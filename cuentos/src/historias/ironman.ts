@@ -10,6 +10,7 @@ export const ironman: Historia = {
     dog: true,
     title: 'Ironman Cartagena',
     checkin: 'Domingo 29 de noviembre',
+    deportivo: true, // the whole family in running clothes, closing card included
   },
   adorno: 'confeti',
   escenas: [

@@ -4,7 +4,7 @@ import {Cloud, Dog, Fly, H, Head, LOOKS, P, Palm, Person, Sketch, W, hand, ln} f
 import {Suitcase, Taxi, Tower} from '../story/Scenes';
 import {Plane} from '../story/Scene1';
 import {outfit} from '../theme';
-import {DAD_NO_HAT, Mom, MomHead, useCast} from './people';
+import {DAD_NO_HAT, Mom, MomHead, RUN, useCast} from './people';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = {...clamp, easing: Easing.inOut(Easing.cubic)};
@@ -726,7 +726,7 @@ export const S8Close: React.FC = () => {
   const gather = interpolate(f, [0, 40], [0, 1], ease);
   const logo = spring({frame: f - 30, fps, config: {damping: 13}});
   const line = (d: number) => interpolate(f - d, [0, 14], [0, 1], clamp);
-  const {kids, dog, title, checkin} = useCast();
+  const {kids, dog, title, checkin, deportivo} = useCast();
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, ${P.purple}, ${P.purpleDeep} 50%, ${P.purpleDark})`}}>
       <Sketch>
@@ -740,10 +740,10 @@ export const S8Close: React.FC = () => {
           return <Fly key={i} x={sx + (tx - sx) * gather} y={sy + (ty - sy) * gather} s={0.9} phase={i * 4} rot={(a * 180) / Math.PI + 90} />;
         })}
         <g opacity={line(46)}>
-          <Person look={LOOKS.dad} x={kids.length === 1 ? 360 : 310} y={1850} s={0.75} wave />
-          <Mom x={kids.length === 1 ? 510 : 455} y={1850} s={0.74} wave hat smile="open" />
+          <Person look={deportivo ? RUN.dad : LOOKS.dad} x={kids.length === 1 ? 360 : 310} y={1850} s={0.75} wave />
+          <Mom x={kids.length === 1 ? 510 : 455} y={1850} s={0.74} wave hat={!deportivo} sport={deportivo} smile="open" />
           {kids.map((k, i) => (
-            <Person key={i} look={k.look} x={kids.length === 1 ? 650 : 590 + i * 100} y={1850} s={0.75 * k.s} armsUp={i % 2 === 0} wave={i % 2 === 1} smile="open" />
+            <Person key={i} look={deportivo ? (i % 2 ? RUN.boy : RUN.girl) : k.look} x={kids.length === 1 ? 650 : 590 + i * 100} y={1850} s={0.75 * k.s} armsUp={i % 2 === 0} wave={i % 2 === 1} smile="open" />
           ))}
           {dog && <Dog x={800} y={1855} s={0.6} face={-1} />}
         </g>

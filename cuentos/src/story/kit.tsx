@@ -89,6 +89,10 @@ export type PersonLook = {
   hairStyle: 'short' | 'long' | 'bun' | 'curly';
   kid?: boolean;
   hat?: boolean;
+  /** running clothes: shorts (pants colour) with bare legs and white sneakers */
+  shorts?: boolean;
+  /** running cap (visor to the front) */
+  cap?: string;
 };
 
 export const LOOKS: Record<'dad' | 'mom' | 'girl' | 'boy', PersonLook> = {
@@ -116,8 +120,13 @@ export const Person: React.FC<{
       {[sw, -sw].map((a, i) => (
         <g key={i} transform={`translate(${i ? 14 : -14} -150) rotate(${a})`}>
           <line x1={0} y1={0} x2={0} y2={140} stroke={P.ink} strokeWidth={40} strokeLinecap="round" />
-          <line x1={0} y1={0} x2={0} y2={140} stroke={look.pants} strokeWidth={30} strokeLinecap="round" />
-          <ellipse cx={12} cy={150} rx={27} ry={14} fill={P.ink} />
+          <line x1={0} y1={0} x2={0} y2={140} stroke={look.shorts ? look.skin : look.pants} strokeWidth={30} strokeLinecap="round" />
+          {look.shorts && <path d="M-24 -14 L24 -14 L26 58 L-26 58 Z" fill={look.pants} stroke={P.ink} strokeWidth={4} strokeLinejoin="round" />}
+          {look.shorts ? (
+            <path d="M-20 140 Q-20 128 0 128 L30 134 Q46 140 44 154 L-20 154 Z" fill={P.white} stroke={P.ink} strokeWidth={4} strokeLinejoin="round" />
+          ) : (
+            <ellipse cx={12} cy={150} rx={27} ry={14} fill={P.ink} />
+          )}
         </g>
       ))}
       {/* back arm */}
@@ -135,6 +144,12 @@ export const Person: React.FC<{
         <line x1={0} y1={60} x2={0} y2={110} stroke={look.skin} strokeWidth={25} strokeLinecap="round" />
       </g>
       <Head look={look} y={-360} smile={smile} />
+      {look.cap && (
+        <g>
+          <path d="M-60 -386 Q-60 -440 0 -440 Q58 -440 60 -386 Z" fill={look.cap} {...ln} strokeWidth={4} />
+          <path d="M40 -392 Q92 -394 108 -380 L44 -378 Z" fill={look.cap} {...ln} strokeWidth={4} />
+        </g>
+      )}
     </g>
   );
 };

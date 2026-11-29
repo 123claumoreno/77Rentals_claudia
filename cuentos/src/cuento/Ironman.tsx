@@ -5,17 +5,10 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {Cloud, Dog, Fly, LOOKS, P, Palm, Person, Sketch, hand, ln, type PersonLook} from '../story/kit';
 import {Suitcase, Taxi} from '../story/Scenes';
 import {outfit} from '../theme';
-import {Mom, useCast} from './people';
+import {Mom, RUN, useCast} from './people';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const loop = (v: number, n: number) => ((v % n) + n) % n;
-
-/* running outfits */
-const RUN = {
-  dad: {...LOOKS.dad, hat: false, shirt: P.coral, pants: P.purpleDark} as PersonLook,
-  girl: {...LOOKS.girl, shirt: P.sea, pants: P.purple} as PersonLook,
-  boy: {...LOOKS.boy, shirt: P.goldSoft, pants: P.seaDeep} as PersonLook,
-};
 
 /* race number pinned on the chest, drawn in the same local space as Person / Mom */
 const Bib: React.FC<{n: string; y: number; w?: number}> = ({n, y, w = 70}) => (
@@ -176,7 +169,7 @@ export const S10Closed: React.FC = () => {
         {/* the runners go by behind the barrier */}
         <FamilyRun x={runX} y={1530} s={0.55} f={f} />
         {[0, 1].map((i) => (
-          <Runner key={i} look={i ? {...LOOKS.boy, kid: false, shirt: P.gold, pants: P.ink} : {...LOOKS.girl, kid: false, shirt: P.purple, pants: P.seaDeep}} x={runX - 700 - i * 160} y={1530} s={0.5} run={f * 1.7 + i * 4} n={i ? '112' : '230'} />
+          <Runner key={i} look={i ? {...LOOKS.boy, kid: false, shirt: P.gold, pants: P.ink, shorts: true} : {...LOOKS.girl, kid: false, shirt: P.purple, pants: P.seaDeep, shorts: true}} x={runX - 700 - i * 160} y={1530} s={0.5} run={f * 1.7 + i * 4} n={i ? '112' : '230'} />
         ))}
         <Barrier x={150} y={1830} w={780} />
         <Cone x={80} y={1860} s={0.9} />
@@ -275,11 +268,11 @@ export const S12Bags: React.FC = () => {
         <ellipse cx={540} cy={1800} rx={420} ry={80} fill={P.purpleDeep} opacity={0.8} />
         {/* the family with suitcases, heading out to the right */}
         <Suitcase x={bx + 80} y={1840} color={P.coral} />
-        <Person look={LOOKS.dad} x={bx} y={1840} s={0.92} walk={wp} />
-        <Mom x={bx - 190} y={1836} s={0.9} walk={wp && wp + 5} face={go ? 1 : -1} reach={!go} hat smile={go ? 'open' : 'soft'} />
+        <Person look={RUN.dad} x={bx} y={1840} s={0.92} walk={wp} />
+        <Mom x={bx - 190} y={1836} s={0.9} walk={wp && wp + 5} face={go ? 1 : -1} reach={!go} sport smile={go ? 'open' : 'soft'} />
         <Suitcase x={bx - 80} y={1840} color={P.purple} s={0.8} />
         {kids.map((k, i) => (
-          <Person key={i} look={k.look} x={bx - 310 - i * 95} y={1840} s={0.92 * k.s} walk={wp && wp + 3 + i * 6} smile="open" />
+          <Person key={i} look={i ? RUN.boy : RUN.girl} x={bx - 310 - i * 95} y={1840} s={0.92 * k.s} walk={wp && wp + 3 + i * 6} smile="open" />
         ))}
         {dog && <Dog x={bx + 230} y={1850} s={0.7} walk={go ? f * 1.2 : 0} />}
       </Sketch>

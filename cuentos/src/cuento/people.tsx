@@ -2,13 +2,20 @@ import React, {createContext, useContext} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {LOOKS, P, ln, type PersonLook} from '../story/kit';
 
+/* running clothes for race-day stories (warm weather: shorts, short sleeves, sneakers) */
+export const RUN = {
+  dad: {...LOOKS.dad, hat: false, shirt: '#e8866a', pants: '#3A1248', shorts: true, cap: '#fffaf2'} as PersonLook,
+  girl: {...LOOKS.girl, shirt: '#5fb3c1', pants: '#8B3FA1', shorts: true} as PersonLook,
+  boy: {...LOOKS.boy, shirt: '#F2D58A', pants: '#2f8a9b', shorts: true, cap: '#e8866a'} as PersonLook,
+};
+
 export const MOM = {skin: '#c98d68', dress: '#e8866a', dressLight: '#f6b9a3', hair: '#2c1c18', hat: '#fff1cf'};
 export const DAD_NO_HAT = {...LOOKS.dad, hat: false};
 
 /* Who is in the story. Scenes read this, so a guest welcome can swap in its own family. */
 export type Kid = {look: PersonLook; s: number};
 /** puerta: number painted on the door in the 'puerta' scene (default '717'; '' hides it). */
-export type Cast = {kids: Kid[]; dog: boolean; toddler?: boolean; title: string; checkin?: string; puerta?: string};
+export type Cast = {kids: Kid[]; dog: boolean; toddler?: boolean; title: string; checkin?: string; puerta?: string; deportivo?: boolean};
 export const CUENTO_CAST: Cast = {kids: [{look: LOOKS.girl, s: 1}, {look: LOOKS.boy, s: 1}], dog: true, title: 'Macondo en Delventto'};
 export const CastCtx = createContext<Cast>(CUENTO_CAST);
 export const useCast = () => useContext(CastCtx);
@@ -77,7 +84,7 @@ export const MomHead: React.FC<{
 export const Mom: React.FC<{
   x: number; y: number; s?: number; walk?: number; face?: 1 | -1; wave?: boolean; armsUp?: boolean;
   reach?: boolean; jump?: number; smile?: 'open' | 'soft'; hat?: boolean; breeze?: number;
-  /** sport = running outfit (purple sports dress, white sneakers) for race-day stories */
+  /** sport = running outfit (tank top, running shorts, white sneakers) for race-day stories */
   sport?: boolean;
 }> = ({x, y, s = 1, walk = 0, face = 1, wave, armsUp, reach, jump = 0, smile = 'soft', hat, breeze = 0, sport}) => {
   const frame = useCurrentFrame();
@@ -92,7 +99,7 @@ export const Mom: React.FC<{
     <>
       <line x1={0} y1={0} x2={0} y2={108} stroke={P.ink} strokeWidth={27} strokeLinecap="round" />
       <line x1={0} y1={0} x2={0} y2={108} stroke={MOM.skin} strokeWidth={18} strokeLinecap="round" />
-      <line x1={0} y1={0} x2={0} y2={26} stroke={dress} strokeWidth={19} strokeLinecap="round" />
+      {!sport && <line x1={0} y1={0} x2={0} y2={26} stroke={dress} strokeWidth={19} strokeLinecap="round" />}
     </>
   );
   return (
@@ -105,6 +112,17 @@ export const Mom: React.FC<{
         </g>
       ))}
       <g transform={`translate(-44 -290) rotate(${armBack + 8})`}>{arm}</g>
+      {sport ? (
+        <>
+          {/* running shorts */}
+          <path d="M-46 -218 L46 -218 L58 -128 L10 -122 L0 -168 L-10 -122 L-58 -128 Z" fill={P.purpleDark} {...ln} />
+          <path d="M-46 -206 L46 -206" stroke={P.goldSoft} strokeWidth={6} />
+          {/* tank top */}
+          <path d="M-40 -310 Q0 -320 40 -310 Q54 -262 48 -210 Q0 -200 -48 -210 Q-54 -262 -40 -310 Z" fill={dress} {...ln} />
+          <path d="M-38 -224 Q0 -216 38 -224" stroke={dressLight} strokeWidth={7} fill="none" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
       {/* dress: narrow shoulders, waist, flared skirt */}
       <path
         d={`M-46 -306 Q0 -322 46 -306 Q56 -262 40 -228 Q72 -170 ${90 + hem} -112 Q${46 + hem} -98 ${hem * 0.6} -108 Q${-46 + hem} -98 ${-90 + hem} -112 Q-72 -170 -40 -228 Q-56 -262 -46 -306 Z`}
@@ -113,6 +131,8 @@ export const Mom: React.FC<{
       />
       <path d={`M${-80 + hem} -124 Q${-40 + hem} -112 ${hem * 0.6} -122 Q${42 + hem} -112 ${80 + hem} -124`} stroke={dressLight} strokeWidth={7} fill="none" strokeLinecap="round" />
       <path d="M-41 -234 Q0 -224 41 -234 L40 -217 Q0 -207 -40 -217 Z" fill={P.gold} stroke={P.ink} strokeWidth={3} strokeLinejoin="round" />
+        </>
+      )}
       <path d="M-20 -314 Q0 -290 20 -314 Z" fill={MOM.skin} stroke={P.ink} strokeWidth={3} strokeLinejoin="round" />
       <g transform={`translate(44 -290) rotate(${armFront - 8})`}>{arm}</g>
       <MomHead y={-364} smile={smile} hat={hat} breeze={breeze} />
