@@ -25,7 +25,7 @@
   .dot { position: absolute; border-radius: 50%; z-index: 0; }
   .poster > *:not(.dot) { position: relative; z-index: 1; }
 
-  header { background: var(--purple-logo); text-align: center; padding: 5mm 0 0; }
+  header { background: var(--purple-logo); text-align: center; padding: 5mm 0 4mm; }
   header img { height: 24mm; display: block; margin: 0 auto; }
   .stripe { height: 3mm; margin-top: 4mm; background: repeating-linear-gradient(90deg, var(--pink) 0 14mm, var(--orange) 14mm 28mm, var(--gold) 28mm 42mm, var(--lime) 42mm 56mm, var(--teal) 56mm 70mm, var(--sky) 70mm 84mm); }
 
@@ -37,7 +37,7 @@
   .script { font-family: var(--font-script); font-size: 26pt; color: var(--teal); margin-top: 1mm; transform: rotate(-2deg); display: inline-block; }
   .cities { margin-top: 2mm; font-size: 11.5pt; font-weight: 600; letter-spacing: .08em; color: var(--gold-light); }
 
-  ol { list-style: none; display: flex; flex-direction: column; gap: 3.6mm; padding: 4mm 14mm 0; flex: 1; }
+  ol { list-style: none; display: flex; flex-direction: column; gap: 4mm; padding: 4mm 14mm 0; flex: 1; justify-content: center; }
   li { display: grid; grid-template-columns: 22mm 1fr; gap: 5mm; align-items: center; border-radius: 5mm; padding: 4mm 6mm 4mm 4mm; color: var(--purple-dark); box-shadow: 1.6mm 1.6mm 0 rgba(0,0,0,.28); }
   li:nth-child(1) { background: var(--gold-light); transform: rotate(-.8deg); }
   li:nth-child(2) { background: var(--teal); transform: rotate(.7deg); }
@@ -70,7 +70,6 @@
 
   <header>
     <img src="../../brand/logos/logo77.jpeg" alt="77Rentals">
-    <div class="stripe"></div>
   </header>
 
   <div class="hero">
