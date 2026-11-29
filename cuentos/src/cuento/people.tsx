@@ -77,8 +77,12 @@ export const MomHead: React.FC<{
 export const Mom: React.FC<{
   x: number; y: number; s?: number; walk?: number; face?: 1 | -1; wave?: boolean; armsUp?: boolean;
   reach?: boolean; jump?: number; smile?: 'open' | 'soft'; hat?: boolean; breeze?: number;
-}> = ({x, y, s = 1, walk = 0, face = 1, wave, armsUp, reach, jump = 0, smile = 'soft', hat, breeze = 0}) => {
+  /** sport = running outfit (purple sports dress, white sneakers) for race-day stories */
+  sport?: boolean;
+}> = ({x, y, s = 1, walk = 0, face = 1, wave, armsUp, reach, jump = 0, smile = 'soft', hat, breeze = 0, sport}) => {
   const frame = useCurrentFrame();
+  const dress = sport ? P.purple : MOM.dress;
+  const dressLight = sport ? P.goldSoft : MOM.dressLight;
   const sw = walk ? Math.sin(walk * 0.35) * 24 : 0;
   const bob = walk ? Math.abs(Math.sin(walk * 0.35)) * 8 : 0;
   const armBack = armsUp ? 152 : -sw;
@@ -88,7 +92,7 @@ export const Mom: React.FC<{
     <>
       <line x1={0} y1={0} x2={0} y2={108} stroke={P.ink} strokeWidth={27} strokeLinecap="round" />
       <line x1={0} y1={0} x2={0} y2={108} stroke={MOM.skin} strokeWidth={18} strokeLinecap="round" />
-      <line x1={0} y1={0} x2={0} y2={26} stroke={MOM.dress} strokeWidth={19} strokeLinecap="round" />
+      <line x1={0} y1={0} x2={0} y2={26} stroke={dress} strokeWidth={19} strokeLinecap="round" />
     </>
   );
   return (
@@ -97,17 +101,17 @@ export const Mom: React.FC<{
         <g key={i} transform={`translate(${i ? 14 : -14} -150) rotate(${a})`}>
           <line x1={0} y1={0} x2={0} y2={138} stroke={P.ink} strokeWidth={29} strokeLinecap="round" />
           <line x1={0} y1={0} x2={0} y2={138} stroke={MOM.skin} strokeWidth={20} strokeLinecap="round" />
-          <ellipse cx={10} cy={148} rx={23} ry={11} fill={P.gold} stroke={P.ink} strokeWidth={4} />
+          <ellipse cx={10} cy={148} rx={sport ? 27 : 23} ry={sport ? 14 : 11} fill={sport ? P.white : P.gold} stroke={P.ink} strokeWidth={4} />
         </g>
       ))}
       <g transform={`translate(-44 -290) rotate(${armBack + 8})`}>{arm}</g>
       {/* dress: narrow shoulders, waist, flared skirt */}
       <path
         d={`M-46 -306 Q0 -322 46 -306 Q56 -262 40 -228 Q72 -170 ${90 + hem} -112 Q${46 + hem} -98 ${hem * 0.6} -108 Q${-46 + hem} -98 ${-90 + hem} -112 Q-72 -170 -40 -228 Q-56 -262 -46 -306 Z`}
-        fill={MOM.dress}
+        fill={dress}
         {...ln}
       />
-      <path d={`M${-80 + hem} -124 Q${-40 + hem} -112 ${hem * 0.6} -122 Q${42 + hem} -112 ${80 + hem} -124`} stroke={MOM.dressLight} strokeWidth={7} fill="none" strokeLinecap="round" />
+      <path d={`M${-80 + hem} -124 Q${-40 + hem} -112 ${hem * 0.6} -122 Q${42 + hem} -112 ${80 + hem} -124`} stroke={dressLight} strokeWidth={7} fill="none" strokeLinecap="round" />
       <path d="M-41 -234 Q0 -224 41 -234 L40 -217 Q0 -207 -40 -217 Z" fill={P.gold} stroke={P.ink} strokeWidth={3} strokeLinejoin="round" />
       <path d="M-20 -314 Q0 -290 20 -314 Z" fill={MOM.skin} stroke={P.ink} strokeWidth={3} strokeLinejoin="round" />
       <g transform={`translate(44 -290) rotate(${armFront - 8})`}>{arm}</g>

@@ -3,6 +3,7 @@
 import {macondo} from './macondo';
 import {bienvenida} from './bienvenida';
 import {ejemploPlantilla} from './ejemplo-plantilla';
+import {ironman} from './ironman';
 import type {Historia} from './tipos';
 
-export const HISTORIAS: Historia[] = [macondo, bienvenida, ejemploPlantilla];
+export const HISTORIAS: Historia[] = [macondo, bienvenida, ejemploPlantilla, ironman];

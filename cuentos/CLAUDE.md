@@ -15,6 +15,7 @@ This folder is a small Remotion project for making "Estilo Cuento" storybook vid
 In her repo this kit is the `cuentos/` folder. Run every command from inside `cuentos/`.
 
 - **First thing each session:** `cd cuentos && npm install`. If rendering says it can't launch the browser, run `npx remotion browser ensure` and try again.
+- **Fonts fail with `ERR_CERT_AUTHORITY_INVALID` in the cloud:** Remotion's own browser doesn't trust the session proxy. Add `--browser-executable=/opt/pw-browsers/chromium --chrome-mode=chrome-for-testing` to `remotion still` / `remotion render` (the preinstalled Chromium does trust it).
 - **The ElevenLabs key is not in the session and that's correct.** The cloud environment has a *network secret* for `api.elevenlabs.io` that adds the key on the way out. `scripts/voz.mjs` works without it. If ElevenLabs answers 401, tell Claudia the secret is missing or wrong in claude.ai/code (environment settings); never ask her to paste the key in chat or into a file.
 - **She can't open files in the session.** Everything she needs to see or hear goes to the repo:
   - preview frames (PNG), voice tests (MP3), previews and final videos (MP4) are copied to `../videos/cuentos/` (create it if needed), committed and pushed;
