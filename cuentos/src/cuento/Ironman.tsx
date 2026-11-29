@@ -287,3 +287,77 @@ export const S12Bags: React.FC = () => {
   );
 };
 
+
+/* a swimmer: cap, face and one arm stroking; (x,y) = water line */
+const Swimmer: React.FC<{x: number; y: number; s?: number; cap: string; f: number; phase?: number}> = ({x, y, s = 1, cap, f, phase = 0}) => {
+  const a = ((f + phase) * 9) % 360;
+  const up = Math.sin((a * Math.PI) / 180);
+  return (
+    <g transform={`translate(${x} ${y + Math.sin((f + phase) / 6) * 4}) scale(${s})`}>
+      {up > 0 && (
+        <path d={`M-10 -6 Q${-30 + up * 40} ${-50 - up * 30} ${20 + up * 30} ${-20 - up * 10}`} stroke={P.ink} strokeWidth={22} fill="none" strokeLinecap="round" />
+      )}
+      {up > 0 && (
+        <path d={`M-10 -6 Q${-30 + up * 40} ${-50 - up * 30} ${20 + up * 30} ${-20 - up * 10}`} stroke="#d9a47c" strokeWidth={14} fill="none" strokeLinecap="round" />
+      )}
+      <circle cx={0} cy={-16} r={30} fill="#d9a47c" {...ln} strokeWidth={4} />
+      <path d="M-30 -18 Q-30 -50 0 -50 Q30 -50 30 -18 Z" fill={cap} {...ln} strokeWidth={4} />
+      <ellipse cx={12} cy={-20} rx={9} ry={6} fill="#bfe3ec" stroke={P.ink} strokeWidth={3} />
+      <path d="M-50 4 q16 -10 32 0 t32 0 t32 0" stroke="#fff" strokeWidth={4} fill="none" opacity={0.85} />
+    </g>
+  );
+};
+
+/* ───────── bahia · sunrise over the bay: the race starts swimming; the family cheers from the dock ───────── */
+export const S13Bay: React.FC = () => {
+  const f = useCurrentFrame();
+  const {kids, dog} = useCast();
+  const sunY = interpolate(f, [0, 180], [980, 860], clamp);
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, #f4b28c 0%, #f9d9b8 40%, #fbe7c6 62%)'}}>
+      <Sketch wash>
+        <circle cx={700} cy={sunY} r={170} fill="#fbe08a" opacity={0.35} />
+        <circle cx={700} cy={sunY} r={104} fill="#fbd36a" />
+        {/* far city: wall and the Clock Tower in silhouette */}
+        <path d="M-20 1000 L-20 930 L300 930 L300 900 L360 900 L360 930 L1100 930 L1100 1000 Z" fill="#b98a8a" opacity={0.8} />
+        <path d="M150 930 L150 820 L170 790 L190 820 L190 930 Z" fill="#b98a8a" opacity={0.85} />
+        <rect x={-50} y={990} width={1200} height={980} fill={P.sea} />
+        <rect x={-50} y={990} width={1200} height={70} fill="#f6c9a0" opacity={0.45} />
+      </Sketch>
+      <Sketch>
+        {[0, 1, 2, 3].map((i) => (
+          <line key={i} x1={640 + i * 10} y1={1010 + i * 26} x2={760 - i * 10} y2={1010 + i * 26} stroke="#fff6c4" strokeWidth={7} strokeLinecap="round" opacity={0.75 - i * 0.12} />
+        ))}
+        {/* buoys */}
+        {[[260, 1110], [880, 1160]].map(([bx, by], i) => (
+          <g key={i} transform={`translate(${bx} ${by + Math.sin(f / 10 + i) * 6})`}>
+            <path d="M-34 0 Q-34 -70 0 -70 Q34 -70 34 0 Z" fill="#f07a3a" {...ln} />
+            <rect x={-34} y={-30} width={68} height={12} fill={P.white} />
+          </g>
+        ))}
+        {/* swimmers crossing the bay */}
+        {[
+          [1090, 0.75, P.gold, 0], [1150, 0.85, P.coral, 14], [1210, 0.95, P.purple, 7], [1130, 0.8, P.leaf, 21], [1070, 0.7, P.white, 30],
+        ].map(([y, s, cap, ph], i) => (
+          <Swimmer key={i} x={loop(i * 230 + f * (2.2 + i * 0.3), 1400) - 150} y={y as number} s={s as number} cap={cap as string} f={f} phase={ph as number} />
+        ))}
+        {[0, 1, 2, 3].map((i) => (
+          <path key={i} d={`M${loop(i * 300 - f * 1.5, 1300) - 100} ${1440 + (i % 2) * 60} q25 -12 50 0 t50 0`} stroke="#fff" strokeWidth={4} fill="none" opacity={0.7} />
+        ))}
+        {/* the dock, with the family cheering */}
+        <rect x={-20} y={1560} width={1120} height={60} fill="#b5835a" {...ln} />
+        {[60, 300, 540, 780, 1020].map((px) => <rect key={px} x={px - 16} y={1620} width={32} height={340} fill="#8c6242" {...ln} strokeWidth={4} />)}
+        <Person look={RUN.dad} x={330} y={1580} s={0.72} wave />
+        <g transform="translate(330 1580) scale(0.72)"><Bib n="45" y={-262} /></g>
+        <Mom x={470} y={1576} s={0.68} sport armsUp smile="open" />
+        <g transform="translate(470 1576) scale(0.68)"><Bib n="46" y={-292} w={62} /></g>
+        {kids.map((k, i) => (
+          <g key={i}>
+            <Person look={i ? RUN.boy : RUN.girl} x={600 + i * 95} y={1580} s={0.72 * k.s} armsUp={i % 2 === 0} wave={i % 2 === 1} smile="open" jump={Math.abs(Math.sin(f / 5 + i)) * 18} />
+          </g>
+        ))}
+        {dog && <Dog x={850} y={1585} s={0.55} face={-1} />}
+      </Sketch>
+    </AbsoluteFill>
+  );
+};

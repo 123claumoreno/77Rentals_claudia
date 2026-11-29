@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, interpolate, random, useCurrentFrame, Easing} from 'remotion';
 import {loadFont as loadCaveat} from '@remotion/google-fonts/Caveat';
 import {outfit} from '../theme';
@@ -217,9 +217,23 @@ export const Dog: React.FC<{x: number; y: number; s?: number; walk?: number; fac
   );
 };
 
-/* Yellow Macondo butterfly, drawn style */
+/* What flutters through a story: Macondo butterflies (default) or race-day confetti. */
+export type Adorno = 'mariposas' | 'confeti';
+export const AdornoCtx = createContext<Adorno>('mariposas');
+const CONFETI = ['#e8866a', '#5fb3c1', '#E3B23C', '#8B3FA1', '#7fb069', '#e85d3b'];
+
+/* Yellow Macondo butterfly, drawn style (a spinning confetti strip when the story uses 'confeti') */
 export const Fly: React.FC<{x: number; y: number; s?: number; phase?: number; rot?: number}> = ({x, y, s = 1, phase = 0, rot = 0}) => {
   const frame = useCurrentFrame();
+  if (useContext(AdornoCtx) === 'confeti') {
+    const c = CONFETI[Math.abs(Math.round(phase * 3 + s * 10)) % CONFETI.length];
+    const flip = Math.cos((frame + phase) * 0.3);
+    return (
+      <g transform={`translate(${x} ${y}) rotate(${rot + frame * 4 + phase * 10}) scale(${s})`}>
+        <rect x={-22} y={-11 * Math.abs(flip) - 1} width={44} height={22 * Math.abs(flip) + 2} rx={4} fill={c} stroke={P.ink} strokeWidth={2.5} />
+      </g>
+    );
+  }
   const flap = 0.3 + 0.7 * Math.abs(Math.cos((frame + phase) * 0.5));
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>

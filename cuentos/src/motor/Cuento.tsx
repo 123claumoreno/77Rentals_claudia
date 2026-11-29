@@ -4,7 +4,7 @@
    light up as the narrator says them. Soft music (public/music.mp3) and scene sounds are optional. */
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, getStaticFiles, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Filters, P, Paper, hand} from '../story/kit';
+import {AdornoCtx, Filters, P, Paper, hand} from '../story/kit';
 import {FlyWipe} from '../story/Scenes';
 import {CastCtx} from '../cuento/people';
 import {ROOM_AT, SPLASH_AT} from '../cuento/Scenes';
@@ -81,6 +81,7 @@ export const Cuento: React.FC<{historia: Historia}> = ({historia: h}) => {
   const tl = timeline(h);
   return (
     <CastCtx.Provider value={h.reparto ?? CUENTO_CAST}>
+      <AdornoCtx.Provider value={h.adorno ?? 'mariposas'}>
       <AbsoluteFill style={{backgroundColor: P.paper}}>
         <Filters />
         {tl.map((s, i) => {
@@ -137,6 +138,7 @@ export const Cuento: React.FC<{historia: Historia}> = ({historia: h}) => {
           })}
         {h.musica !== false && <Musica bajita={tieneVoz(h)} />}
       </AbsoluteFill>
+      </AdornoCtx.Provider>
     </CastCtx.Provider>
   );
 };

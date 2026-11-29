@@ -10,10 +10,10 @@ export const ironman: Historia = {
     dog: true,
     title: 'Ironman Cartagena',
     checkin: 'Domingo 29 de noviembre',
-    puerta: '',
   },
+  adorno: 'confeti',
   escenas: [
-    {escena: 'puerta', texto: 'Dicen que hoy Cartagena amaneció corriendo.'},
+    {escena: 'bahia', texto: 'Hoy Cartagena amaneció nadando, pedaleando y corriendo.'},
     {escena: 'carrera', texto: 'La familia se puso los tenis: ¡hoy es el Ironman!', dicho: 'La familia se puso los tenis: ¡hoy es el Áironman!'},
     {escena: 'cerradas', texto: 'Desde muy temprano, varias calles amanecieron cerradas.'},
     {escena: 'reloj', texto: 'El Centro Histórico sigue cerrado hasta las 4 de la tarde.', dicho: 'El Centro Histórico sigue cerrado hasta las cuatro de la tarde.'},

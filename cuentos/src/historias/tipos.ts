@@ -11,6 +11,8 @@ export type Historia = {
   /** escena = a scene id from the style's library. texto = what shows on screen.
       dicho = optional: how the narrator should say it, when it differs (numbers in words, no brand). */
   escenas: {escena: string; texto: string; dicho?: string}[];
+  /** what flutters between scenes: 'mariposas' (default) or 'confeti' */
+  adorno?: 'mariposas' | 'confeti';
   /** soft background music (public/music.mp3). Default: on */
   musica?: boolean;
   /** sea / splash / night sounds in their scenes. Default: on */
