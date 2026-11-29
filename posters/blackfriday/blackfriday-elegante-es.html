@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Black Friday 77Rentals elegante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<style>
+  :root {
+    --purple: #341D63; --purple-dark: #251547; --purple-logo: #3B2055; --purple-light: #F1EEF6;
+    --gold: #CBA54D; --gold-light: #E0C585; --white: #FFFFFF;
+    --font-heading: 'Fraunces', Georgia, serif;
+    --font-body: 'General Sans', system-ui, sans-serif;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--white); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, var(--purple-dark) 0%, var(--purple) 100%); }
+
+  header { background: var(--purple-logo); text-align: center; padding: 6mm 0 5mm; border-bottom: .5mm solid var(--gold); }
+  header img { height: 25mm; display: block; margin: 0 auto; }
+
+  .hero { text-align: center; padding: 10mm 18mm 5mm; }
+  .kicker { font-size: 10.5pt; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-light); }
+  h1 { font-family: var(--font-heading); font-weight: 400; font-optical-sizing: auto; font-size: 41pt; line-height: 1.08; margin-top: 4mm; }
+  h1 em { color: var(--gold-light); font-style: italic; }
+  .rule { width: 26mm; height: .8mm; background: var(--gold); margin: 6mm auto 0; }
+  .sub { margin-top: 5mm; font-size: 12.5pt; color: var(--purple-light); letter-spacing: .04em; }
+
+  ol { list-style: none; flex: 1; padding: 4mm 22mm 0; display: flex; flex-direction: column; justify-content: center; }
+  li { display: grid; grid-template-columns: 24mm 1fr; align-items: center; column-gap: 7mm; padding: 5mm 0; border-top: .3mm solid rgba(203,165,77,.55); }
+  li:last-child { border-bottom: .3mm solid rgba(203,165,77,.55); }
+  .num { font-family: var(--font-heading); font-weight: 400; font-size: 46pt; line-height: 1; color: var(--gold); text-align: center; }
+  .step-title { font-family: var(--font-heading); font-size: 19pt; line-height: 1.2; }
+  .step-text { font-size: 12pt; line-height: 1.45; margin-top: 1.6mm; color: var(--purple-light); }
+  .step-text b { color: var(--gold-light); font-weight: 600; }
+  .big { color: var(--gold-light); font-style: italic; }
+
+  footer { background: var(--white); color: var(--purple); padding: 8mm 22mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm; border-top: 1.2mm solid var(--gold); margin-top: 5mm; }
+  .host-small { font-size: 9pt; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--muted, #6F677E); }
+  .host-name { font-family: var(--font-heading); font-size: 25pt; line-height: 1.1; margin-top: 1mm; }
+  .contact { margin-top: 2.5mm; font-size: 12pt; line-height: 1.55; }
+  .contact b { font-weight: 600; }
+  .qr { text-align: center; flex: none; }
+  .qr img { width: 27mm; height: 27mm; display: block; }
+  .qr small { display: block; color: var(--purple); font-size: 7.5pt; font-weight: 600; margin-top: 1.5mm; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header><img src="../../brand/logos/logo77.jpeg" alt="77Rentals"></header>
+
+  <div class="hero">
+    <div class="kicker">Black Friday</div>
+    <h1>Tiquetes económicos<br>en <em>cuatro pasos</em></h1>
+    <div class="rule"></div>
+    <p class="sub">Cartagena · Santa Marta · Bogotá</p>
+  </div>
+
+  <ol>
+    <li><div class="num">1</div><div>
+      <div class="step-title">Entra a Skyscanner</div>
+      <div class="step-text">Compara los precios de los vuelos <b>según las fechas que necesites</b>.</div>
+    </div></li>
+    <li><div class="num">2</div><div>
+      <div class="step-title">Ubica tu día y tu precio</div>
+      <div class="step-text">Entra directo a la <b>aerolínea con los mejores precios</b> para las fechas que necesitas.</div>
+    </div></li>
+    <li><div class="num">3</div><div>
+      <div class="step-title">Escríbenos cuando compres</div>
+      <div class="step-text">Con tus tiquetes listos, envíanos <b>ciudad, fechas y número de personas</b> y te enviamos la mejor opción.</div>
+    </div></li>
+    <li><div class="num">4</div><div>
+      <div class="step-title">Separa solo con el <span class="big">20%</span></div>
+      <div class="step-text">El saldo lo pagas al momento de la entrega del apartamento.</div>
+    </div></li>
+  </ol>
+
+  <footer>
+    <div>
+      <div class="host-small">Your host</div>
+      <div class="host-name">Claudia Moreno</div>
+      <div class="contact"><b>WhatsApp</b> 304 673 6241<br>77rentals.com · @co77rentals</div>
+    </div>
+    <div class="qr"><img src="../checkout/qr-whatsapp.svg" alt="QR WhatsApp"><small>ESCRÍBENOS</small></div>
+  </footer>
+</div>
+</body>
+</html>
