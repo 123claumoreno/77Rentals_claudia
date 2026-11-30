@@ -12,16 +12,17 @@ h1,h2{font-family:var(--font-heading);font-weight:400;margin:0}
 header{background:var(--purple-logo);color:#fff;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:5px solid var(--gold)}
 header img{height:76px;display:block}
 header .t{text-align:right}
-header h1{font-size:32px}
-header p{margin:4px 0 0;color:var(--gold-light);font-size:17px}
+header h1{font-size:30px}
+header p{margin:0;color:var(--gold-light);font-size:23px}
+header p b{font-weight:600;color:#fff}
 main{flex:1;padding:14px 40px 8px;display:flex;flex-direction:column;gap:10px}
 h2{font-size:20px;padding-bottom:4px;border-bottom:2px solid var(--gold);margin-bottom:6px}
 .col{display:flex;flex-direction:column;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.place{display:flex;justify-content:space-between;background:var(--purple-light);border-radius:12px;padding:12px 18px;font-size:17px}
+.place{display:flex;justify-content:space-between;background:var(--purple-light);border-radius:12px;padding:9px 18px;font-size:17px}
 .place b{font-weight:600}
 .dates{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.date{border:2px solid var(--gold);border-radius:12px;padding:7px 16px}
+.date{border:2px solid var(--gold);border-radius:12px;padding:5px 16px}
 .date small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 .date b{display:block;font-size:19px;font-weight:600}
 .date span{font-size:17px}
@@ -30,7 +31,7 @@ h2{font-size:20px;padding-bottom:4px;border-bottom:2px solid var(--gold);margin-
 .total{background:var(--purple);color:#fff;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:17px}
 .total b{color:var(--gold-light);font-size:23px;font-weight:600}
 ul{margin:0;padding:0;list-style:none}
-li{padding:3px 0 3px 24px;position:relative;border-bottom:1px solid var(--border)}
+li{padding:2px 0 2px 24px;position:relative;border-bottom:1px solid var(--border)}
 li::before{content:"";position:absolute;left:3px;top:10px;width:9px;height:9px;background:var(--gold);border-radius:50%}
 .pay{background:var(--purple-light);border-radius:10px;padding:7px 14px;margin-bottom:6px}
 .pay.due{border:2px solid var(--gold);background:#fff}
@@ -39,16 +40,16 @@ li::before{content:"";position:absolute;left:3px;top:10px;width:9px;height:9px;b
 .pay b{font-size:24px;font-weight:600}
 .card{border:2px solid var(--border);border-radius:12px;padding:8px 16px}
 .card h3{margin:0 0 4px;font-size:17px}
-.card p{margin:2px 0}
+.card p{margin:1px 0}
 .aviso{border:2px solid var(--gold);background:#fff;border-radius:12px;padding:8px 16px;font-size:16px}
 .aviso b{font-weight:600}
 .note{margin:0;font-size:14.5px;color:var(--muted)}
-footer{background:var(--purple-logo);color:#fff;padding:12px 40px;display:flex;justify-content:space-between;align-items:center;font-size:17px;border-top:5px solid var(--gold)}
+footer{background:var(--purple-logo);color:#fff;padding:10px 40px;display:flex;justify-content:space-between;align-items:center;font-size:17px;border-top:5px solid var(--gold)}
 footer b{color:var(--gold-light);font-weight:600}
 </style></head><body>
 <header>
   <img src="../brand/logos/logo77.jpeg" alt="77Rentals">
-  <div class="t"><h1>Reserva confirmada</h1><p>Aida Ordóñez</p></div>
+  <div class="t"><h1>Reserva confirmada</h1><p>Para: <b>Aida Ordóñez</b></p></div>
 </header>
 <main>
   <div class="place"><span><b>Cartagena</b>, sector Laguito</span><span>Edificio <b>Conquistador</b>, pisos 17, 11 y 10</span></div>
