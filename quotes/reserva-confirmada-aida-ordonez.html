@@ -33,6 +33,7 @@ ul{margin:0;padding:0;list-style:none}
 li{padding:3px 0 3px 24px;position:relative;border-bottom:1px solid var(--border)}
 li::before{content:"";position:absolute;left:3px;top:10px;width:9px;height:9px;background:var(--gold);border-radius:50%}
 .pay{background:var(--purple-light);border-radius:10px;padding:7px 14px;margin-bottom:6px}
+.pay.due{border:2px solid var(--gold);background:#fff}
 .pay.ok{background:var(--purple);color:#fff}.pay.ok small{color:var(--gold-light)}.pay.ok b{color:#fff}
 .pay small{display:block;color:var(--muted);font-size:14px}
 .pay b{font-size:24px;font-weight:600}
@@ -85,14 +86,15 @@ footer b{color:var(--gold-light);font-weight:600}
     </section>
     <section><h2>Estado del pago</h2>
       <div class="pay ok"><small>Anticipo recibido ✓</small><b>$792.000</b></div>
-      <div class="pay"><small>Saldo, al entregarles el hospedaje</small><b>$3.108.000</b></div>
+      <div class="pay due"><small>Segundo anticipo 30%, el 15 de enero de 2027</small><b>$1.170.000</b></div>
+      <div class="pay"><small>Saldo, al entregarles el hospedaje</small><b>$1.938.000</b></div>
     </section>
     </div>
   </div>
 
   <div class="aviso"><b>No incluido:</b> registro de $35.000 por cada apartamento, que se paga en la recepción.</div>
 
-  <section><h2>Datos para el pago del saldo</h2>
+  <section><h2>Datos para los pagos</h2>
     <div class="two" style="gap:14px">
       <div class="card"><h3>Claudia Moreno Velosa</h3>
         <p>Bancolombia, ahorros: <b>20444432854</b></p>
@@ -101,7 +103,7 @@ footer b{color:var(--gold-light);font-weight:600}
         <p>Llave Bancolombia: <b>@claudia8523</b></p></div>
       <div class="card"><h3>Roberto Carlos Ruiz Gómez</h3>
         <p>BBVA, ahorros: <b>0142274059</b></p>
-        <p class="note" style="margin-top:12px">Si necesitas el link para pagar el saldo con tarjeta de crédito, avísanos. Ese medio tiene un recargo del 7%.</p></div>
+        <p class="note" style="margin-top:12px">Si necesitas el link para pagar con tarjeta de crédito, avísanos. Ese medio tiene un recargo del 7%.</p></div>
     </div>
   </section>
 </main>
