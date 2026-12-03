@@ -1,0 +1,626 @@
+[
+ {
+  "texto": "para promover tu alojamiento este fin de año",
+  "dicho": "Propietarios de Delventto: seis tips para promover tu alojamiento este fin de año.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 5.593,
+  "palabras": [
+   {
+    "w": "Propietarios",
+    "s": 0,
+    "e": 0.72
+   },
+   {
+    "w": "de",
+    "s": 0.76,
+    "e": 0.8
+   },
+   {
+    "w": "Delventto:",
+    "s": 0.92,
+    "e": 1.92
+   },
+   {
+    "w": "seis",
+    "s": 2,
+    "e": 2.24
+   },
+   {
+    "w": "tips",
+    "s": 2.32,
+    "e": 2.64
+   },
+   {
+    "w": "para",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "promover",
+    "s": 2.88,
+    "e": 3.28
+   },
+   {
+    "w": "tu",
+    "s": 3.36,
+    "e": 3.44
+   },
+   {
+    "w": "alojamiento",
+    "s": 3.52,
+    "e": 4.16
+   },
+   {
+    "w": "este",
+    "s": 4.32,
+    "e": 4.64
+   },
+   {
+    "w": "fin",
+    "s": 4.72,
+    "e": 4.88
+   },
+   {
+    "w": "de",
+    "s": 4.92,
+    "e": 4.96
+   },
+   {
+    "w": "año.",
+    "s": 5.04,
+    "e": 5.52
+   }
+  ]
+ },
+ {
+  "texto": "Tenlo equipado y listo para la temporada",
+  "dicho": "Uno. Tenlo equipado y listo para la temporada. La próxima semana te comparto un checklist.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 7.421,
+  "palabras": [
+   {
+    "w": "Uno.",
+    "s": 0,
+    "e": 0.88
+   },
+   {
+    "w": "Tenlo",
+    "s": 0.96,
+    "e": 1.16
+   },
+   {
+    "w": "equipado",
+    "s": 1.2,
+    "e": 1.84
+   },
+   {
+    "w": "y",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "w": "listo",
+    "s": 2.08,
+    "e": 2.4
+   },
+   {
+    "w": "para",
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "w": "la",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "temporada.",
+    "s": 2.92,
+    "e": 3.92
+   },
+   {
+    "w": "La",
+    "s": 4,
+    "e": 4.08
+   },
+   {
+    "w": "próxima",
+    "s": 4.12,
+    "e": 4.48
+   },
+   {
+    "w": "semana",
+    "s": 4.56,
+    "e": 4.96
+   },
+   {
+    "w": "te",
+    "s": 5.04,
+    "e": 5.12
+   },
+   {
+    "w": "comparto",
+    "s": 5.24,
+    "e": 5.64
+   },
+   {
+    "w": "un",
+    "s": 5.68,
+    "e": 5.84
+   },
+   {
+    "w": "checklist.",
+    "s": 5.96,
+    "e": 7.36
+   }
+  ]
+ },
+ {
+  "texto": "Comparte tus mejores fotos",
+  "dicho": "Dos. Comparte tus mejores fotos en redes y en tus estados de WhatsApp, y ofrece descuentos especiales a familia, amigos y allegados.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 9.76,
+  "palabras": [
+   {
+    "w": "Dos.",
+    "s": 0,
+    "e": 0.96
+   },
+   {
+    "w": "Comparte",
+    "s": 1.08,
+    "e": 1.44
+   },
+   {
+    "w": "tus",
+    "s": 1.48,
+    "e": 1.6
+   },
+   {
+    "w": "mejores",
+    "s": 1.68,
+    "e": 2.16
+   },
+   {
+    "w": "fotos",
+    "s": 2.24,
+    "e": 2.56
+   },
+   {
+    "w": "en",
+    "s": 2.64,
+    "e": 2.72
+   },
+   {
+    "w": "redes",
+    "s": 2.84,
+    "e": 3.2
+   },
+   {
+    "w": "y",
+    "s": 3.28,
+    "e": 3.333
+   },
+   {
+    "w": "en",
+    "s": 3.387,
+    "e": 3.44
+   },
+   {
+    "w": "tus",
+    "s": 3.467,
+    "e": 3.52
+   },
+   {
+    "w": "estados",
+    "s": 3.6,
+    "e": 4
+   },
+   {
+    "w": "de",
+    "s": 4.08,
+    "e": 4.16
+   },
+   {
+    "w": "WhatsApp,",
+    "s": 4.64,
+    "e": 5.14
+   },
+   {
+    "w": "y",
+    "s": 5.16,
+    "e": 5.18
+   },
+   {
+    "w": "ofrece",
+    "s": 5.2,
+    "e": 5.52
+   },
+   {
+    "w": "descuentos",
+    "s": 5.64,
+    "e": 6.08
+   },
+   {
+    "w": "especiales",
+    "s": 6.16,
+    "e": 6.72
+   },
+   {
+    "w": "a",
+    "s": 6.8,
+    "e": 6.88
+   },
+   {
+    "w": "familia,",
+    "s": 6.92,
+    "e": 7.64
+   },
+   {
+    "w": "amigos",
+    "s": 7.68,
+    "e": 8.24
+   },
+   {
+    "w": "y",
+    "s": 8.32,
+    "e": 8.373
+   },
+   {
+    "w": "allegados.",
+    "s": 8.427,
+    "e": 9.76
+   }
+  ]
+ },
+ {
+  "texto": "¿Qué hace único tu alojamiento?",
+  "dicho": "Tres. Cuenta en tus estados qué hace único tu alojamiento, y por qué deberían reservar contigo.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 7.36,
+  "palabras": [
+   {
+    "w": "Tres.",
+    "s": 0,
+    "e": 1.04
+   },
+   {
+    "w": "Cuenta",
+    "s": 1.08,
+    "e": 1.36
+   },
+   {
+    "w": "en",
+    "s": 1.4,
+    "e": 1.44
+   },
+   {
+    "w": "tus",
+    "s": 1.48,
+    "e": 1.6
+   },
+   {
+    "w": "estados",
+    "s": 1.68,
+    "e": 2.16
+   },
+   {
+    "w": "qué",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "w": "hace",
+    "s": 2.56,
+    "e": 2.96
+   },
+   {
+    "w": "único",
+    "s": 3.04,
+    "e": 3.36
+   },
+   {
+    "w": "tu",
+    "s": 3.4,
+    "e": 3.44
+   },
+   {
+    "w": "alojamiento,",
+    "s": 3.56,
+    "e": 4.52
+   },
+   {
+    "w": "y",
+    "s": 4.56,
+    "e": 4.72
+   },
+   {
+    "w": "por",
+    "s": 4.84,
+    "e": 4.96
+   },
+   {
+    "w": "qué",
+    "s": 5.04,
+    "e": 5.12
+   },
+   {
+    "w": "deberían",
+    "s": 5.2,
+    "e": 5.6
+   },
+   {
+    "w": "reservar",
+    "s": 5.68,
+    "e": 6.08
+   },
+   {
+    "w": "contigo.",
+    "s": 6.24,
+    "e": 7.36
+   }
+  ]
+ },
+ {
+  "texto": "Que se sientan en casa",
+  "dicho": "Cuatro. Ofrece una experiencia para que se sientan en casa desde que llegan a Santa Marta.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 6.298,
+  "palabras": [
+   {
+    "w": "Cuatro.",
+    "s": 0,
+    "e": 0.96
+   },
+   {
+    "w": "Ofrece",
+    "s": 1.04,
+    "e": 1.36
+   },
+   {
+    "w": "una",
+    "s": 1.44,
+    "e": 1.52
+   },
+   {
+    "w": "experiencia",
+    "s": 1.6,
+    "e": 2.32
+   },
+   {
+    "w": "para",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "w": "que",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "w": "se",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "sientan",
+    "s": 2.84,
+    "e": 3.12
+   },
+   {
+    "w": "en",
+    "s": 3.2,
+    "e": 3.36
+   },
+   {
+    "w": "casa",
+    "s": 3.44,
+    "e": 3.76
+   },
+   {
+    "w": "desde",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "w": "que",
+    "s": 4.16,
+    "e": 4.24
+   },
+   {
+    "w": "llegan",
+    "s": 4.28,
+    "e": 4.56
+   },
+   {
+    "w": "a",
+    "s": 4.6,
+    "e": 4.64
+   },
+   {
+    "w": "Santa",
+    "s": 4.72,
+    "e": 4.96
+   },
+   {
+    "w": "Marta.",
+    "s": 5.04,
+    "e": 6.24
+   }
+  ]
+ },
+ {
+  "texto": "Responde rápido",
+  "dicho": "Cinco. Responde rápido. En temporada, muchos huéspedes reservan con quien les contesta primero.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 7.2,
+  "palabras": [
+   {
+    "w": "Cinco.",
+    "s": 0,
+    "e": 0.96
+   },
+   {
+    "w": "Responde",
+    "s": 1.04,
+    "e": 1.52
+   },
+   {
+    "w": "rápido.",
+    "s": 1.68,
+    "e": 2.56
+   },
+   {
+    "w": "En",
+    "s": 2.64,
+    "e": 2.72
+   },
+   {
+    "w": "temporada,",
+    "s": 2.84,
+    "e": 3.48
+   },
+   {
+    "w": "muchos",
+    "s": 3.52,
+    "e": 3.84
+   },
+   {
+    "w": "huéspedes",
+    "s": 3.92,
+    "e": 4.4
+   },
+   {
+    "w": "reservan",
+    "s": 4.52,
+    "e": 4.88
+   },
+   {
+    "w": "con",
+    "s": 4.96,
+    "e": 5.04
+   },
+   {
+    "w": "quien",
+    "s": 5.12,
+    "e": 5.2
+   },
+   {
+    "w": "les",
+    "s": 5.28,
+    "e": 5.36
+   },
+   {
+    "w": "contesta",
+    "s": 5.44,
+    "e": 5.92
+   },
+   {
+    "w": "primero.",
+    "s": 6.04,
+    "e": 7.2
+   }
+  ]
+ },
+ {
+  "texto": "Pide reseñas y recomendaciones",
+  "dicho": "Seis. Al despedir a tus huéspedes, pídeles una reseña y que te recomienden.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 5.76,
+  "palabras": [
+   {
+    "w": "Seis.",
+    "s": 0,
+    "e": 1.04
+   },
+   {
+    "w": "Al",
+    "s": 1.12,
+    "e": 1.2
+   },
+   {
+    "w": "despedir",
+    "s": 1.32,
+    "e": 1.6
+   },
+   {
+    "w": "a",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "w": "tus",
+    "s": 1.8,
+    "e": 1.92
+   },
+   {
+    "w": "huéspedes,",
+    "s": 2,
+    "e": 2.88
+   },
+   {
+    "w": "pídeles",
+    "s": 2.96,
+    "e": 3.36
+   },
+   {
+    "w": "una",
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "w": "reseña",
+    "s": 3.6,
+    "e": 4.16
+   },
+   {
+    "w": "y",
+    "s": 4.24,
+    "e": 4.32
+   },
+   {
+    "w": "que",
+    "s": 4.36,
+    "e": 4.4
+   },
+   {
+    "w": "te",
+    "s": 4.48,
+    "e": 4.56
+   },
+   {
+    "w": "recomienden.",
+    "s": 4.64,
+    "e": 5.76
+   }
+  ]
+ },
+ {
+  "texto": "¿Hablamos?",
+  "dicho": "¿Hablamos? Escríbeme por WhatsApp.",
+  "vozId": "kcQkGnn0HAT2JRDQ4Ljp",
+  "dur": 2.48,
+  "palabras": [
+   {
+    "w": "¿Hablamos?",
+    "s": 0,
+    "e": 1.04
+   },
+   {
+    "w": "Escríbeme",
+    "s": 1.08,
+    "e": 1.6
+   },
+   {
+    "w": "por",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "w": "WhatsApp.",
+    "s": 2,
+    "e": 2.48
+   }
+  ]
+ }
+]
