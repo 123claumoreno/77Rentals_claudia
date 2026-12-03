@@ -386,6 +386,100 @@ const DibujoCasa: React.FC = () => {
   );
 };
 
+const DibujoRapido: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = pop(f, 12, 10);
+  const b = pop(f, 30, 10);
+  const aguja = f * 9;
+  return (
+    <>
+      <Velocidad color={doradoClaro} cx={440} cy={380} />
+      {/* celular con el chat */}
+      <g transform="rotate(-4 420 390)">
+        <rect x={250} y={60} width={340} height={640} rx={48} fill={tinta} />
+        <rect x={270} y={110} width={300} height={550} rx={20} fill={moradoClaro} />
+        <rect x={270} y={110} width={300} height={70} rx={20} fill={morado} />
+        <text x={420} y={156} textAnchor="middle" fontFamily={outfit} fontWeight={600} fontSize={28} fill={blanco}>
+          Huésped
+        </text>
+        <g transform={`translate(284 220) scale(${a})`}>
+          <rect width={262} height={84} rx={18} fill={blanco} stroke={tinta} strokeWidth={5} />
+          <text x={18} y={52} fontFamily={outfit} fontWeight={600} fontSize={28} fill={tinta}>
+            ¿Está disponible?
+          </text>
+        </g>
+        <g transform={`translate(296 340) scale(${b})`}>
+          <rect width={262} height={84} rx={18} fill={dorado} stroke={tinta} strokeWidth={5} />
+          <text x={20} y={52} fontFamily={outfit} fontWeight={600} fontSize={28} fill={tinta}>
+            ¡Sí! Te cuento...
+          </text>
+        </g>
+      </g>
+      {/* cronómetro */}
+      <g transform={`translate(720 540) rotate(${Math.sin(f / 2) * 4})`}>
+        <rect x={-22} y={-110} width={44} height={30} rx={8} fill={morado} stroke={tinta} strokeWidth={6} />
+        <circle r={95} fill={blanco} stroke={tinta} strokeWidth={9} />
+        <circle r={8} fill={tinta} />
+        <line x1={0} y1={0} x2={0} y2={-70} stroke="#E0457B" strokeWidth={9} strokeLinecap="round" transform={`rotate(${aguja})`} />
+      </g>
+      {/* rayo */}
+      <path d="M150 470 L230 330 L200 420 L270 410 L170 590 L205 480 Z" fill={dorado} stroke={tinta} strokeWidth={7} strokeLinejoin="round" transform={`scale(${pop(f, 20, 7)})`} style={{transformOrigin: '210px 460px'}} />
+      <Brillo x={130} y={640} at={40} s={0.7} />
+    </>
+  );
+};
+
+const DibujoResenas: React.FC = () => {
+  const f = useCurrentFrame();
+  const estrella = 'M0 -50 L13 -16 L48 -15 L21 6 L30 40 L0 20 L-30 40 L-21 6 L-48 -15 L-13 -16 Z';
+  const s = pop(f, 6, 11);
+  return (
+    <>
+      <Velocidad color={doradoClaro} cx={440} cy={420} />
+      {/* globo de la anfitriona */}
+      <g transform={`translate(400 170) scale(${s})`}>
+        <rect x={-300} y={-80} width={560} height={130} rx={30} fill={blanco} stroke={tinta} strokeWidth={8} />
+        <path d="M-40 48 L-10 110 L20 48" fill={blanco} stroke={tinta} strokeWidth={8} strokeLinejoin="round" />
+        <rect x={-36} y={40} width={52} height={14} fill={blanco} />
+        <text x={-20} y={8} textAnchor="middle" fontFamily={fraunces} fontWeight={900} fontSize={42} fill={morado}>
+          ¿Nos dejas tu reseña?
+        </text>
+      </g>
+      {/* tarjeta con estrellas que se van llenando */}
+      <g transform="rotate(-3 440 430)">
+        <rect x={110} y={330} width={660} height={200} rx={26} fill={blanco} stroke={tinta} strokeWidth={9} />
+        {[0, 1, 2, 3, 4].map((i) => {
+          const k = pop(f, 24 + i * 7, 7);
+          return (
+            <g key={i} transform={`translate(${190 + i * 125} 432)`}>
+              <path d={estrella} fill={moradoClaro} stroke={tinta} strokeWidth={6} strokeLinejoin="round" />
+              <path d={estrella} fill={dorado} stroke={tinta} strokeWidth={6} strokeLinejoin="round" transform={`scale(${k})`} />
+            </g>
+          );
+        })}
+      </g>
+      {/* corazones de recomendación */}
+      {[0, 1, 2, 3].map((i) => {
+        if (f < 60 + i * 8) return null;
+        const k = ((f - 60 - i * 8) % 50) / 50;
+        return (
+          <path
+            key={i}
+            d="M0 12 C-30 -10 -18 -36 0 -20 C18 -36 30 -10 0 12 Z"
+            fill="#E0457B"
+            stroke={tinta}
+            strokeWidth={4}
+            transform={`translate(${200 + i * 160 + Math.sin(k * 6 + i) * 16} ${700 - k * 160}) scale(${1.3 - k * 0.3})`}
+            opacity={1 - k}
+          />
+        );
+      })}
+      <Brillo x={90} y={300} at={50} s={0.7} />
+      <Brillo x={800} y={600} at={58} s={0.8} />
+    </>
+  );
+};
+
 /* ---- escenas ---- */
 const Portada: React.FC<{d: Datos}> = ({d}) => {
   const f = useCurrentFrame();
@@ -484,6 +578,8 @@ export const ESCENAS_COMIC: Record<string, React.FC<{d: Datos}>> = {
   fotos: tip(DibujoFotos, '#FFF8E6'),
   unico: tip(DibujoUnico, '#FFF8E6'),
   encasa: tip(DibujoCasa, doradoClaro),
+  rapido: tip(DibujoRapido, '#FFF8E6'),
+  resenas: tip(DibujoResenas, '#FFF8E6'),
   cierre: Cierre,
 };
 
