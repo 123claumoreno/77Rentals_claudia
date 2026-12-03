@@ -8,6 +8,8 @@ This folder is a small Remotion project for making "Estilo Cuento" storybook vid
 - 77Rentals manages vacation apartments in Santa Marta (Edificio Delventto, Pozos Colorados), Cartagena and Bogotá. Website: 77rentals.com. WhatsApp: +57 304 673 6241.
 - Brand colours: purple #8B3FA1 / #5E2370 / #3A1248, gold #E3B23C / #F2D58A, cream #FBF7F0. The logo is `public/img/logo.jpeg`.
 - Don't install new packages or upgrade versions unless Claudia asks. If something fails, explain it simply and propose a fix before doing anything big.
+- **Estilo Cómic** (`src/estilos/comic/`, hoja `ESTILO.md`): viñetas de cómic con los colores de `brand/BRAND.md`. Ejemplo: `src/historias/delventto-fin-de-ano.ts` (video `Comic-delventto-fin-de-ano`).
+- If rendering fails with `ERR_CERT_AUTHORITY_INVALID` (fonts can't load), add `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 - Never put guests' personal data (phones, ID documents) in videos or files.
 
 ## Claudia works from her phone (Claude Code on the web)
