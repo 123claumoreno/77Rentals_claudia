@@ -8,6 +8,7 @@ import {AbsoluteFill, Audio, Img, Sequence, getStaticFiles, interpolate, spring,
 import {loadFont as loadFraunces} from '@remotion/google-fonts/Fraunces';
 import {outfit} from '../../theme';
 import type {Historia} from '../../historias/tipos';
+import {Narracion, VOZ_INICIO, tieneVoz, vozDe} from '../../motor/voz';
 
 const FPS = 30;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -508,8 +509,11 @@ const linea = (h: Historia) => {
   return h.escenas.map((e, i) => {
     const Comp = ESCENAS_COMIC[e.escena];
     if (!Comp) throw new Error(`Escena desconocida en "${h.id}": ${e.escena}`);
-    const dur = Math.round((e.segundos ?? 5) * FPS);
-    const s = {from: at, dur, i, Comp, e};
+    // con voz, la escena dura al menos lo que dura su frase (más un respiro)
+    const voz = vozDe(h, i, e.texto);
+    const conVoz = voz ? VOZ_INICIO + Math.ceil((voz.dur + 0.5) * FPS) : 0;
+    const dur = Math.max(Math.round((e.segundos ?? 5) * FPS), conVoz);
+    const s = {from: at, dur, i, Comp, e, voz};
     at += dur;
     return s;
   });
@@ -520,12 +524,18 @@ export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
   const {durationInFrames} = useVideoConfig();
   const musica = h.musica !== false && getStaticFiles().some((s) => s.name === 'music.mp3');
   const ls = linea(h);
+  const v = tieneVoz(h) ? 0.12 : 0.4; // la música baja cuando habla la voz
   const half = ESTILO.barrido / 2;
   return (
     <AbsoluteFill style={{background: moradoClaro}}>
-      {ls.map(({from, dur, i, Comp, e}) => (
+      {ls.map(({from, dur, i, Comp, e, voz}) => (
         <Sequence key={i} from={from} durationInFrames={dur}>
           <Comp d={e} />
+          {voz && (
+            <Sequence from={VOZ_INICIO}>
+              <Narracion id={h.id} i={i} />
+            </Sequence>
+          )}
         </Sequence>
       ))}
       {ls.slice(1).map(({from, i}) => (
@@ -533,7 +543,7 @@ export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
           <Barrido />
         </Sequence>
       ))}
-      {musica && <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, 0.4, 0.4, 0], clamp)} />}
+      {musica && <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, v, v, 0], clamp)} />}
     </AbsoluteFill>
   );
 };
