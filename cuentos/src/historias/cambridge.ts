@@ -6,7 +6,7 @@ export const cambridge: Historia = {
   estilo: 'comic',
   escenas: [
     {escena: 'portada', texto: "Once upon a time, there was a teacher named Claudia Moreno, at a well-known school in Cajicá."},
-    {escena: 'claudia', texto: "That's me! Golden curls. Pants, never skirts. Elegant and gorgeous. Obviously."},
+    {escena: 'claudia', texto: "Yes, that's me. Ready for anything... or so I thought."},
     {escena: 'examen', texto: "Then the big day arrived: the Cambridge English exam. Headphones on."},
     {escena: 'speaking', texto: "Last part: speaking. Pick any topic and talk for five minutes."},
     {escena: 'shopping', texto: "For some reason, I picked shopping. And my brain went straight to... Victoria's Secret."},

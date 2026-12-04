@@ -200,11 +200,6 @@ const Portada: React.FC = () => {
 const Claudia: React.FC = () => {
   const f = useCurrentFrame();
   const entra = pop(f, 0);
-  const tags: {x: number; y: number; t: string; at: number; ax: number; ay: number}[] = [
-    {x: 40, y: 120, t: 'GOLDEN CURLS', at: 14, ax: 330, ay: 230},
-    {x: 640, y: 470, t: 'ELEGANT', at: 26, ax: 590, ay: 560},
-    {x: 30, y: 760, t: 'PANTS. ALWAYS.', at: 38, ax: 380, ay: 880},
-  ];
   return (
     <>
       <rect width={W} height={H} fill="#FF7EB6" />
@@ -213,35 +208,7 @@ const Claudia: React.FC = () => {
       <g transform={`translate(${W / 2}, 1100) scale(${entra}) translate(${-W / 2}, -1100)`}>
         <Persona x={290} y={150} s={1} gesto="picara" brazoDer={150 + Math.sin(f / 4) * 12} />
       </g>
-      {tags.map((t, i) => {
-        const p = pop(f, t.at);
-        if (f < t.at) return null;
-        const w = t.t.length * 30 + 110;
-        return (
-          <g key={i}>
-            <path d={`M${t.x + w / 2},${t.y + 70} L${t.ax},${t.ay}`} stroke={INK} strokeWidth={6} strokeDasharray="14 10" opacity={p} />
-            <circle cx={t.ax} cy={t.ay} r={10 * p} fill={INK} />
-            <g transform={`translate(${t.x + w / 2}, ${t.y + 35}) scale(${p}) rotate(${i % 2 ? 4 : -4})`}>
-              <rect x={-w / 2} y={-38} width={w} height={76} rx={10} fill="#FFE45C" stroke={INK} strokeWidth={6} />
-              <text x={-w / 2 + 30} y={2} dominantBaseline="central" fontFamily={bangers} fontSize={54} fill={INK} letterSpacing={2}>
-                {t.t}
-              </text>
-              <Check x={w / 2 - 70} y={4} s={0.8} />
-            </g>
-          </g>
-        );
-      })}
-      {/* a skirt, crossed out */}
-      {f > 50 && (
-        <g transform={`translate(800, 860) scale(${pop(f, 50)}) rotate(8)`}>
-          <circle r={95} fill="#fff" stroke={INK} strokeWidth={7} />
-          <path d="M-40,-50 L40,-50 L70,50 L-70,50 Z" fill="#FF9DC8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-          <path d="M-20,-50 L-35,50 M0,-50 L0,50 M20,-50 L35,50" stroke={INK} strokeWidth={3} />
-          <circle r={95} fill="none" stroke="#E5262E" strokeWidth={16} />
-          <path d="M-66,-66 L66,66" stroke="#E5262E" strokeWidth={16} strokeLinecap="round" />
-        </g>
-      )}
-      {[[150, 470], [860, 260], [720, 1030], [110, 1050]].map(([x, y], i) => (
+      {[[150, 470], [860, 260], [720, 1030], [110, 1050], [180, 180], [830, 640]].map(([x, y], i) => (
         <path key={i} d={estrella(x, y, 34, 10, 4)} fill="#fff" stroke={INK} strokeWidth={4} transform={`rotate(${f * 3 + i * 40}, ${x}, ${y}) scale(1)`} opacity={0.6 + 0.4 * Math.sin(f / 5 + i)} />
       ))}
     </>
