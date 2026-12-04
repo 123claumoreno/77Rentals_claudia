@@ -285,7 +285,7 @@ const Speaking: React.FC = () => {
           Choose a topic.
         </text>
         <text x={402} y={210} textAnchor="middle" fontFamily={comic} fontWeight={700} fontSize={46} fill={INK}>
-          Talk freely for:
+          Talk continuously for:
         </text>
         <text x={402} y={300} textAnchor="middle" fontFamily={bangers} fontSize={110} fill="#E5262E" stroke={INK} strokeWidth={4} paintOrder="stroke">
           5:00
