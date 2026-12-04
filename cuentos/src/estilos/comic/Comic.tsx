@@ -4,7 +4,7 @@
    Voice works as in every style (src/motor/voz.ts). */
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, continueRender, delayRender, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Narracion, VOZ_INICIO, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
+import {Narracion, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
 import type {Historia} from '../../historias/tipos';
 import {Persona, type Look} from './Personas';
 
@@ -31,6 +31,11 @@ export const ESTILO = {
   papel: '#FFF6E5',
   caja: '#FFE45C',
   porPalabra: 0.3,
+  /** narrator speed: 1.32 = a bit faster, influencer style (keeps the voice's pitch) */
+  ritmoVoz: 1.32,
+  /** frames before the voice starts, and seconds of pause after each line */
+  vozInicio: 3,
+  pausa: 0.1,
 };
 
 /* ---------------- small comic pieces ---------------- */
@@ -266,7 +271,7 @@ const Examen: React.FC = () => {
 const Speaking: React.FC = () => {
   const f = useCurrentFrame();
   const temas = ['TRAVEL', 'FOOD', 'SPORTS', 'SHOPPING'];
-  const elige = 52;
+  const elige = 60;
   return (
     <>
       <rect width={W} height={H} fill="#C5F0C0" />
@@ -312,7 +317,7 @@ const Speaking: React.FC = () => {
 
 const Shopping: React.FC = () => {
   const f = useCurrentFrame();
-  const cambio = 48;
+  const cambio = 118; // when the narrator says "Victoria's Secret"
   const k = interpolate(f, [cambio, cambio + 10], [0, 1], clamp);
   return (
     <>
@@ -464,7 +469,7 @@ const PROFES: Look[] = [
 
 const Fin: React.FC = () => {
   const f = useCurrentFrame();
-  const fin = 50;
+  const fin = 72; // when the narrator says "The end"
   // back row: small, heads between y 300 and 400; front row: heads between 450 and 620.
   // The laughs stay above y 240, so they never cover a face.
   const atras = [
@@ -520,7 +525,7 @@ const linea = (h: Historia) => {
     const def = ESCENAS_COMIC[e.escena];
     if (!def) throw new Error(`Escena desconocida en "${h.id}": ${e.escena}`);
     const voz = vozDe(h, i, e.texto);
-    const secs = voz ? VOZ_INICIO / FPS + voz.dur + 0.35 : segundos(e.texto);
+    const secs = voz ? ESTILO.vozInicio / FPS + voz.dur / ESTILO.ritmoVoz + ESTILO.pausa : segundos(e.texto);
     const dur = Math.max(def.min, Math.ceil(secs * FPS));
     const s = {from: at, dur, voz, i, def, ...e};
     at += dur;
@@ -555,7 +560,7 @@ const Caja: React.FC<{texto: string; voz?: LineaVoz; n: number}> = ({texto, voz,
         }}
       >
         {words.map((w, i) => {
-          const at = voz ? VOZ_INICIO / FPS + momentoPalabra(voz, i, words.length) : 0.3 + i * ESTILO.porPalabra;
+          const at = voz ? ESTILO.vozInicio / FPS + momentoPalabra(voz, i, words.length) / ESTILO.ritmoVoz : 0.3 + i * ESTILO.porPalabra;
           const k = interpolate(t, [at - 0.02, at + 0.1], [0, 1], clamp);
           return (
             <span key={i} style={{display: 'inline-block', opacity: 0.15 + 0.85 * k, transform: `scale(${0.85 + 0.15 * k})`, marginRight: 14}}>
@@ -623,8 +628,8 @@ export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
             </Vineta>
             {s.texto && <Caja texto={s.texto} voz={s.voz} n={s.i} />}
             {s.voz && (
-              <Sequence from={VOZ_INICIO}>
-                <Narracion id={h.id} i={s.i} />
+              <Sequence from={ESTILO.vozInicio}>
+                <Narracion id={h.id} i={s.i} ritmo={ESTILO.ritmoVoz} />
               </Sequence>
             )}
           </Sequence>
