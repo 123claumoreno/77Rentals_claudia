@@ -15,6 +15,8 @@ type Props = {
   y: number;
   s?: number;
   quien?: 'claudia' | 'mentora';
+  /** a different teacher (overrides quien) */
+  look?: Look;
   gesto?: Gesto;
   /** arm angles in degrees: 0 = hanging down, 160 = raised */
   brazoIzq?: number;
@@ -50,11 +52,34 @@ const Rizos: React.FC = () => {
   );
 };
 
-const Bob: React.FC<{front?: boolean}> = ({front}) =>
+/** another teacher's look: hair, clothes, skin */
+export type Look = {pelo: string; peinado: 'bob' | 'corto' | 'cola'; saco: string; solapa: string; pantalon: string; piel: string; gafas?: boolean};
+const MENTORA: Look = {pelo: '#3B2A20', peinado: 'bob', saco: '#2A9D8F', solapa: '#1F7A6E', pantalon: '#6B6B7B', piel: SKIN, gafas: true};
+
+const Bob: React.FC<{front?: boolean; color?: string}> = ({front, color = '#3B2A20'}) =>
   front ? (
-    <path d="M108,175 Q120,92 200,88 Q282,92 294,175 Q250,130 200,150 Q150,128 108,175 Z" fill="#3B2A20" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M108,175 Q120,92 200,88 Q282,92 294,175 Q250,130 200,150 Q150,128 108,175 Z" fill={color} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
   ) : (
-    <path d="M92,200 Q88,82 200,76 Q312,82 308,200 L314,300 Q262,312 250,280 L150,280 Q138,312 86,300 Z" fill="#3B2A20" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M92,200 Q88,82 200,76 Q312,82 308,200 L314,300 Q262,312 250,280 L150,280 Q138,312 86,300 Z" fill={color} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+  );
+
+const PeloAtras: React.FC<{look: Look}> = ({look}) =>
+  look.peinado === 'bob' ? (
+    <Bob color={look.pelo} />
+  ) : look.peinado === 'cola' ? (
+    <>
+      <ellipse cx={300} cy={150} rx={44} ry={70} fill={look.pelo} stroke={INK} strokeWidth={6} transform="rotate(25, 300, 150)" />
+      <path d="M100,200 Q96,84 200,78 Q304,84 300,200 Z" fill={look.pelo} stroke={INK} strokeWidth={6} />
+    </>
+  ) : null;
+
+const PeloDelante: React.FC<{look: Look}> = ({look}) =>
+  look.peinado === 'corto' ? (
+    <path d="M104,196 Q96,84 200,80 Q304,84 296,196 Q286,128 200,126 Q114,128 104,196 Z" fill={look.pelo} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+  ) : look.peinado === 'cola' ? (
+    <path d="M106,180 Q112,90 200,86 Q288,90 294,180 Q262,120 160,138 Q126,146 106,180 Z" fill={look.pelo} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+  ) : (
+    <Bob front color={look.pelo} />
   );
 
 const Ojos: React.FC<{gesto: Gesto; parpadeo: boolean; pestanas: boolean}> = ({gesto, parpadeo, pestanas}) => {
@@ -120,22 +145,24 @@ const Boca: React.FC<{gesto: Gesto; labial: string; f: number}> = ({gesto, labia
   }
 };
 
-const Brazo: React.FC<{px: number; ang: number; color: string; manga?: string}> = ({px, ang, color, manga}) => (
+const Brazo: React.FC<{px: number; ang: number; color: string; manga?: string; piel?: string}> = ({px, ang, color, manga, piel = SKIN}) => (
   <g transform={`rotate(${ang}, ${px}, 352)`}>
     <rect x={px - 22} y={340} width={44} height={205} rx={22} fill={color} stroke={INK} strokeWidth={6} />
     {manga && <rect x={px - 22} y={505} width={44} height={20} fill={manga} stroke={INK} strokeWidth={4} />}
-    <circle cx={px} cy={560} r={22} fill={SKIN} stroke={INK} strokeWidth={6} />
+    <circle cx={px} cy={560} r={22} fill={piel} stroke={INK} strokeWidth={6} />
   </g>
 );
 
-export const Persona: React.FC<Props> = ({x, y, s = 1, quien = 'claudia', gesto = 'sonrisa', brazoIzq = 8, brazoDer = 8, audifonos, fase = 0, rebote = 0, flip}) => {
+export const Persona: React.FC<Props> = ({x, y, s = 1, quien = 'claudia', gesto = 'sonrisa', brazoIzq = 8, brazoDer = 8, audifonos, fase = 0, rebote = 0, flip, look}) => {
   const f = useCurrentFrame() + fase;
   const parpadeo = f % 84 > 78;
   const bob = rebote ? -Math.abs(Math.sin(f / 4)) * rebote : Math.sin(f / 14) * 3;
-  const c = quien === 'claudia';
-  const saco = c ? '#5E2370' : '#2A9D8F';
-  const solapa = c ? '#45174F' : '#1F7A6E';
-  const pantalon = c ? '#1E1A2B' : '#6B6B7B';
+  const c = !look && quien === 'claudia';
+  const lk = look ?? MENTORA;
+  const saco = c ? '#5E2370' : lk.saco;
+  const solapa = c ? '#45174F' : lk.solapa;
+  const pantalon = c ? '#1E1A2B' : lk.pantalon;
+  const piel = c ? SKIN : lk.piel;
   const labial = c ? '#C9375A' : '#A6445A';
   return (
     <g transform={`translate(${x + (flip ? 400 * s : 0)}, ${y + bob}) scale(${flip ? -s : s}, ${s})`}>
@@ -146,10 +173,10 @@ export const Persona: React.FC<Props> = ({x, y, s = 1, quien = 'claudia', gesto 
       <path d="M108,930 L196,930 L190,952 L96,956 Z" fill={c ? '#CBA54D' : '#3B2A20'} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d="M204,930 L292,930 L304,956 L210,952 Z" fill={c ? '#CBA54D' : '#3B2A20'} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       {/* hair behind */}
-      {c ? <Rizos /> : <Bob />}
+      {c ? <Rizos /> : <PeloAtras look={lk} />}
       {/* arms behind the body */}
-      <Brazo px={128} ang={brazoIzq} color={saco} />
-      <Brazo px={272} ang={-brazoDer} color={saco} />
+      <Brazo px={128} ang={brazoIzq} color={saco} piel={piel} />
+      <Brazo px={272} ang={-brazoDer} color={saco} piel={piel} />
       {/* neck and torso */}
       <rect x={180} y={285} width={40} height={60} fill={SKIN_SHADE} stroke={INK} strokeWidth={5} />
       <path d="M112,352 Q118,332 160,330 L240,330 Q282,332 288,352 L268,600 L132,600 Z" fill={saco} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
@@ -161,7 +188,7 @@ export const Persona: React.FC<Props> = ({x, y, s = 1, quien = 'claudia', gesto 
       <rect x={188} y={576} width={24} height={26} rx={4} fill="#CBA54D" stroke={INK} strokeWidth={3} />
       <circle cx={200} cy={500} r={7} fill={c ? '#CBA54D' : '#fff'} stroke={INK} strokeWidth={2} />
       {/* head */}
-      <ellipse cx={200} cy={200} rx={96} ry={104} fill={SKIN} stroke={INK} strokeWidth={6} />
+      <ellipse cx={200} cy={200} rx={96} ry={104} fill={piel} stroke={INK} strokeWidth={6} />
       {c ? (
         <>
           <circle cx={106} cy={232} r={10} fill="#E8C35A" stroke={INK} strokeWidth={3} />
@@ -210,12 +237,14 @@ export const Persona: React.FC<Props> = ({x, y, s = 1, quien = 'claudia', gesto 
         </g>
       ) : (
         <>
-          <Bob front />
-          <g fill="none" stroke={INK} strokeWidth={5}>
-            <circle cx={165} cy={208} r={30} />
-            <circle cx={235} cy={208} r={30} />
-            <path d="M195,206 L205,206 M135,204 L104,196 M265,204 L296,196" />
-          </g>
+          <PeloDelante look={lk} />
+          {lk.gafas && (
+            <g fill="none" stroke={INK} strokeWidth={5}>
+              <circle cx={165} cy={208} r={30} />
+              <circle cx={235} cy={208} r={30} />
+              <path d="M195,206 L205,206 M135,204 L104,196 M265,204 L296,196" />
+            </g>
+          )}
         </>
       )}
       {audifonos && (

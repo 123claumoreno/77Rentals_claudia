@@ -6,7 +6,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, continueRender, delayRender, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Narracion, VOZ_INICIO, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
 import type {Historia} from '../../historias/tipos';
-import {Persona} from './Personas';
+import {Persona, type Look} from './Personas';
 
 /* fonts served from public/fonts (the renderer can't fetch Google Fonts through the cloud proxy) */
 const bangers = 'ComicBangers';
@@ -453,20 +453,43 @@ const Mentora: React.FC = () => {
   );
 };
 
+/* the other teachers at the meeting (made-up looks, just to fill the room) */
+const PROFES: Look[] = [
+  {pelo: '#1E1410', peinado: 'corto', saco: '#E07A3F', solapa: '#B85E2C', pantalon: '#3A3A48', piel: '#C68B5E'},
+  {pelo: '#8A4B2A', peinado: 'cola', saco: '#3E6FD1', solapa: '#2D55A8', pantalon: '#2A2A38', piel: '#F2C7A0'},
+  {pelo: '#555', peinado: 'corto', saco: '#7A8B3C', solapa: '#5E6D2C', pantalon: '#4A3F35', piel: '#E3B48C', gafas: true},
+  {pelo: '#2A1A14', peinado: 'bob', saco: '#D64C6E', solapa: '#B03656', pantalon: '#2E2A3A', piel: '#A86F4C'},
+  {pelo: '#C9A24A', peinado: 'cola', saco: '#5B5B8F', solapa: '#44446E', pantalon: '#333', piel: '#F5D2B5'},
+];
+
 const Fin: React.FC = () => {
   const f = useCurrentFrame();
   const fin = 50;
+  // back row: small, heads between y 300 and 400; front row: heads between 450 and 620.
+  // The laughs stay above y 240, so they never cover a face.
+  const atras = [
+    {x: 10, look: PROFES[0]},
+    {x: 230, look: PROFES[1]},
+    {x: 590, look: PROFES[2]},
+    {x: 800, look: PROFES[3]},
+  ];
   return (
     <>
       <rect width={W} height={H} fill="#FF7EB6" />
       <Rayos color="#FF9DC8" cy={620} />
       <Puntos color="#fff" id="pf" op={0.25} />
-      <Persona x={60} y={330} s={0.78} quien="mentora" gesto="risa" rebote={16} brazoDer={40} fase={7} />
-      <Persona x={560} y={330} s={0.78} gesto="risa" rebote={16} brazoIzq={40} brazoDer={30} />
-      <Sfx x={250} y={100} texto="HA HA HA!" at={4} size={72} fondo="#FFE45C" color="#FF5DA2" rot={-10} />
-      <Sfx x={730} y={120} texto="JA JA JA!" at={14} size={64} fondo="#3EC6E0" color="#FFE45C" rot={8} />
+      {atras.map((p, i) => (
+        <Persona key={i} x={p.x} y={290} s={0.43} look={p.look} gesto="risa" rebote={10} fase={i * 9} brazoIzq={20} brazoDer={i % 2 ? 140 : 25} />
+      ))}
+      <Persona x={410} y={262} s={0.4} look={PROFES[4]} gesto="risa" rebote={10} fase={5} brazoIzq={150} />
+      <Persona x={20} y={440} s={0.64} quien="mentora" gesto="risa" rebote={14} brazoDer={40} fase={7} />
+      <Persona x={360} y={440} s={0.66} gesto="risa" rebote={14} brazoIzq={40} brazoDer={30} />
+      <Persona x={700} y={440} s={0.64} look={{...PROFES[0], peinado: 'cola', pelo: '#3B2A20', saco: '#8B3FA1', solapa: '#6E2F80', piel: '#D9A27C'}} gesto="risa" rebote={14} fase={13} brazoIzq={30} />
+      <Sfx x={170} y={115} texto="HA HA!" at={4} size={44} fondo="#FFE45C" color="#FF5DA2" rot={-10} />
+      <Sfx x={490} y={105} texto="JA JA JA!" at={12} size={44} fondo="#3EC6E0" color="#FFE45C" rot={4} />
+      <Sfx x={810} y={115} texto="HA HA!" at={20} size={44} fondo="#FFE45C" color="#FF5DA2" rot={10} />
       {f > fin && (
-        <g transform={`translate(490, 960) scale(${pop(f, fin)}) rotate(-3)`}>
+        <g transform={`translate(490, 1000) scale(${pop(f, fin)}) rotate(-3)`}>
           <path d="M-430,-100 L430,-100 L390,0 L430,100 L-430,100 L-390,0 Z" fill="#8B3FA1" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
           <text textAnchor="middle" dominantBaseline="central" fontFamily={bangers} fontSize={150} fill="#FFE45C" stroke={INK} strokeWidth={9} paintOrder="stroke" letterSpacing={10}>
             THE END
