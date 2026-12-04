@@ -387,9 +387,9 @@ const Sudor: React.FC = () => {
         </g>
       </g>
       <Persona x={110} y={470} s={0.66} gesto="nervios" brazoIzq={30 + Math.sin(f / 3) * 30} brazoDer={40 + Math.cos(f / 3) * 30} />
-      <Globo x={430} y={470} w={510} h={300} tx={380} ty={620} at={10} lineas={['...and the lace...', 'the colours...', 'the comfort...']} size={44} />
+      <Globo x={430} y={470} w={510} h={300} tx={380} ty={620} at={10} lineas={['...the lace...', '...um...', '...the lace again?']} size={44} />
       <Sfx x={720} y={920} texto="GULP!" at={36} size={120} fondo="#3EC6E0" />
-      <Sfx x={430} y={1080} texto="BLAH BLAH BLAH" at={70} size={60} sinEstrella color="#fff" rot={4} />
+      <Sfx x={430} y={1080} texto="TICK... TOCK..." at={70} size={60} sinEstrella color="#fff" rot={4} />
     </>
   );
 };
