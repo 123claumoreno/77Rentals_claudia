@@ -31,8 +31,8 @@ export const ESTILO = {
   papel: '#FFF6E5',
   caja: '#FFE45C',
   porPalabra: 0.3,
-  /** narrator speed: 1.32 = a bit faster, influencer style (keeps the voice's pitch) */
-  ritmoVoz: 1.32,
+  /** narrator speed: 1.45 = a bit faster, influencer style (keeps the voice's pitch) */
+  ritmoVoz: 1.45,
   /** frames before the voice starts, and seconds of pause after each line */
   vozInicio: 3,
   pausa: 0.1,
@@ -317,7 +317,7 @@ const Speaking: React.FC = () => {
 
 const Shopping: React.FC = () => {
   const f = useCurrentFrame();
-  const cambio = 118; // when the narrator says "Victoria's Secret"
+  const cambio = 108; // when the narrator says "Victoria's Secret"
   const k = interpolate(f, [cambio, cambio + 10], [0, 1], clamp);
   return (
     <>
@@ -469,7 +469,7 @@ const PROFES: Look[] = [
 
 const Fin: React.FC = () => {
   const f = useCurrentFrame();
-  const fin = 72; // when the narrator says "The end"
+  const fin = 66; // when the narrator says "The end"
   // back row: small, heads between y 300 and 400; front row: heads between 450 and 620.
   // The laughs stay above y 240, so they never cover a face.
   const atras = [
@@ -513,8 +513,8 @@ export const ESCENAS_COMIC: Record<string, {comp: React.FC; min: number; fondo: 
   shopping: {comp: Shopping, min: 100, fondo: '#FF5DA2'},
   sudor: {comp: Sudor, min: 100, fondo: '#FF9F43'},
   resultado: {comp: Resultado, min: 90, fondo: '#4FB06A'},
-  mentora: {comp: Mentora, min: 80, fondo: '#FF9F43'},
-  fin: {comp: Fin, min: 100, fondo: '#FF5DA2'},
+  mentora: {comp: Mentora, min: 75, fondo: '#FF9F43'},
+  fin: {comp: Fin, min: 85, fondo: '#FF5DA2'},
 };
 
 /* ---------------- engine ---------------- */

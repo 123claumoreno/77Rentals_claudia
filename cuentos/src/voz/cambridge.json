@@ -214,65 +214,105 @@
   ]
  },
  {
-  "texto": "Last part: speaking. Pick any topic and talk for five minutes.",
-  "dicho": "Last part: speaking. Pick any topic and talk for five minutes.",
+  "texto": "This last part of the exam was the speaking part, where I had to talk continuously for five minutes.",
+  "dicho": "This last part of the exam was the speaking part, where I had to talk continuously for five minutes.",
   "vozId": "xFPwxsyzPJFEaL61n2ms",
-  "dur": 5.75,
+  "dur": 6.88,
   "palabras": [
    {
-    "w": "Last",
+    "w": "This",
     "s": 0,
-    "e": 0.32
+    "e": 0.24
    },
    {
-    "w": "part:",
-    "s": 0.48,
-    "e": 1.2
+    "w": "last",
+    "s": 0.4,
+    "e": 0.64
    },
    {
-    "w": "speaking.",
-    "s": 1.28,
-    "e": 2.32
+    "w": "part",
+    "s": 0.72,
+    "e": 0.88
    },
    {
-    "w": "Pick",
-    "s": 2.48,
+    "w": "of",
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "w": "the",
+    "s": 1.08,
+    "e": 1.12
+   },
+   {
+    "w": "exam",
+    "s": 1.2,
+    "e": 1.68
+   },
+   {
+    "w": "was",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "w": "the",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "w": "speaking",
+    "s": 2.28,
     "e": 2.64
    },
    {
-    "w": "any",
+    "w": "part,",
     "s": 2.72,
-    "e": 2.88
+    "e": 3.333
    },
    {
-    "w": "topic",
-    "s": 2.96,
+    "w": "where",
+    "s": 3.387,
     "e": 3.44
    },
    {
-    "w": "and",
-    "s": 3.52,
-    "e": 3.68
+    "w": "I",
+    "s": 3.6,
+    "e": 3.64
+   },
+   {
+    "w": "had",
+    "s": 3.68,
+    "e": 3.76
+   },
+   {
+    "w": "to",
+    "s": 3.84,
+    "e": 3.92
    },
    {
     "w": "talk",
-    "s": 3.84,
-    "e": 4
+    "s": 4.04,
+    "e": 4.16
+   },
+   {
+    "w": "continuously",
+    "s": 4.4,
+    "e": 5.12
    },
    {
     "w": "for",
-    "s": 4.08,
-    "e": 4.24
+    "s": 5.2,
+    "e": 5.44
    },
    {
     "w": "five",
-    "s": 4.32,
-    "e": 4.64
+    "s": 5.52,
+    "e": 5.84
    },
    {
     "w": "minutes.",
-    "s": 4.72,
-    "e": 5.68
+    "s": 5.92,
+    "e": 6.88
    }
   ]
  },
@@ -355,10 +395,10 @@
   ]
  },
  {
-  "texto": "Why? No idea. But five minutes talking about underwear were the longest of my life.",
-  "dicho": "Why? No idea. But five minutes talking about underwear were the longest of my life.",
+  "texto": "Why? No idea. Those five minutes felt eternal. The clock wasn't moving, I had nothing left to say, and I was losing my mind!",
+  "dicho": "Why? No idea. Those five minutes felt eternal. The clock wasn't moving, I had nothing left to say, and I was losing my mind!",
   "vozId": "xFPwxsyzPJFEaL61n2ms",
-  "dur": 7.04,
+  "dur": 11.04,
   "palabras": [
    {
     "w": "Why?",
@@ -367,73 +407,118 @@
    },
    {
     "w": "No",
-    "s": 0.96,
-    "e": 1.12
+    "s": 1.04,
+    "e": 1.2
    },
    {
     "w": "idea.",
-    "s": 1.2,
-    "e": 2.08
+    "s": 1.28,
+    "e": 2.16
    },
    {
-    "w": "But",
-    "s": 2.2,
-    "e": 2.32
+    "w": "Those",
+    "s": 2.32,
+    "e": 2.48
    },
    {
     "w": "five",
-    "s": 2.4,
-    "e": 2.64
+    "s": 2.64,
+    "e": 2.96
    },
    {
     "w": "minutes",
-    "s": 2.72,
-    "e": 3.04
-   },
-   {
-    "w": "talking",
-    "s": 3.12,
+    "s": 3.04,
     "e": 3.44
    },
    {
-    "w": "about",
-    "s": 3.52,
-    "e": 3.76
+    "w": "felt",
+    "s": 3.6,
+    "e": 3.92
    },
    {
-    "w": "underwear",
-    "s": 3.84,
-    "e": 4.48
+    "w": "eternal.",
+    "s": 4,
+    "e": 5.04
    },
    {
-    "w": "were",
-    "s": 4.56,
-    "e": 4.64
-   },
-   {
-    "w": "the",
-    "s": 4.72,
-    "e": 4.96
-   },
-   {
-    "w": "longest",
+    "w": "The",
     "s": 5.12,
-    "e": 5.52
+    "e": 5.2
    },
    {
-    "w": "of",
-    "s": 5.6,
-    "e": 5.76
+    "w": "clock",
+    "s": 5.28,
+    "e": 5.6
+   },
+   {
+    "w": "wasn't",
+    "s": 5.68,
+    "e": 5.92
+   },
+   {
+    "w": "moving,",
+    "s": 6,
+    "e": 6.72
+   },
+   {
+    "w": "I",
+    "s": 6.8,
+    "e": 6.84
+   },
+   {
+    "w": "had",
+    "s": 6.88,
+    "e": 7.12
+   },
+   {
+    "w": "nothing",
+    "s": 7.2,
+    "e": 7.52
+   },
+   {
+    "w": "left",
+    "s": 7.6,
+    "e": 7.76
+   },
+   {
+    "w": "to",
+    "s": 7.84,
+    "e": 7.92
+   },
+   {
+    "w": "say,",
+    "s": 8,
+    "e": 8.533
+   },
+   {
+    "w": "and",
+    "s": 8.587,
+    "e": 8.64
+   },
+   {
+    "w": "I",
+    "s": 8.8,
+    "e": 8.84
+   },
+   {
+    "w": "was",
+    "s": 8.88,
+    "e": 9.12
+   },
+   {
+    "w": "losing",
+    "s": 9.2,
+    "e": 9.6
    },
    {
     "w": "my",
-    "s": 5.88,
-    "e": 6
+    "s": 9.72,
+    "e": 9.84
    },
    {
-    "w": "life.",
-    "s": 6.08,
-    "e": 7.04
+    "w": "mind!",
+    "s": 9.92,
+    "e": 11.04
    }
   ]
  },
