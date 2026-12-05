@@ -5,10 +5,12 @@ import type React from 'react';
 import type {Historia} from '../historias/tipos';
 import {Cuento, totalFrames} from '../motor/Cuento';
 import {Plantilla, framesPlantilla} from './plantilla/Plantilla';
+import {Magico, framesMagico} from './magico/Magico';
 
 export type Estilo = {prefijo: string; comp: React.FC<{historia: Historia}>; frames: (h: Historia) => number};
 
 export const ESTILOS: Record<string, Estilo> = {
   cuento: {prefijo: 'Cuento', comp: Cuento, frames: totalFrames},
   plantilla: {prefijo: 'Plantilla', comp: Plantilla, frames: framesPlantilla},
+  magico: {prefijo: 'Magico', comp: Magico, frames: framesMagico},
 };
