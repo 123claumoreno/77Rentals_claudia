@@ -36,7 +36,7 @@ const alDecir = (voz: LineaVoz | undefined, texto: string, palabra: string) => {
   const words = texto.split(/\s+/).filter(Boolean);
   const i = Math.max(0, words.findIndex((w) => w.toLowerCase().replace(/[^\p{L}]/gu, '').startsWith(palabra.toLowerCase())));
   const s = voz ? momentoPalabra(voz, i, words.length) : i * 0.36;
-  return VOZ_INICIO + Math.round(s * FPS);
+  return Math.max(0, VOZ_INICIO + Math.round(s * FPS) - 5);
 };
 
 const Icono: React.FC<{d: React.ReactNode; size?: number; color?: string}> = ({d, size = 40, color = K.goldLight}) => (
@@ -215,7 +215,7 @@ export const ESCENAS_MAGICO: Record<string, {comp: React.FC<P>; min: number; sub
   whatsapp: {comp: Whatsapp, min: 90, sub: false},
   redes: {comp: Redes, min: 90, sub: true},
   ciudades: {comp: Ciudades, min: 90, sub: false},
-  cierre: {comp: Cierre, min: 150, sub: false},
+  cierre: {comp: Cierre, min: 120, sub: false},
 };
 
 /* ---------- caption: the narrated line, words lighting up as they are said ---------- */
@@ -241,18 +241,18 @@ const linea = (h: Historia) => {
     const def = ESCENAS_MAGICO[e.escena];
     if (!def) throw new Error(`Escena desconocida en "${h.id}": ${e.escena}`);
     const voz = vozDe(h, i, e.texto);
-    const secs = voz ? VOZ_INICIO / FPS + voz.dur + 0.7 : 1 + e.texto.split(/\s+/).length * 0.36;
+    const secs = voz ? VOZ_INICIO / FPS + voz.dur + 0.35 : 1 + e.texto.split(/\s+/).length * 0.36;
     const dur = Math.max(def.min, Math.ceil(secs * FPS) + FUNDIDO);
     const s = {from: at, dur, voz, i, def, ...e};
     at += dur;
     return s;
   });
 };
-export const framesMagico = (h: Historia) => linea(h).reduce((a, s) => a + s.dur, 0) + 45; // hold the closing card
+export const framesMagico = (h: Historia) => linea(h).reduce((a, s) => a + s.dur, 0) + 30; // hold the closing card
 
 const Fundido: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children}) => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [0, FUNDIDO, dur - 2, dur + FUNDIDO], [0, 1, 1, 0], {...clamp, easing: Easing.out(Easing.quad)});
+  const o = interpolate(f, [4, FUNDIDO + 4, dur - 8, dur + 2], [0, 1, 1, 0], {...clamp, easing: Easing.out(Easing.quad)});
   return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
 };
 
@@ -261,7 +261,7 @@ export const Magico: React.FC<{historia: Historia}> = ({historia: h}) => {
   // music: our own light tune (scripts/musica-alegre.py) when it is there, else the kit's music.mp3
   const pista = ['musica-alegre.mp3', 'music.mp3'].find((n) => getStaticFiles().some((s) => s.name === n));
   const musica = h.musica !== false && !!pista;
-  const v = tieneVoz(h) ? 0.08 : 0.3; // very soft under the voice
+  const v = tieneVoz(h) ? 0.1 : 0.3; // very soft under the voice
   const sec = linea(h);
   return (
     <AbsoluteFill>
