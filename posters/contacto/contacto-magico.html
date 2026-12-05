@@ -24,8 +24,8 @@
       radial-gradient(640px 480px at 10% 78%, rgba(185,163,227,.20), transparent 70%),
       linear-gradient(to bottom, var(--purple-logo) 0%, var(--purple-logo) 30%, var(--purple) 65%, var(--night) 100%); }
   .slide::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--shine); }
-  .post { height: 1350px; padding: 215px 80px 0; }
-  .story { height: 1920px; padding: 290px 80px 0; }
+  .post { height: 1350px; padding: 165px 80px 0; }
+  .story { height: 1920px; padding: 230px 80px 0; }
 
   /* photo: assets/photos/stories/portada-atardecer.jpg (77Rentals Drive) */
   .hero { position: absolute; left: 0; right: 0; top: 0; background: url('../../assets/photos/stories/portada-atardecer.jpg') center 30% / cover no-repeat; }
@@ -43,10 +43,10 @@
   .logo { width: 170px; display: block; border-radius: 22px; box-shadow: 0 0 0 2px rgba(224,197,133,.55), 0 0 40px rgba(246,227,168,.35); }
   .story .logo { width: 250px; border-radius: 28px; }
 
-  .remember { font-family: var(--font-script); font-size: 124px; line-height: 1; margin-top: 18px; background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(242,131,107,.35)); padding: 0 20px; }
+  .remember { font-family: var(--font-script); font-size: 124px; line-height: 1; margin-top: 50px; background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(242,131,107,.35)); padding: 0 20px; }
   h1 { font-family: var(--font-heading); font-weight: 400; font-size: 58px; line-height: 1.1; margin-top: 4px; text-wrap: balance; }
   h1 em { font-style: italic; color: var(--gold-light); }
-  .story .remember { font-size: 132px; margin-top: 22px; }
+  .story .remember { font-size: 132px; margin-top: 70px; }
   .story h1 { font-size: 66px; margin-top: 6px; }
 
   .services { display: flex; gap: 14px; justify-content: center; margin-top: 30px; }
@@ -126,11 +126,11 @@
   const FLY = '<svg viewBox="0 0 64 48" fill="currentColor"><path d="M31 24C27 10 14 0 5 4c-6 3-2 14 8 18-9 3-12 13-5 17 7 4 18-4 23-15z" opacity=".95"/><path d="M33 24c4-14 17-24 26-20 6 3 2 14-8 18 9 3 12 13 5 17-7 4-18-4-23-15z" opacity=".8"/><path d="M32 14v22" stroke="#7a5a1c" stroke-width="2"/></svg>';
   // [left, top, size] per slide size; stars, dots and butterflies kept clear of the text column centre.
   const FX = {
-    post: { star: [[70,430,34],[980,470,26],[40,760,22],[1010,720,30],[90,1080,26],[985,1010,22],[860,190,22]],
-            dot: [[150,520],[930,600],[60,930],[1020,880],[180,1240],[900,1250],[1000,330]],
+    post: { star: [[70,430,34],[1010,560,26],[40,760,22],[1010,720,30],[90,1080,26],[985,1010,22],[860,190,22]],
+            dot: [[40,600],[930,600],[60,930],[1020,880],[180,1240],[900,1250],[1000,330]],
             fly: [[880,250,70,-18],[110,1170,54,14],[960,1120,46,-10]] },
     story:{ star: [[70,700,44],[990,760,34],[40,1150,28],[1010,1100,40],[80,1600,34],[985,1520,28],[880,300,30],[150,250,24]],
-            dot: [[160,820],[920,900],[60,1380],[1020,1300],[190,1800],[900,1820],[1000,520],[100,520]],
+            dot: [[160,820],[1030,880],[60,1380],[1020,1300],[190,1800],[900,1820],[1000,520],[100,520]],
             fly: [[860,400,96,-18],[100,1700,72,14],[950,1660,60,-10]] } };
   const t = document.getElementById('content');
   document.querySelectorAll('.slide').forEach((s) => {
