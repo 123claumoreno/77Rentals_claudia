@@ -258,8 +258,10 @@ const Fundido: React.FC<{dur: number; children: React.ReactNode}> = ({dur, child
 
 export const Magico: React.FC<{historia: Historia}> = ({historia: h}) => {
   const {durationInFrames} = useVideoConfig();
-  const musica = h.musica !== false && getStaticFiles().some((s) => s.name === 'music.mp3');
-  const v = tieneVoz(h) ? 0.14 : 0.35;
+  // music: our own light tune (scripts/musica-alegre.py) when it is there, else the kit's music.mp3
+  const pista = ['musica-alegre.mp3', 'music.mp3'].find((n) => getStaticFiles().some((s) => s.name === n));
+  const musica = h.musica !== false && !!pista;
+  const v = tieneVoz(h) ? 0.08 : 0.3; // very soft under the voice
   const sec = linea(h);
   return (
     <AbsoluteFill>
@@ -282,7 +284,7 @@ export const Magico: React.FC<{historia: Historia}> = ({historia: h}) => {
           </Sequence>
         );
       })}
-      {musica && <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, v, v, 0], clamp)} />}
+      {musica && pista && <Audio src={staticFile(pista)} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, v, v, 0], clamp)} />}
     </AbsoluteFill>
   );
 };
