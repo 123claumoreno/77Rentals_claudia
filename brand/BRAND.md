@@ -79,6 +79,10 @@ House rules for every piece:
 - Only verified facts. Never invent results, ratings, reviews or
   testimonials. Date anything time-sensitive.
 
+Booking platforms: the owner confirmed on 2026-12-05 that 77Rentals is listed on
+Expedia, Booking.com, Airbnb and Despegar. Logos are in `brand/platforms/`; use them
+as they are, only to show where guests can book. Ask before adding any other platform.
+
 The call to action is WhatsApp ("Escríbenos por WhatsApp", "Reserva por
 WhatsApp"). The rentals line is +57 304 673 6241 (wa.me/573046736241). The AI
 consulting line, +57 350 205 3147, is only for 77 IA pieces. Instagram is
