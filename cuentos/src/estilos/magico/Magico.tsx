@@ -63,20 +63,20 @@ const Pop: React.FC<{at: number; children: React.ReactNode; y?: number; style?: 
   return <div style={{opacity: interpolate(p, [0, 1], [0, 1], clamp), transform: `translateY(${(1 - p) * y}px) scale(${0.9 + 0.1 * p})`, ...style}}>{children}</div>;
 };
 const Chip: React.FC<{icon: React.ReactNode; children: React.ReactNode}> = ({icon, children}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 18, borderRadius: 999, padding: '26px 50px 26px 32px', fontFamily: sans, fontWeight: 600, fontSize: 60, color: K.white,
+  <div style={{display: 'flex', alignItems: 'center', gap: 18, borderRadius: 999, padding: '26px 50px 26px 32px', fontFamily: sans, fontWeight: 600, fontSize: 64, color: K.white,
     background: `linear-gradient(${K.dark}, ${K.dark}) padding-box, ${SHINE} border-box`, border: '4px solid transparent', boxShadow: '0 0 40px rgba(246,227,168,.18)'}}>
     <Icono d={icon} size={68} />{children}
   </div>
 );
 const Tarjeta: React.FC<{icon: React.ReactNode; lab: string; val: string; claro?: boolean}> = ({icon, lab, val, claro = true}) => (
-  <div style={{width: 860, display: 'flex', alignItems: 'center', gap: 28, padding: '28px 36px', borderRadius: 36, textAlign: 'left',
+  <div style={{width: 920, display: 'flex', alignItems: 'center', gap: 30, padding: '32px 40px', borderRadius: 40, textAlign: 'left',
     background: claro ? K.white : 'rgba(255,255,255,.08)', border: claro ? 'none' : '2px solid rgba(224,197,133,.55)', boxShadow: claro ? '0 14px 40px rgba(10,4,25,.4)' : 'none'}}>
     <div style={{width: 92, height: 92, borderRadius: 46, background: SHINE, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', color: K.dark}}>
       <Icono d={icon} size={52} color={K.dark} />
     </div>
     <div>
-      <div style={{fontFamily: sans, fontWeight: 700, fontSize: 24, letterSpacing: '.14em', textTransform: 'uppercase', color: claro ? K.muted : K.goldLight}}>{lab}</div>
-      <div style={{fontFamily: sans, fontWeight: 700, fontSize: 54, color: claro ? K.purple : K.white, marginTop: 4, whiteSpace: 'nowrap'}}>{val}</div>
+      <div style={{fontFamily: sans, fontWeight: 700, fontSize: 26, letterSpacing: '.14em', textTransform: 'uppercase', color: claro ? K.muted : K.goldLight}}>{lab}</div>
+      <div style={{fontFamily: sans, fontWeight: 700, fontSize: 60, color: claro ? K.purple : K.white, marginTop: 4, whiteSpace: 'nowrap'}}>{val}</div>
     </div>
   </div>
 );
@@ -125,7 +125,7 @@ const Fondo: React.FC = () => {
 /* ---------- scenes: each gets the narrated line and its voice timing ---------- */
 type P = {texto: string; voz?: LineaVoz};
 /** centres the scene's pieces in the space left above the caption (abajo = room kept at the bottom) */
-const Centro: React.FC<{children: React.ReactNode; top?: number; abajo?: number}> = ({children, top = 260, abajo = 300}) => (
+const Centro: React.FC<{children: React.ReactNode; top?: number; abajo?: number}> = ({children, top = 240, abajo = 520}) => (
   <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', paddingTop: top, paddingBottom: abajo, textAlign: 'center', color: K.white}}>{children}</AbsoluteFill>
 );
 
@@ -134,7 +134,7 @@ const Portada: React.FC<P> = () => {
   const f = useCurrentFrame();
   const reveal = interpolate(f, [12, 40], [0, 100], clamp);
   return (
-    <Centro abajo={560}>
+    <Centro>
       <div style={{transform: `scale(${0.6 + 0.4 * p})`, opacity: p}}><Logo w={380} /></div>
       <div style={{marginTop: 70, clipPath: `inset(0 ${100 - reveal}% 0 0)`}}><Brillo size={210}>¡Recuerda!</Brillo></div>
     </Centro>
@@ -164,7 +164,7 @@ const Whatsapp: React.FC<P> = ({texto, voz}) => {
   );
 };
 const Redes: React.FC<P> = ({texto, voz}) => (
-  <Centro abajo={560}>
+  <Centro>
     <Pop at={0}><Brillo size={150}>Encuéntranos</Brillo></Pop>
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 30, marginTop: 50}}>
       <Pop at={alDecir(voz, texto, 'web')}><Tarjeta icon={I.web} lab="Página web" val="77rentals.com" claro={false} /></Pop>
@@ -190,32 +190,49 @@ const Ciudades: React.FC<P> = ({texto, voz}) => {
     </Centro>
   );
 };
-const Cierre: React.FC<P> = ({texto, voz}) => (
-  <Centro top={200} abajo={250}>
-    <Pop at={0}><Logo w={340} /></Pop>
-    <Pop at={alDecir(voz, texto, 'your')}>
-      <div style={{fontFamily: script, fontSize: 150, lineHeight: 1.1, color: K.rose, textShadow: '0 0 26px rgba(231,127,168,.5)', marginTop: 60}}>Your host</div>
-    </Pop>
-    <Pop at={alDecir(voz, texto, 'claudia')}>
-      <div style={{fontFamily: serif, fontStyle: 'italic', fontSize: 112, lineHeight: 1.05}}>Claudia Moreno</div>
-    </Pop>
-    <Pop at={alDecir(voz, texto, 'moreno') + 12}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 40, fontFamily: sans, fontWeight: 700, fontSize: 58, letterSpacing: '.04em', color: K.goldLight}}>
-        <Icono d={I.wa} size={60} />+57 304 673 6241
+/* booking platforms where guests can also find 77Rentals (logos from brand/platforms, used as they are) */
+const PLATAFORMAS: [string, number][] = [['expedia', 80], ['booking', 58], ['airbnb', 84], ['despegar', 94]];
+const Cierre: React.FC<P> = ({texto, voz}) => {
+  const fin = alDecir(voz, texto, 'moreno') + 12;
+  return (
+    <AbsoluteFill style={{alignItems: 'center', textAlign: 'center', color: K.white, paddingTop: 250}}>
+      <Pop at={0}><Logo w={300} /></Pop>
+      <Pop at={alDecir(voz, texto, 'your')}>
+        <div style={{fontFamily: script, fontSize: 140, lineHeight: 1.1, color: K.rose, textShadow: '0 0 26px rgba(231,127,168,.5)', marginTop: 40}}>Your host</div>
+      </Pop>
+      <Pop at={alDecir(voz, texto, 'claudia')}>
+        <div style={{fontFamily: serif, fontStyle: 'italic', fontSize: 112, lineHeight: 1.05}}>Claudia Moreno</div>
+      </Pop>
+      <Pop at={fin}>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, marginTop: 34, fontFamily: sans, fontWeight: 700, fontSize: 58, letterSpacing: '.04em', color: K.goldLight}}>
+          <Icono d={I.wa} size={60} />+57 304 673 6241
+        </div>
+        <div style={{fontFamily: sans, fontWeight: 600, fontSize: 42, marginTop: 14}}>77rentals.com</div>
+      </Pop>
+      <div style={{position: 'absolute', left: 80, right: 80, bottom: 270}}>
+        <Pop at={fin + 14}>
+          <div style={{fontFamily: sans, fontWeight: 700, fontSize: 26, letterSpacing: '.2em', textTransform: 'uppercase', color: K.goldLight, marginBottom: 18}}>Reserva también en</div>
+          <div style={{background: K.white, borderRadius: 36, padding: '34px 40px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px 36px', alignItems: 'center', justifyItems: 'center', boxShadow: '0 14px 40px rgba(10,4,25,.4)'}}>
+            {PLATAFORMAS.map(([n, h], i) => (
+              <Pop key={n} at={fin + 18 + i * 5} y={20}>
+                <Img src={staticFile(`img/plataformas/${n}.svg`)} style={{height: h, maxWidth: 360, objectFit: 'contain', display: 'block'}} />
+              </Pop>
+            ))}
+          </div>
+        </Pop>
       </div>
-      <div style={{fontFamily: sans, fontWeight: 600, fontSize: 44, marginTop: 22}}>77rentals.com</div>
-    </Pop>
-  </Centro>
-);
+    </AbsoluteFill>
+  );
+};
 
 /** min = shortest the scene may last (frames); sub = show the narrated line as a caption */
 export const ESCENAS_MAGICO: Record<string, {comp: React.FC<P>; min: number; sub: boolean}> = {
   portada: {comp: Portada, min: 90, sub: true},
-  servicios: {comp: Servicios, min: 90, sub: false},
-  whatsapp: {comp: Whatsapp, min: 90, sub: false},
+  servicios: {comp: Servicios, min: 90, sub: true},
+  whatsapp: {comp: Whatsapp, min: 90, sub: true},
   redes: {comp: Redes, min: 90, sub: true},
-  ciudades: {comp: Ciudades, min: 90, sub: false},
-  cierre: {comp: Cierre, min: 120, sub: false},
+  ciudades: {comp: Ciudades, min: 90, sub: true},
+  cierre: {comp: Cierre, min: 150, sub: false},
 };
 
 /* ---------- caption: the narrated line, words lighting up as they are said ---------- */
@@ -224,7 +241,7 @@ const Subtitulo: React.FC<P> = ({texto, voz}) => {
   const words = texto.split(/\s+/).filter(Boolean);
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', paddingBottom: 300, paddingLeft: 90, paddingRight: 90}}>
-      <div style={{fontFamily: serif, fontSize: 58, lineHeight: 1.2, textAlign: 'center', textWrap: 'balance'}}>
+      <div style={{fontFamily: serif, fontSize: 62, lineHeight: 1.2, textAlign: 'center', textWrap: 'balance', textShadow: '0 2px 18px rgba(20,8,40,.7)'}}>
         {words.map((w, i) => {
           const at = voz ? VOZ_INICIO / FPS + momentoPalabra(voz, i, words.length) : 0.3 + i * 0.36;
           return <span key={i} style={{color: t >= at ? K.white : 'rgba(255,255,255,.28)'}}>{w} </span>;
