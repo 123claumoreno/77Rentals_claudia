@@ -2,13 +2,13 @@
  {
   "texto": "Recuerda: tienes varias formas de comunicarte con nosotros.",
   "dicho": "Recuerda: tienes varias formas de comunicarte con nosotros.",
-  "vozId": "KoIf2KgeJA8uoGcgKIao",
-  "dur": 3.895,
+  "vozId": "rEVYTKPqwSMhytFPayIb",
+  "dur": 3.999,
   "palabras": [
    {
     "w": "Recuerda:",
     "s": 0,
-    "e": 0.76
+    "e": 0.8
    },
    {
     "w": "tienes",
@@ -27,31 +27,31 @@
    },
    {
     "w": "de",
-    "s": 2.2,
-    "e": 2.24
+    "s": 2.24,
+    "e": 2.28
    },
    {
     "w": "comunicarte",
     "s": 2.32,
-    "e": 2.88
+    "e": 2.96
    },
    {
     "w": "con",
-    "s": 2.96,
-    "e": 3.04
+    "s": 3.04,
+    "e": 3.12
    },
    {
     "w": "nosotros.",
-    "s": 3.12,
-    "e": 3.84
+    "s": 3.24,
+    "e": 3.92
    }
   ]
  },
  {
   "texto": "¿Buscas hospedaje, un tour o coaching personalizado? Aquí te ayudamos.",
   "dicho": "¿Buscas hospedaje, un tour o coaching personalizado? Aquí te ayudamos.",
-  "vozId": "KoIf2KgeJA8uoGcgKIao",
-  "dur": 5.671,
+  "vozId": "rEVYTKPqwSMhytFPayIb",
+  "dur": 5.44,
   "palabras": [
    {
     "w": "¿Buscas",
@@ -60,98 +60,98 @@
    },
    {
     "w": "hospedaje,",
-    "s": 0.48,
+    "s": 0.44,
     "e": 1.44
    },
    {
     "w": "un",
-    "s": 1.52,
-    "e": 1.6
+    "s": 1.56,
+    "e": 1.68
    },
    {
     "w": "tour",
-    "s": 1.68,
+    "s": 1.88,
     "e": 2.08
    },
    {
     "w": "o",
-    "s": 2.16,
+    "s": 2.2,
     "e": 2.32
    },
    {
     "w": "coaching",
-    "s": 2.4,
-    "e": 2.8
+    "s": 2.36,
+    "e": 2.72
    },
    {
     "w": "personalizado?",
-    "s": 3.04,
-    "e": 4.08
+    "s": 2.92,
+    "e": 3.947
    },
    {
     "w": "Aquí",
-    "s": 4.24,
-    "e": 4.44
+    "s": 4.053,
+    "e": 4.24
    },
    {
     "w": "te",
-    "s": 4.48,
-    "e": 4.56
+    "s": 4.28,
+    "e": 4.32
    },
    {
     "w": "ayudamos.",
-    "s": 4.64,
-    "e": 5.6
+    "s": 4.4,
+    "e": 5.44
    }
   ]
  },
  {
   "texto": "Escríbenos por WhatsApp o envíanos un correo.",
   "dicho": "Escríbenos por WhatsApp o envíanos un correo.",
-  "vozId": "KoIf2KgeJA8uoGcgKIao",
-  "dur": 3.111,
+  "vozId": "rEVYTKPqwSMhytFPayIb",
+  "dur": 3.2,
   "palabras": [
    {
     "w": "Escríbenos",
     "s": 0,
-    "e": 0.56
+    "e": 0.64
    },
    {
     "w": "por",
-    "s": 0.64,
-    "e": 0.72
+    "s": 0.72,
+    "e": 0.8
    },
    {
     "w": "WhatsApp",
-    "s": 0.8,
+    "s": 1.08,
     "e": 1.36
    },
    {
     "w": "o",
-    "s": 1.4,
-    "e": 1.44
+    "s": 1.44,
+    "e": 1.52
    },
    {
     "w": "envíanos",
-    "s": 1.52,
-    "e": 2
+    "s": 1.6,
+    "e": 2.08
    },
    {
     "w": "un",
-    "s": 2.08,
-    "e": 2.16
+    "s": 2.16,
+    "e": 2.24
    },
    {
     "w": "correo.",
-    "s": 2.24,
-    "e": 3.04
+    "s": 2.68,
+    "e": 3.2
    }
   ]
  },
  {
   "texto": "También nos encuentras en nuestra página web y en Instagram.",
   "dicho": "También nos encuentras en nuestra página web y en Instagram.",
-  "vozId": "KoIf2KgeJA8uoGcgKIao",
+  "vozId": "rEVYTKPqwSMhytFPayIb",
   "dur": 3.84,
   "palabras": [
    {
@@ -162,46 +162,46 @@
    {
     "w": "nos",
     "s": 0.4,
-    "e": 0.48
+    "e": 0.56
    },
    {
     "w": "encuentras",
-    "s": 0.56,
+    "s": 0.68,
     "e": 1.12
    },
    {
     "w": "en",
     "s": 1.2,
-    "e": 1.24
+    "e": 1.28
    },
    {
     "w": "nuestra",
-    "s": 1.28,
+    "s": 1.387,
     "e": 1.6
    },
    {
     "w": "página",
     "s": 1.68,
-    "e": 2.08
+    "e": 2
    },
    {
     "w": "web",
-    "s": 2.28,
-    "e": 2.48
+    "s": 2.08,
+    "e": 2.4
    },
    {
     "w": "y",
-    "s": 2.52,
-    "e": 2.56
+    "s": 2.48,
+    "e": 2.52
    },
    {
     "w": "en",
-    "s": 2.64,
-    "e": 2.72
+    "s": 2.56,
+    "e": 2.64
    },
    {
     "w": "Instagram.",
-    "s": 2.8,
+    "s": 2.72,
     "e": 3.84
    }
   ]
@@ -209,17 +209,17 @@
  {
   "texto": "Cartagena, Santa Marta y Bogotá te esperan.",
   "dicho": "Cartagena, Santa Marta y Bogotá te esperan.",
-  "vozId": "KoIf2KgeJA8uoGcgKIao",
-  "dur": 3.92,
+  "vozId": "rEVYTKPqwSMhytFPayIb",
+  "dur": 3.817,
   "palabras": [
    {
     "w": "Cartagena,",
     "s": 0,
-    "e": 0.88
+    "e": 0.96
    },
    {
     "w": "Santa",
-    "s": 0.96,
+    "s": 1.12,
     "e": 1.28
    },
    {
@@ -229,51 +229,51 @@
    },
    {
     "w": "y",
-    "s": 1.84,
-    "e": 1.92
+    "s": 1.8,
+    "e": 1.84
    },
    {
     "w": "Bogotá",
-    "s": 1.96,
-    "e": 2.56
+    "s": 1.92,
+    "e": 2.32
    },
    {
     "w": "te",
-    "s": 2.64,
-    "e": 2.72
+    "s": 2.56,
+    "e": 2.64
    },
    {
     "w": "esperan.",
-    "s": 2.8,
-    "e": 3.92
+    "s": 2.72,
+    "e": 3.76
    }
   ]
  },
  {
   "texto": "Your host, Claudia Moreno.",
   "dicho": "Your host, Claudia Moreno.",
-  "vozId": "KoIf2KgeJA8uoGcgKIao",
-  "dur": 2.24,
+  "vozId": "rEVYTKPqwSMhytFPayIb",
+  "dur": 2.32,
   "palabras": [
    {
     "w": "Your",
     "s": 0,
-    "e": 0.24
+    "e": 0.16
    },
    {
     "w": "host,",
-    "s": 0.48,
+    "s": 0.24,
     "e": 0.96
    },
    {
     "w": "Claudia",
-    "s": 1.04,
+    "s": 1.08,
     "e": 1.44
    },
    {
     "w": "Moreno.",
     "s": 1.52,
-    "e": 2.24
+    "e": 2.32
    }
   ]
  }
