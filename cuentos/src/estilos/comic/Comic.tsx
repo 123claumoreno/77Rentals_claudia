@@ -41,8 +41,8 @@ type Pose = {perrita?: ModoPerrita | false; f: number; x: number; y: number; s?:
 /* Claudia: pelo rubio y crespo, blazer morado con blusa blanca y pantalón de vestir. */
 const TRAJE = '#FBF8F2';
 const TRAJE_SOLAPA = '#E8DFCC';
-const OJOS = '#9AAE3C'; // hazel entre verde y amarillo
-const OJOS_CENTRO = '#D2B13A';
+const OJOS = '#8F8A3C'; // hazel: verde oliva por fuera
+const OJOS_CENTRO = '#8E5E2C'; // café por dentro
 const PELO_RAIZ = '#8B6A47'; // raíz castaña clara
 const PELO_MEDIO = '#C9A66E';
 const PELO_PUNTAS = '#EBD39A'; // puntas rubias
@@ -145,58 +145,63 @@ const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, hab
 /** La chihuahua blanca y chiquita de Claudia, con su aura amarilla de angelita sobre la cabeza. */
 type ModoPerrita = 'pasea' | 'juega' | 'mira' | 'gira';
 
-/* Cómo se mueve la perrita en cada escena:
-   pasea = trota de un lado a otro y mira hacia donde va
-   juega = salta detrás de una pelotica dorada
-   mira  = sentadita, mira a un lado y al otro, y de vez en cuando da un saltico
-   gira  = da vueltas persiguiendo su colita */
+/* La perrita vive su vida en un ciclo de 11 segundos: camina, se detiene a oler algo,
+   da la vuelta, regresa, se tira boca arriba a jugar pataleando, se levanta, se sienta
+   y mira a un lado y al otro. Cada escena empieza en otro momento del ciclo (modo),
+   así nunca se ve igual. */
+const DESFASE_PERRITA: Record<ModoPerrita, number> = {pasea: 0, juega: 205, mira: 270, gira: 90};
+const suave = {...clamp, easing: Easing.inOut(Easing.sin)};
+
 const Chihuahua: React.FC<{f: number; modo: ModoPerrita}> = ({f, modo}) => {
-  let x = 86;
-  let alto = 0;
-  let mira = 1; // 1 = mira a la izquierda, -1 = a la derecha
+  const C = 330;
+  const p = (f + DESFASE_PERRITA[modo]) % C;
+  const lerp = (a: number, b: number, v0: number, v1: number) => interpolate(p, [a, b], [v0, v1], suave);
+  let x = -60;
+  let mira = -1; // -1 = mira a la derecha, 1 = a la izquierda
   let camina = false;
-  let giro = 0;
-  if (modo === 'pasea') {
-    const t = f / 34;
-    x = 20 + Math.sin(t) * 95;
-    mira = Math.cos(t) > 0 ? -1 : 1;
+  let cabeza = 0;
+  let rot = 0;
+  let patalea = false;
+  let sentada = false;
+  if (p < 80) {
+    x = lerp(0, 80, -60, 100);
     camina = true;
-    alto = Math.abs(Math.sin(f / 3.5)) * 5;
-  } else if (modo === 'juega') {
-    x = 70 + Math.sin(f / 22) * 40;
-    alto = Math.max(0, Math.sin(f / 6)) * 34;
-    mira = Math.cos(f / 22) > 0 ? -1 : 1;
-  } else if (modo === 'mira') {
-    mira = Math.floor(f / 40) % 2 === 0 ? 1 : -1;
-    alto = f % 80 > 70 ? Math.sin(((f % 80) - 70) / 10 * Math.PI) * 18 : 0;
+  } else if (p < 125) {
+    x = 100;
+    cabeza = -24 + Math.sin(p / 2) * 3; // huele el piso
+  } else if (p < 135) {
+    x = 100;
+    mira = p < 130 ? -1 : 1;
+  } else if (p < 205) {
+    x = lerp(135, 205, 100, -60);
+    mira = 1;
+    camina = true;
+  } else if (p < 275) {
+    x = -60;
+    mira = 1;
+    rot = p < 220 ? lerp(205, 220, 0, 180) : p < 260 ? 180 + Math.sin(p / 3) * 12 : lerp(260, 275, 180, 360);
+    patalea = p >= 215 && p < 262;
   } else {
-    const ciclo = f % 90;
-    giro = ciclo < 36 ? (ciclo / 36) * 360 : 0;
-    mira = Math.floor(f / 90) % 2 === 0 ? 1 : -1;
-    alto = ciclo < 36 ? Math.abs(Math.sin((ciclo / 36) * Math.PI)) * 10 : 0;
+    x = -60;
+    sentada = true;
+    mira = p < 295 ? 1 : p < 315 ? -1 : 1;
+    cabeza = Math.sin(p / 6) * 6;
   }
-  const pelota = modo === 'juega';
-  const px = x - 60 * mira + Math.sin(f / 9) * 10;
-  const py = -Math.abs(Math.sin(f / 6 + 1.4)) * 46 - 9;
+  const alto = camina ? Math.abs(Math.sin(p / 3.2)) * 4 : 0;
+  const boca = rot > 20 && rot < 340 ? 14 : 0;
   return (
     <g>
-      <ellipse cx={x} cy={2} rx={26 - alto * 0.3} ry={5} fill="#000" opacity={0.1} />
-      {pelota && (
-        <g>
-          <circle cx={px} cy={py} r={12} fill={E.dorado} stroke={E.tinta} strokeWidth={2.5} />
-          <path d={`M${px - 6},${py - 4} Q${px},${py + 2} ${px + 6},${py - 4}`} fill="none" stroke="#fff" strokeWidth={2} />
-        </g>
-      )}
-      <g transform={`translate(${x} ${-alto}) rotate(${giro} 0 -40) scale(${mira} 1)`}>
-        <CuerpoPerrita f={f} camina={camina} sentada={modo === 'mira'} />
+      <ellipse cx={x} cy={2} rx={rot > 20 && rot < 340 ? 34 : 26} ry={5} fill="#000" opacity={0.1} />
+      <g transform={`translate(${x} ${-alto - boca}) scale(${mira} 1) rotate(${rot} 0 -46)`}>
+        <CuerpoPerrita f={f} camina={camina} patalea={patalea} sentada={sentada} cabeza={cabeza} />
       </g>
     </g>
   );
 };
 
-const CuerpoPerrita: React.FC<{f: number; camina: boolean; sentada: boolean}> = ({f, camina, sentada}) => {
-  const cola = Math.sin(f / 2.5) * 22;
-  const paso = camina ? Math.sin(f / 2.2) * 22 : 0;
+const CuerpoPerrita: React.FC<{f: number; camina: boolean; patalea: boolean; sentada: boolean; cabeza: number}> = ({f, camina, patalea, sentada, cabeza}) => {
+  const cola = Math.sin(f / (camina ? 3 : 2.2)) * 22;
+  const paso = camina ? Math.sin(f / 2.6) * 20 : patalea ? Math.sin(f / 1.6) * 30 : 0;
   return (
     <g transform={sentada ? 'rotate(-14 10 0)' : undefined}>
       {/* patitas, cuerpo y cola */}
@@ -209,6 +214,7 @@ const CuerpoPerrita: React.FC<{f: number; camina: boolean; sentada: boolean}> = 
       </g>
       <ellipse cx={2} cy={-32} rx={27} ry={15} fill="#fff" stroke={E.tinta} strokeWidth={3} />
       {/* cabeza con orejotas */}
+      <g transform={`rotate(${cabeza} -14 -48)`}>
       <path d="M-34,-66 L-48,-104 L-22,-78 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
       <path d="M-36,-72 L-44,-96 L-28,-80 Z" fill="#F6C1C7" />
       <path d="M-12,-74 L-2,-108 L-24,-80 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
@@ -224,6 +230,7 @@ const CuerpoPerrita: React.FC<{f: number; camina: boolean; sentada: boolean}> = 
       {/* halo de angelita */}
       <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFE45C" strokeWidth={9} opacity={0.35} />
       <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFD93B" strokeWidth={5} />
+      </g>
     </g>
   );
 };
