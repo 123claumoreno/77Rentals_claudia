@@ -16,6 +16,6 @@ export const comicClaves: Historia = {
     {escena: 'clave2', texto: 'Airbnb te deja dar un 20% de descuento a tus 3 primeras reservas: aprovéchalo para arrancar. Eso sí, antes sube el precio de la temporada alta para no regalarla.', dicho: 'Airbnb te deja dar un veinte por ciento de descuento a tus tres primeras reservas: aprovéchalo para arrancar. Eso sí, antes sube el precio de la temporada alta para no regalarla.'},
     {escena: 'clave5', texto: 'Con esas reservas llegan las primeras reseñas. Si son de 5 estrellas y sacas buenas notas en limpieza, comunicación, ubicación y calidad-precio, puedes ganar la insignia Favorito entre huéspedes.', dicho: 'Con esas reservas llegan las primeras reseñas. Si son de cinco estrellas y sacas buenas notas en limpieza, comunicación, ubicación y calidad precio, puedes ganar la insignia Favorito entre huéspedes.'},
     {escena: 'cierre', texto: '¿Prefieres no hacerlo solo? Te ofrecemos asesoría personalizada a un precio cómodo: te guiamos paso a paso para publicar y gestionar tu apartamento en Airbnb, Booking, Despegar y Expedia.'},
-    {escena: 'firma', texto: 'Con mucho cariño, Claudia Moreno. ¡Mucho éxito con tu apartamento!'},
+    {escena: 'firma', texto: 'Con mucho cariño, Claudia Moreno. ¡Éxitos con tu apartamento!'},
   ],
 };
