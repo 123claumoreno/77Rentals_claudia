@@ -4,7 +4,7 @@
    Todo se dibuja con código (SVG); el logo es el original (public/img/logo.jpeg). */
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, Sequence, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {fraunces, hand, outfit} from '../../fuentes';
+import {baloo, bangers, hand, outfit, pacifico, playfair} from '../../fuentes';
 import {Narracion, VOZ_INICIO, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
 import type {Historia} from '../../historias/tipos';
 
@@ -200,7 +200,7 @@ const Explosion: React.FC<{x: number; y: number; R: number; texto: string[]; f: 
       <polygon points={estrella(14, R, R * 0.74)} fill={E.dorado} {...INK} strokeWidth={6} />
       <polygon points={estrella(14, R * 0.82, R * 0.6)} fill={E.doradoClaro} />
       {texto.map((t, i) => (
-        <text key={i} x={0} y={(i - (texto.length - 1) / 2) * tam * 1.05 + tam * 0.36} textAnchor="middle" fontFamily={fraunces} fontWeight={600} fontSize={tam} fill={E.morado}>
+        <text key={i} x={0} y={(i - (texto.length - 1) / 2) * tam * 1.05 + tam * 0.36} textAnchor="middle" fontFamily={bangers} fontWeight={400} letterSpacing={2} fontSize={tam * 1.1} fill={E.morado}>
           {t}
         </text>
       ))}
@@ -379,7 +379,7 @@ const Clave2: React.FC<EscenaProps> = ({f}) => {
       <g transform="translate(60 80)">
         <rect width={400} height={420} rx={16} fill="#fff" {...INK} strokeWidth={5} />
         <rect width={400} height={70} rx={16} fill={E.morado} {...INK} strokeWidth={5} />
-        <text x={200} y={48} textAnchor="middle" fontFamily={fraunces} fontWeight={600} fontSize={38} fill="#fff">
+        <text x={200} y={48} textAnchor="middle" fontFamily={pacifico} fontWeight={400} fontSize={34} fill="#fff">
           Temporada alta
         </text>
         {Array.from({length: 28}).map((_, i) => {
@@ -390,7 +390,7 @@ const Clave2: React.FC<EscenaProps> = ({f}) => {
           return (
             <g key={i} transform={`translate(${22 + c * 52} ${96 + r * 76})`}>
               <rect width={44} height={62} rx={8} fill={oro ? E.dorado : E.moradoClaro} opacity={oro ? 0.25 + brillo * 0.75 : 1} stroke={E.tinta} strokeWidth={2} />
-              <text x={22} y={42} textAnchor="middle" fontFamily={outfit} fontWeight={600} fontSize={24} fill={E.morado}>
+              <text x={22} y={42} textAnchor="middle" fontFamily={baloo} fontWeight={700} fontSize={26} fill={E.morado}>
                 {i + 1}
               </text>
             </g>
@@ -402,10 +402,10 @@ const Clave2: React.FC<EscenaProps> = ({f}) => {
         <line x1={0} y1={-150} x2={0} y2={-95} stroke={E.tinta} strokeWidth={4} />
         <path d="M-95,-95 L95,-95 L95,90 L0,140 L-95,90 Z" fill={E.dorado} {...INK} strokeWidth={6} />
         <circle cx={0} cy={-70} r={12} fill={E.moradoClaro} {...INK} />
-        <text x={0} y={30} textAnchor="middle" fontFamily={fraunces} fontWeight={600} fontSize={84} fill={E.morado}>
+        <text x={0} y={30} textAnchor="middle" fontFamily={bangers} fontWeight={400} fontSize={96} fill={E.morado}>
           20%
         </text>
-        <text x={0} y={80} textAnchor="middle" fontFamily={outfit} fontWeight={600} fontSize={26} fill={E.morado}>
+        <text x={0} y={80} textAnchor="middle" fontFamily={baloo} fontWeight={700} fontSize={28} fill={E.morado}>
           3 primeras
         </text>
       </g>
@@ -543,18 +543,19 @@ const Firma: React.FC<EscenaProps> = ({f}) => (
 );
 
 /* ================= catálogo de escenas ================= */
-type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; clave?: number; tipo?: 'normal' | 'portada' | 'cierre' | 'firma'};
+type Letra = {familia: string; peso: number; tam: number};
+type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; letra?: Letra; clave?: number; tipo?: 'normal' | 'portada' | 'cierre' | 'firma'};
 
 export const ESCENAS_COMIC: Record<string, DefEscena> = {
   portada: {comp: Portada, min: 120, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
-  emocion: {comp: Emocion, min: 150, titulo: '¡Me lo entregan!'},
-  clave1: {comp: Clave1, min: 150, titulo: 'Publica cuando esté listo del todo', clave: 1},
-  clave2: {comp: Clave2, min: 150, titulo: 'Tus primeras reservas valen oro', clave: 2},
-  clave3: {comp: Clave3, min: 150, titulo: 'Fotos que enamoren', clave: 3},
-  clave4: {comp: Clave4, min: 150, titulo: 'Estudia tu zona', clave: 4},
-  clave5: {comp: Clave5, min: 150, titulo: 'Ve por Favorito entre huéspedes', clave: 5},
-  cierre: {comp: Cierre, min: 150, titulo: 'Te acompañamos', tipo: 'cierre'},
-  firma: {comp: Firma, min: 150, titulo: 'Con mucho cariño', tipo: 'firma'},
+  emocion: {comp: Emocion, min: 150, titulo: '¡Me lo entregan!', letra: {familia: bangers, peso: 400, tam: 104}},
+  clave1: {comp: Clave1, min: 150, titulo: 'Publica cuando esté listo del todo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 1},
+  clave2: {comp: Clave2, min: 150, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 2},
+  clave3: {comp: Clave3, min: 150, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 3},
+  clave4: {comp: Clave4, min: 150, titulo: 'Estudia tu zona', letra: {familia: playfair, peso: 900, tam: 82}, clave: 4},
+  clave5: {comp: Clave5, min: 150, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
+  cierre: {comp: Cierre, min: 150, titulo: 'Te acompañamos', letra: {familia: bangers, peso: 400, tam: 104}, tipo: 'cierre'},
+  firma: {comp: Firma, min: 150, titulo: 'Con mucho cariño', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
 };
 
 /* ================= motor ================= */
@@ -576,7 +577,7 @@ export const framesComic = (h: Historia) => linea(h).reduce((a, s) => a + s.dur,
 
 const puntos = `radial-gradient(${E.doradoClaro}33 2.5px, transparent 3px)`;
 
-const Encabezado: React.FC<{titulo: string; clave?: number}> = ({titulo, clave}) => {
+const Encabezado: React.FC<{titulo: string; clave?: number; letra: Letra}> = ({titulo, clave, letra}) => {
   const f = useCurrentFrame();
   const y = interpolate(f, [0, 12], [-60, 0], {...clamp, easing: Easing.out(Easing.back(1.6))});
   const o = interpolate(f, [0, 8], [0, 1], clamp);
@@ -585,10 +586,10 @@ const Encabezado: React.FC<{titulo: string; clave?: number}> = ({titulo, clave})
       {clave ? (
         <div style={{flex: 'none', width: 170, height: 170, borderRadius: 85, background: E.dorado, border: `7px solid ${E.blanco}`, boxShadow: `8px 8px 0 ${E.moradoOscuro}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(-8deg)`}}>
           <div style={{fontFamily: hand, fontWeight: 700, fontSize: 44, lineHeight: 1, color: E.morado}}>Clave</div>
-          <div style={{fontFamily: fraunces, fontWeight: 600, fontSize: 92, lineHeight: 0.9, color: E.morado}}>{clave}</div>
+          <div style={{fontFamily: bangers, fontWeight: 400, fontSize: 104, lineHeight: 0.85, color: E.morado}}>{clave}</div>
         </div>
       ) : null}
-      <div style={{fontFamily: fraunces, fontWeight: 400, fontSize: titulo.length > 26 ? 66 : 80, lineHeight: 1.05, color: E.blanco}}>{titulo}</div>
+      <div style={{fontFamily: letra.familia, fontWeight: letra.peso, fontSize: letra.tam, letterSpacing: letra.familia === bangers ? 3 : 0, lineHeight: letra.familia === pacifico ? 1.35 : 1.05, color: E.blanco, textShadow: `5px 5px 0 ${E.moradoOscuro}`}}>{titulo}</div>
     </div>
   );
 };
@@ -599,9 +600,9 @@ const TituloPortada: React.FC = () => {
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: 150, height: 470, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
       <div style={{alignSelf: 'flex-start', background: E.dorado, color: E.morado, fontFamily: outfit, fontWeight: 600, fontSize: 34, letterSpacing: 4, padding: '10px 26px', borderRadius: 999, boxShadow: `6px 6px 0 ${E.moradoOscuro}`, transform: `scale(${a(0)})`, transformOrigin: 'left center'}}>GUÍA DE ANFITRIÓN</div>
-      <div style={{fontFamily: fraunces, fontWeight: 600, fontSize: 84, lineHeight: 1.02, color: E.blanco, marginTop: 26, opacity: a(4), transform: `translateY(${(1 - a(4)) * 30}px)`}}>Para propietarios que</div>
-      <div style={{fontFamily: hand, fontWeight: 700, fontSize: 140, lineHeight: 1, marginTop: 14, color: E.dorado, transform: `rotate(-4deg) scale(${a(12)})`, transformOrigin: 'left center', textShadow: `6px 6px 0 ${E.moradoOscuro}`}}>por primera vez</div>
-      <div style={{fontFamily: fraunces, fontWeight: 400, fontSize: 62, lineHeight: 1.05, color: E.blanco, marginTop: 10, opacity: a(20), transform: `translateY(${(1 - a(20)) * 30}px)`}}>van a publicar sus propiedades</div>
+      <div style={{fontFamily: playfair, fontWeight: 900, fontSize: 82, lineHeight: 1.02, color: E.blanco, marginTop: 26, opacity: a(4), transform: `translateY(${(1 - a(4)) * 30}px)`}}>Para propietarios que</div>
+      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 104, lineHeight: 1.3, marginTop: 0, color: E.dorado, transform: `rotate(-4deg) scale(${a(12)})`, transformOrigin: 'left center', textShadow: `6px 6px 0 ${E.moradoOscuro}`}}>por primera vez</div>
+      <div style={{fontFamily: bangers, fontWeight: 400, fontSize: 74, letterSpacing: 3, lineHeight: 1.05, color: E.blanco, marginTop: 4, opacity: a(20), transform: `translateY(${(1 - a(20)) * 30}px)`}}>van a publicar sus propiedades</div>
     </div>
   );
 };
@@ -629,7 +630,7 @@ const Recuadro: React.FC<{texto: string; voz?: LineaVoz; top: number; height: nu
   const y = interpolate(f, [6, 16], [40, 0], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
     <div style={{position: 'absolute', left: 60, top, width: 960, minHeight: height, opacity: o, transform: `translateY(${y}px)`, background: E.blanco, borderRadius: 22, border: `6px solid ${E.dorado}`, boxShadow: `10px 10px 0 ${E.moradoOscuro}`, padding: '30px 40px', boxSizing: 'border-box', display: 'flex', alignItems: 'center'}}>
-      <div style={{fontFamily: outfit, fontWeight: 500, fontSize: tam, lineHeight: 1.28, color: E.morado}}>
+      <div style={{fontFamily: baloo, fontWeight: 600, fontSize: tam * 1.04, lineHeight: 1.22, color: E.morado}}>
         {words.map((w, i) => {
           const at = voz ? VOZ_INICIO / FPS + momentoPalabra(voz, i, words.length) : 0.5 + i * E.porPalabra;
           return (
@@ -665,8 +666,8 @@ const Contacto: React.FC<{top: number}> = ({top}) => {
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: k, transform: `translateY(${(1 - k) * 40}px)`}}>
       <Img src={staticFile('img/logo.jpeg')} style={{width: 340, borderRadius: 28, border: `5px solid ${E.dorado}`}} />
-      <div style={{fontFamily: outfit, fontWeight: 600, fontSize: 46, color: E.blanco}}>Claudia Moreno · tu anfitriona</div>
-      <div style={{fontFamily: outfit, fontWeight: 600, fontSize: 44, color: E.dorado}}>WhatsApp +57 304 673 6241</div>
+      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 52, color: E.blanco}}>Claudia Moreno · tu anfitriona</div>
+      <div style={{fontFamily: baloo, fontWeight: 700, fontSize: 48, color: E.dorado}}>WhatsApp +57 304 673 6241</div>
       <div style={{fontFamily: outfit, fontWeight: 500, fontSize: 38, color: E.doradoClaro}}>wa.me/573046736241 · 77rentals.com</div>
     </div>
   );
@@ -677,7 +678,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
   const x = interpolate(f, [0, E.entrada], [1080, 0], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
     <AbsoluteFill style={{transform: `translateX(${x}px)`, background: E.morado, backgroundImage: puntos, backgroundSize: '26px 26px', boxShadow: '-20px 0 40px rgba(0,0,0,.35)'}}>
-      {def.tipo === 'portada' ? <TituloPortada /> : <Encabezado titulo={def.titulo} clave={def.clave} />}
+      {def.tipo === 'portada' ? <TituloPortada /> : <Encabezado titulo={def.titulo} clave={def.clave} letra={def.letra ?? {familia: playfair, peso: 900, tam: 70}} />}
       {def.tipo === 'portada' ? (
         <>
           <Vineta def={def} top={680} height={580} />

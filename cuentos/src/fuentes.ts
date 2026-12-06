@@ -3,7 +3,7 @@
 import {continueRender, delayRender, staticFile} from 'remotion';
 
 const cargar = (familia: string, archivo: string, pesos: string) => {
-  if (typeof document === 'undefined') return familia;
+  if (typeof document === 'undefined') return `'${familia}'`;
   const h = delayRender(`Letra ${familia}`);
   const face = new FontFace(familia, `url(${staticFile(`fonts/${archivo}`)}) format('woff2')`, {weight: pesos});
   face
@@ -16,10 +16,14 @@ const cargar = (familia: string, archivo: string, pesos: string) => {
       console.error(`No pude cargar la letra ${familia}`, e);
       continueRender(h);
     });
-  return familia;
+  return `'${familia}'`;
 };
 
 export const outfit = cargar('Outfit', 'outfit.woff2', '100 900');
 export const serif = cargar('Cormorant Garamond', 'cormorant.woff2', '300 700');
 export const hand = cargar('Caveat', 'caveat.woff2', '400 700');
 export const fraunces = cargar('Fraunces', 'fraunces.woff2', '100 900');
+export const bangers = cargar('Bangers', 'bangers.woff2', '400');
+export const pacifico = cargar('Pacifico', 'pacifico.woff2', '400');
+export const playfair = cargar('Playfair Display', 'playfair.woff2', '400 900');
+export const baloo = cargar('Baloo 2', 'baloo.woff2', '400 800');
