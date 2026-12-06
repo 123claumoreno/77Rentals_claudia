@@ -36,7 +36,7 @@ const INK = {stroke: E.tinta, strokeWidth: 4, strokeLinejoin: 'round' as const, 
 /* ================= piezas de dibujo (coordenadas de la viñeta: 940 x 700) ================= */
 const parpadea = (f: number, desfase = 0) => ((f + desfase) % 96 < 4 ? 1 : 9);
 
-type Pose = {perrita?: boolean; f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
+type Pose = {perrita?: ModoPerrita | false; f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
 
 /* Claudia: pelo rubio y crespo, blazer morado con blusa blanca y pantalón de vestir. */
 const RUBIO = '#EDC75B';
@@ -51,10 +51,11 @@ const RIZOS_ATRAS: [number, number, number][] = [
   [-80, -196, 19], [80, -196, 19], [-74, -168, 18], [74, -168, 18], [-62, -146, 16], [62, -146, 16],
 ];
 const RIZOS_ARRIBA: [number, number, number][] = [
-  [-42, -282, 15], [-20, -293, 16], [4, -296, 16], [28, -292, 16], [48, -278, 15],
+  [-42, -284, 15], [-20, -293, 16], [4, -296, 16], [28, -292, 16], [48, -280, 15],
+  [-54, -260, 13], [-32, -268, 14], [-8, -272, 14], [16, -271, 14], [40, -266, 14], [58, -254, 12],
 ];
 
-const Claudia: React.FC<Pose> = ({perrita = true, f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
+const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
   const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
   const brazoD = brazosArriba ? -150 + Math.sin(f / 4) * 12 : saluda ? -140 + Math.sin(f / 4) * 22 : señala ? -95 : 12;
   const brazoI = brazosArriba ? 150 - Math.sin(f / 4) * 12 : -12;
@@ -109,32 +110,82 @@ const Claudia: React.FC<Pose> = ({perrita = true, f, x, y, s = 1, saluda, habla,
       ) : (
         <path d="M-31,-230 L-13,-230 M13,-230 L31,-230" stroke={E.tinta} strokeWidth={3.5} strokeLinecap="round" />
       )}
-      <path d="M-32,-246 Q-22,-252 -12,-247 M12,-247 Q22,-252 32,-246" fill="none" stroke={RUBIO_SOMBRA} strokeWidth={4} strokeLinecap="round" />
+      <path d="M-33,-244 Q-22,-251 -11,-245 M11,-245 Q22,-251 33,-244" fill="none" stroke="#5E4016" strokeWidth={5} strokeLinecap="round" />
       <circle cx={-38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
       <circle cx={38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
       {habla ? <ellipse cx={0} cy={-202} rx={11} ry={boca} fill="#B0384A" stroke={E.tinta} strokeWidth={3} /> : <path d="M-15,-206 Q0,-192 15,-206" fill="none" stroke="#B0384A" strokeWidth={5} strokeLinecap="round" />}
       {[-60, 60].map((ex) => (
         <g key={ex} transform={`rotate(${Math.sin((f + desfase) / 9) * 8} ${ex} -220)`}>
-          <circle cx={ex} cy={-220} r={4} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
-          <circle cx={ex} cy={-203} r={12} fill="none" stroke={E.tinta} strokeWidth={7} />
-          <circle cx={ex} cy={-203} r={12} fill="none" stroke={E.dorado} strokeWidth={4.5} />
-          <circle cx={ex} cy={-191} r={3.5} fill={E.doradoClaro} />
+          <circle cx={ex} cy={-218} r={2.6} fill={E.dorado} stroke={E.tinta} strokeWidth={1} />
+          <circle cx={ex} cy={-210} r={5.5} fill="none" stroke={E.tinta} strokeWidth={4} />
+          <circle cx={ex} cy={-210} r={5.5} fill="none" stroke={E.dorado} strokeWidth={2.4} />
         </g>
       ))}
-      {perrita && <Chihuahua f={f} x={82} y={0} />}
+      {perrita && <Chihuahua f={f} modo={perrita} />}
     </g>
   );
 };
 
 /** La chihuahua blanca y chiquita de Claudia, con su aura amarilla de angelita sobre la cabeza. */
-const Chihuahua: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
-  const salto = Math.abs(Math.sin(f / 7)) * 4;
-  const cola = Math.sin(f / 2.5) * 22;
+type ModoPerrita = 'pasea' | 'juega' | 'mira' | 'gira';
+
+/* Cómo se mueve la perrita en cada escena:
+   pasea = trota de un lado a otro y mira hacia donde va
+   juega = salta detrás de una pelotica dorada
+   mira  = sentadita, mira a un lado y al otro, y de vez en cuando da un saltico
+   gira  = da vueltas persiguiendo su colita */
+const Chihuahua: React.FC<{f: number; modo: ModoPerrita}> = ({f, modo}) => {
+  let x = 86;
+  let alto = 0;
+  let mira = 1; // 1 = mira a la izquierda, -1 = a la derecha
+  let camina = false;
+  let giro = 0;
+  if (modo === 'pasea') {
+    const t = f / 34;
+    x = 20 + Math.sin(t) * 95;
+    mira = Math.cos(t) > 0 ? -1 : 1;
+    camina = true;
+    alto = Math.abs(Math.sin(f / 3.5)) * 5;
+  } else if (modo === 'juega') {
+    x = 70 + Math.sin(f / 22) * 40;
+    alto = Math.max(0, Math.sin(f / 6)) * 34;
+    mira = Math.cos(f / 22) > 0 ? -1 : 1;
+  } else if (modo === 'mira') {
+    mira = Math.floor(f / 40) % 2 === 0 ? 1 : -1;
+    alto = f % 80 > 70 ? Math.sin(((f % 80) - 70) / 10 * Math.PI) * 18 : 0;
+  } else {
+    const ciclo = f % 90;
+    giro = ciclo < 36 ? (ciclo / 36) * 360 : 0;
+    mira = Math.floor(f / 90) % 2 === 0 ? 1 : -1;
+    alto = ciclo < 36 ? Math.abs(Math.sin((ciclo / 36) * Math.PI)) * 10 : 0;
+  }
+  const pelota = modo === 'juega';
+  const px = x - 60 * mira + Math.sin(f / 9) * 10;
+  const py = -Math.abs(Math.sin(f / 6 + 1.4)) * 46 - 9;
   return (
-    <g transform={`translate(${x} ${y - salto})`}>
+    <g>
+      <ellipse cx={x} cy={2} rx={26 - alto * 0.3} ry={5} fill="#000" opacity={0.1} />
+      {pelota && (
+        <g>
+          <circle cx={px} cy={py} r={12} fill={E.dorado} stroke={E.tinta} strokeWidth={2.5} />
+          <path d={`M${px - 6},${py - 4} Q${px},${py + 2} ${px + 6},${py - 4}`} fill="none" stroke="#fff" strokeWidth={2} />
+        </g>
+      )}
+      <g transform={`translate(${x} ${-alto}) rotate(${giro} 0 -40) scale(${mira} 1)`}>
+        <CuerpoPerrita f={f} camina={camina} sentada={modo === 'mira'} />
+      </g>
+    </g>
+  );
+};
+
+const CuerpoPerrita: React.FC<{f: number; camina: boolean; sentada: boolean}> = ({f, camina, sentada}) => {
+  const cola = Math.sin(f / 2.5) * 22;
+  const paso = camina ? Math.sin(f / 2.2) * 22 : 0;
+  return (
+    <g transform={sentada ? 'rotate(-14 10 0)' : undefined}>
       {/* patitas, cuerpo y cola */}
-      {[-18, -8, 8, 18].map((lx) => (
-        <rect key={lx} x={lx - 3} y={-24} width={6} height={24} rx={3} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
+      {[-18, -8, 8, 18].map((lx, i) => (
+        <rect key={lx} x={lx - 3} y={-24} width={6} height={24} rx={3} fill="#fff" stroke={E.tinta} strokeWidth={2.5} transform={`rotate(${i % 2 ? paso : -paso} ${lx} -22)`} />
       ))}
       <g transform={`rotate(${cola} 24 -34)`}>
         <path d="M24,-34 Q44,-44 36,-62" fill="none" stroke={E.tinta} strokeWidth={8} strokeLinecap="round" />
@@ -423,7 +474,7 @@ const Clave1: React.FC<EscenaProps> = ({f}) => {
         <line x1={0} y1={0} x2={0} y2={-74} stroke="#D64545" strokeWidth={7} strokeLinecap="round" transform={`rotate(${f * 7})`} />
         <circle r={10} fill={E.tinta} />
       </g>
-      <Claudia f={f} x={760} y={660} s={1.05} señala espejo habla />
+      <Claudia f={f} x={760} y={660} s={1.05} señala espejo habla perrita="juega" />
     </>
   );
 };
@@ -468,7 +519,7 @@ const Clave2: React.FC<EscenaProps> = ({f}) => {
           3 primeras
         </text>
       </g>
-      <Claudia f={f} x={790} y={665} s={0.95} señala espejo habla />
+      <Claudia f={f} x={790} y={665} s={0.95} señala espejo habla perrita="mira" />
     </>
   );
 };
@@ -488,7 +539,7 @@ const Clave3: React.FC<EscenaProps> = ({f}) => {
         <rect x={200} y={14} width={64} height={34} rx={14} fill="#fff" {...INK} />
       </g>
       <Fotografo f={f} x={230} y={660} s={1.05} />
-      <Claudia f={f} x={430} y={665} s={0.95} señala={true} habla />
+      <Claudia f={f} x={430} y={665} s={0.95} señala={true} habla perrita="gira" />
       <g transform="translate(330 300)" opacity={flash > 0.05 ? 1 : 0}>
         <polygon points={estrella(8, 70, 26)} fill="#FFF6C8" />
       </g>
@@ -569,7 +620,7 @@ const Clave5: React.FC<EscenaProps> = ({f}) => {
         const k = interpolate(f, [24 + i * 7, 32 + i * 7], [0, 1], {...clamp, easing: Easing.out(Easing.back(3))});
         return <polygon key={i} points={estrella(5, 38, 16)} fill={E.dorado} {...INK} transform={`translate(${x} ${y}) scale(${k}) rotate(${Math.sin((f + i * 9) / 10) * 10})`} />;
       })}
-      <Claudia f={f} x={150} y={660} s={0.9} brazosArriba={f > 40} />
+      <Claudia f={f} x={150} y={660} s={0.9} brazosArriba={f > 40} perrita="juega" />
       <Dueno f={f} x={790} y={660} s={0.9} brazosArriba={f > 40} salta={f > 40} espejo />
     </>
   );
@@ -597,7 +648,7 @@ const Firma: React.FC<EscenaProps> = ({f}) => (
   <>
     <rect width={940} height={700} fill={E.morado} />
     <Olas f={f} y={600} ancho={940} color={E.moradoOscuro} amp={10} />
-    <Claudia f={f} x={470} y={575} s={1.3} saluda />
+    <Claudia f={f} x={470} y={575} s={1.3} saluda perrita="juega" />
   </>
 );
 
