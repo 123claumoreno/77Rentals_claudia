@@ -69,9 +69,14 @@ const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, hab
           <stop offset="1" stopColor={PELO_PUNTAS} />
         </linearGradient>
       </defs>
-      <path d="M0,-306 C-62,-308 -86,-262 -84,-224 C-82,-200 -98,-186 -92,-166 C-86,-148 -102,-134 -94,-116 C-88,-102 -98,-92 -84,-84 Q-70,-78 -62,-92 L62,-92 Q70,-78 84,-84 C98,-92 88,-102 94,-116 C102,-134 86,-148 92,-166 C98,-186 82,-200 84,-224 C86,-262 62,-308 0,-306 Z" fill="url(#peloClaudia)" stroke={PELO_LINEA} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M0,-306 C-62,-308 -86,-262 -84,-226 C-84,-206 -92,-192 -86,-178 C-98,-168 -94,-148 -80,-144 Q-74,-130 -60,-140 L60,-140 Q74,-130 80,-144 C94,-148 98,-168 86,-178 C92,-192 84,-206 84,-226 C86,-262 62,-308 0,-306 Z" fill="url(#peloClaudia)" stroke={PELO_LINEA} strokeWidth={3.5} strokeLinejoin="round" />
       {[1, -1].map((k) => (
-        <path key={k} transform={`scale(${k} 1)`} d="M-78,-186 q-12,12 -2,24 q10,12 -2,24 q-12,12 -2,26 M-70,-150 q-8,10 0,20 q8,10 -2,22" fill="none" stroke={PELO_MECHA} strokeWidth={3.5} strokeLinecap="round" opacity={0.85} />
+        <g key={k} transform={`scale(${k} 1)`} fill="none" strokeLinecap="round">
+          {/* crespos al final */}
+          <path d="M-84,-170 c-10,2 -10,16 0,16 c7,0 8,-9 2,-10" stroke={PELO_LINEA} strokeWidth={2.5} />
+          <path d="M-74,-152 c-9,2 -9,14 0,14 c6,0 7,-8 2,-9" stroke={PELO_LINEA} strokeWidth={2.5} />
+          <path d="M-80,-196 q-8,8 -2,18" stroke={PELO_MECHA} strokeWidth={3.5} opacity={0.85} />
+        </g>
       ))}
       {/* brazo izquierdo: manga del blazer y mano */}
       <g transform={`rotate(${brazoI} -40 -160)`}>
@@ -98,11 +103,13 @@ const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, hab
       {/* pelo largo partido por la mitad: raíz castaña, mechas rubias y ondas sueltas que caen sobre los hombros */}
       {[1, -1].map((k) => (
         <g key={k} transform={`scale(${k} 1)`}>
-          <path d="M-2,-302 C-42,-304 -68,-278 -68,-240 C-68,-214 -58,-196 -63,-176 C-68,-158 -52,-146 -59,-127 C-63,-114 -50,-104 -38,-110 C-46,-122 -35,-137 -41,-154 C-47,-172 -38,-190 -45,-214 C-50,-240 -36,-272 -2,-286 Z" fill="url(#peloClaudia)" stroke={PELO_LINEA} strokeWidth={3.5} strokeLinejoin="round" />
-          <path d="M-22,-292 C-48,-280 -56,-250 -55,-226 C-54,-204 -48,-190 -52,-172 C-55,-156 -44,-146 -48,-130" fill="none" stroke={PELO_MECHA} strokeWidth={4} strokeLinecap="round" opacity={0.9} />
-          <path d="M-40,-262 C-58,-240 -60,-214 -57,-196" fill="none" stroke={PELO_RAIZ} strokeWidth={2.5} strokeLinecap="round" opacity={0.6} />
-          <path d="M-50,-140 q-10,8 -2,18 q8,8 14,2" fill="none" stroke={PELO_LINEA} strokeWidth={2.5} strokeLinecap="round" />
-          <path d="M-60,-186 q-6,8 0,16" fill="none" stroke={PELO_LINEA} strokeWidth={2} strokeLinecap="round" opacity={0.7} />
+          <path d="M-2,-302 C-42,-304 -68,-278 -68,-240 C-68,-216 -60,-200 -64,-186 C-72,-172 -64,-154 -66,-148 C-62,-136 -50,-136 -46,-146 C-38,-140 -30,-150 -37,-160 C-45,-172 -40,-192 -45,-214 C-50,-240 -36,-272 -2,-286 Z" fill="url(#peloClaudia)" stroke={PELO_LINEA} strokeWidth={3.5} strokeLinejoin="round" />
+          <path d="M-22,-292 C-48,-280 -56,-252 -55,-228 C-54,-210 -50,-198 -52,-186" fill="none" stroke={PELO_MECHA} strokeWidth={4} strokeLinecap="round" opacity={0.9} />
+          <path d="M-40,-262 C-58,-240 -60,-216 -57,-202" fill="none" stroke={PELO_RAIZ} strokeWidth={2.5} strokeLinecap="round" opacity={0.6} />
+          {/* puntas crespas */}
+          <path d="M-60,-176 c-9,1 -10,14 -1,15 c6,0 7,-8 2,-9" fill="none" stroke={PELO_LINEA} strokeWidth={2.5} strokeLinecap="round" />
+          <path d="M-48,-160 c-8,1 -8,12 0,12 c5,0 6,-7 1,-8" fill="none" stroke={PELO_LINEA} strokeWidth={2.5} strokeLinecap="round" />
+          <path d="M-56,-196 q-7,7 -1,15" fill="none" stroke={PELO_MECHA} strokeWidth={3} strokeLinecap="round" />
         </g>
       ))}
       <path d="M0,-304 L0,-288" stroke={PELO_RAIZ} strokeWidth={3} strokeLinecap="round" />
