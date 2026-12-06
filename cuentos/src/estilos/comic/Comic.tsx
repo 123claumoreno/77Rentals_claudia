@@ -143,8 +143,8 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala,
 
 /** Kira: la chihuahua blanca y chiquita de Claudia, con su aura amarilla de angelita.
     Anda suelta por toda la viñeta y en cada escena hace algo distinto (guion). */
-type GuionKira = 'corre' | 'boca-arriba' | 'olfatea' | 'mira-y-se-echa' | 'salta' | 'cruza-y-se-sienta' | 'descansa';
-type EstadoKira = {x: number; mira: number; camina?: boolean; rapido?: boolean; alto?: number; rot?: number; patalea?: boolean; sentada?: boolean; echada?: number; cabeza?: number; orejas?: number};
+type GuionKira = 'corre' | 'osito' | 'bebe' | 'camita' | 'boca-arriba' | 'olfatea' | 'mira-y-se-echa' | 'salta' | 'cruza-y-se-sienta' | 'descansa';
+type EstadoKira = {bebe?: boolean; x: number; mira: number; camina?: boolean; rapido?: boolean; alto?: number; rot?: number; patalea?: boolean; sentada?: boolean; echada?: number; cabeza?: number; orejas?: number};
 const suave = {...clamp, easing: Easing.inOut(Easing.sin)};
 
 /* mira: -1 = mira a la derecha, 1 = a la izquierda. orejas: 1 = paradas, 0 = caídas. echada: 0..1 */
@@ -155,6 +155,28 @@ const estadoKira = (g: GuionKira, f: number): EstadoKira => {
       // corre por toda la playa de un lado al otro, feliz
       const t = f / 26;
       return {x: 470 + Math.sin(t) * 390, mira: Math.cos(t) > 0 ? -1 : 1, camina: true, rapido: true, alto: Math.abs(Math.sin(f / 2.4)) * 9, orejas: 1};
+    }
+    case 'osito': {
+      // boca arriba jugando con su osito rosado; a ratos se voltea, lo huele y vuelve a jugar
+      const p = f % 200;
+      const rot = p < 130 ? 180 + Math.sin(f / 4) * 14 : p < 145 ? L(p, [130, 145], [180, 360]) : p < 185 ? 0 : L(p, [185, 200], [0, 180]);
+      return {x: 470, mira: 1, rot, patalea: p < 128, cabeza: p >= 150 && p < 182 ? -22 + Math.sin(f / 2) * 3 : 0, orejas: p >= 145 && p < 185 ? 0.8 : 0};
+    }
+    case 'bebe': {
+      // camina hasta su platico, toma agua, se relame y se sienta a mirar
+      const p = f % 260;
+      if (p < 70) return {x: L(p, [0, 70], [120, 560]), mira: -1, camina: true, orejas: 0.7};
+      if (p < 170) return {x: 560, mira: -1, cabeza: -30 + Math.sin(f / 1.5) * 4, orejas: 0.2, bebe: true};
+      if (p < 200) return {x: 560, mira: -1, cabeza: -6, orejas: 0.8};
+      return {x: 560, mira: f % 60 < 30 ? 1 : -1, sentada: true, orejas: 1};
+    }
+    case 'camita': {
+      // llega a su camita, da una vueltica y se acuesta a descansar
+      const p = Math.min(f, 400);
+      if (p < 60) return {x: L(p, [0, 60], [560, 790]), mira: -1, camina: true, orejas: 0.7};
+      if (p < 90) return {x: 790, mira: Math.floor(p / 8) % 2 ? 1 : -1, camina: true, orejas: 0.6};
+      const echada = L(p, [90, 110], [0, 1]);
+      return {x: 790, mira: 1, echada, cabeza: 6, orejas: 0.1};
     }
     case 'boca-arriba': {
       // acostada en su lomo jugando, con las orejas caídas; de vez en cuando se voltea y vuelve
@@ -205,14 +227,71 @@ const Kira: React.FC<{f: number; guion: GuionKira; y: number; s?: number}> = ({f
   return (
     <g transform={`translate(0 ${y}) scale(${s})`}>
       <g transform={`translate(${k.x / s} 0)`}>
+        {guion === 'camita' && <Camita x={790 - k.x} parte="atras" />}
+        {guion === 'bebe' && <Platico x={600 - k.x} f={f} bebe={!!k.bebe} />}
         <ellipse cx={0} cy={2} rx={deEspaldas || echada > 0.5 ? 34 : 26 - (k.alto ?? 0) * 0.4} ry={5} fill="#000" opacity={0.1} />
-        <g transform={`translate(0 ${-(k.alto ?? 0) - (deEspaldas ? 14 : 0) + echada * 16}) scale(${k.mira} 1) rotate(${rot} 0 -46)`}>
+        <g transform={`translate(0 ${-(k.alto ?? 0) - (deEspaldas ? 14 : 0) + echada * 16 - (guion === 'camita' && echada > 0 ? 8 : 0)}) scale(${k.mira} 1) rotate(${rot} 0 -46)`}>
           <CuerpoKira f={f} k={k} />
         </g>
+        {guion === 'camita' && <Camita x={790 - k.x} parte="frente" />}
+        {guion === 'osito' && <Osito f={f} deEspaldas={deEspaldas} />}
       </g>
     </g>
   );
 };
+
+/** El osito rosado de Kira: brinca sobre sus patas cuando juega boca arriba y descansa a su lado cuando se voltea. */
+const Osito: React.FC<{f: number; deEspaldas: boolean}> = ({f, deEspaldas}) => {
+  const x = deEspaldas ? -6 + Math.sin(f / 7) * 10 : -62;
+  const y = deEspaldas ? -78 - Math.abs(Math.sin(f / 7)) * 34 : -14;
+  const r = deEspaldas ? Math.sin(f / 7) * 40 : -10;
+  const R = '#F4A7C4';
+  const O = '#D9779F';
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${r})`}>
+      <ellipse cx={0} cy={6} rx={11} ry={13} fill={R} stroke={E.tinta} strokeWidth={2.5} />
+      <circle cx={-10} cy={-14} r={5} fill={R} stroke={E.tinta} strokeWidth={2} />
+      <circle cx={10} cy={-14} r={5} fill={R} stroke={E.tinta} strokeWidth={2} />
+      <circle cx={0} cy={-8} r={10} fill={R} stroke={E.tinta} strokeWidth={2.5} />
+      <ellipse cx={0} cy={-5} rx={4.5} ry={3.5} fill="#FBD5E3" />
+      <circle cx={0} cy={-6} r={1.6} fill={E.tinta} />
+      <circle cx={-4} cy={-10} r={1.4} fill={E.tinta} />
+      <circle cx={4} cy={-10} r={1.4} fill={E.tinta} />
+      <ellipse cx={-11} cy={4} rx={4} ry={6} fill={O} stroke={E.tinta} strokeWidth={2} />
+      <ellipse cx={11} cy={4} rx={4} ry={6} fill={O} stroke={E.tinta} strokeWidth={2} />
+      <path d="M-5,2 L5,2" stroke={E.tinta} strokeWidth={1.5} />
+    </g>
+  );
+};
+
+/** El platico de agua de Kira, con su nombre. */
+const Platico: React.FC<{x: number; f: number; bebe: boolean}> = ({x, f, bebe}) => (
+  <g transform={`translate(${x} 0)`}>
+    <path d="M-30,-18 L30,-18 L24,0 L-24,0 Z" fill={E.morado} stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
+    <ellipse cx={0} cy={-18} rx={30} ry={6} fill="#7CC6E4" stroke={E.tinta} strokeWidth={3} />
+    {bebe && <ellipse cx={0} cy={-18} rx={8 + (f % 12)} ry={2 + (f % 12) / 5} fill="none" stroke="#fff" strokeWidth={1.5} opacity={1 - (f % 12) / 12} />}
+    {bebe && f % 10 < 5 && <circle cx={-14 + (f % 7)} cy={-30 - (f % 5) * 2} r={2.2} fill="#7CC6E4" />}
+    <text x={0} y={-4} textAnchor="middle" fontFamily={hand} fontWeight={700} fontSize={15} fill={E.doradoClaro}>
+      Kira
+    </text>
+  </g>
+);
+
+/** La camita de Kira: cojín rosado con borde morado. Se dibuja en dos partes para que Kira quede adentro. */
+const Camita: React.FC<{x: number; parte: 'atras' | 'frente'}> = ({x, parte}) =>
+  parte === 'atras' ? (
+    <g transform={`translate(${x} 0)`}>
+      <ellipse cx={0} cy={-14} rx={62} ry={22} fill="#8E5BB8" stroke={E.tinta} strokeWidth={3} />
+      <ellipse cx={0} cy={-12} rx={46} ry={13} fill="#F4A7C4" />
+    </g>
+  ) : (
+    <g transform={`translate(${x} 0)`}>
+      <path d="M-62,-14 Q-62,6 0,6 Q62,6 62,-14 Q50,-2 0,-2 Q-50,-2 -62,-14 Z" fill="#8E5BB8" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
+      {[-30, 0, 30].map((cx) => (
+        <circle key={cx} cx={cx} cy={-1} r={2.5} fill="#F4A7C4" />
+      ))}
+    </g>
+  );
 
 const CuerpoKira: React.FC<{f: number; k: EstadoKira}> = ({f, k}) => {
   const echada = k.echada ?? 0;
@@ -528,7 +607,7 @@ const Clave1: React.FC<EscenaProps> = ({f}) => {
         <circle r={10} fill={E.tinta} />
       </g>
       <Claudia f={f} x={760} y={660} s={1.05} señala espejo habla />
-      <Kira f={f} guion="boca-arriba" y={672} />
+      <Kira f={f} guion="osito" y={672} />
     </>
   );
 };
@@ -574,7 +653,7 @@ const Clave2: React.FC<EscenaProps> = ({f}) => {
         </text>
       </g>
       <Claudia f={f} x={790} y={665} s={0.95} señala espejo habla />
-      <Kira f={f} guion="olfatea" y={672} />
+      <Kira f={f} guion="bebe" y={672} />
     </>
   );
 };
@@ -595,7 +674,7 @@ const Clave3: React.FC<EscenaProps> = ({f}) => {
       </g>
       <Fotografo f={f} x={230} y={660} s={1.05} />
       <Claudia f={f} x={430} y={665} s={0.95} señala={true} habla />
-      <Kira f={f} guion="mira-y-se-echa" y={672} />
+      <Kira f={f} guion="camita" y={672} />
       <g transform="translate(330 300)" opacity={flash > 0.05 ? 1 : 0}>
         <polygon points={estrella(8, 70, 26)} fill="#FFF6C8" />
       </g>
