@@ -899,12 +899,12 @@ const Vineta: React.FC<{def: DefEscena; top: number; height: number}> = ({def, t
   );
 };
 
-const Recuadro: React.FC<{texto: string; voz?: LineaVoz; top: number; height: number}> = ({texto, voz, top, height}) => {
+const Recuadro: React.FC<{texto: string; voz?: LineaVoz; top: number; height: number; tamMax?: number}> = ({texto, voz, top, height, tamMax = 70}) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const words = texto.split(/\s+/).filter(Boolean);
   const largo = texto.length;
-  const tam = largo > 170 ? 48 : largo > 120 ? 54 : largo > 70 ? 58 : 70;
+  const tam = Math.min(tamMax, largo > 170 ? 48 : largo > 120 ? 54 : largo > 70 ? 58 : 70);
   const o = interpolate(f, [6, 16], [0, 1], clamp);
   const y = interpolate(f, [6, 16], [40, 0], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
@@ -972,7 +972,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
       ) : def.tipo === 'cierre' ? (
         <>
           <Vineta def={def} top={410} height={560} />
-          <Recuadro texto={texto} voz={voz} top={1000} height={400} />
+          <Recuadro texto={texto} voz={voz} top={1000} height={400} tamMax={50} />
           <Plataformas top={1440} />
         </>
       ) : (
