@@ -51,8 +51,7 @@ const RIZOS_ATRAS: [number, number, number][] = [
   [-80, -196, 19], [80, -196, 19], [-74, -168, 18], [74, -168, 18], [-62, -146, 16], [62, -146, 16],
 ];
 const RIZOS_ARRIBA: [number, number, number][] = [
-  [-42, -284, 15], [-20, -293, 16], [4, -296, 16], [28, -292, 16], [48, -280, 15],
-  [-54, -260, 13], [-32, -268, 14], [-8, -272, 14], [16, -271, 14], [40, -266, 14], [58, -254, 12],
+  [-62, -232, 11], [-66, -210, 11], [62, -232, 11], [66, -210, 11],
 ];
 
 const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
@@ -93,7 +92,11 @@ const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, hab
       </g>
       <rect x={-11} y={-188} width={22} height={18} fill={E.piel1} {...INK} />
       <circle cx={0} cy={-238} r={60} fill={E.piel1} {...INK} />
-      {/* rizos de arriba (flequillo) */}
+      {/* pelo partido por la mitad, sin flequillo: cae a los dos lados de la cara */}
+      <path d="M0,-302 Q-44,-304 -63,-268 Q-70,-236 -64,-200 Q-56,-236 -44,-256 Q-24,-280 -2,-286 Z" fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M0,-302 Q44,-304 63,-268 Q70,-236 64,-200 Q56,-236 44,-256 Q24,-280 2,-286 Z" fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M-30,-290 Q-46,-280 -52,-258 M30,-290 Q46,-280 52,-258" fill="none" stroke={RUBIO_SOMBRA} strokeWidth={2.5} strokeLinecap="round" />
+      <path d="M0,-302 L0,-286" stroke={RUBIO_SOMBRA} strokeWidth={3} strokeLinecap="round" />
       {RIZOS_ARRIBA.map(([cx, cy, r], i) => (
         <circle key={i} cx={cx} cy={cy} r={r} fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} />
       ))}
