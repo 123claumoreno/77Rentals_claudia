@@ -1,9 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, random, useCurrentFrame, Easing} from 'remotion';
-import {loadFont as loadCaveat} from '@remotion/google-fonts/Caveat';
 import {outfit} from '../theme';
 
-export const hand = loadCaveat('normal', {weights: ['600', '700'], subsets: ['latin']}).fontFamily;
+import {hand} from '../fuentes';
+export {hand};
 
 /* Storybook watercolor palette */
 export const P = {

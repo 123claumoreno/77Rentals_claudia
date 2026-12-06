@@ -1,8 +1,5 @@
-import {loadFont as loadOutfit} from '@remotion/google-fonts/Outfit';
-import {loadFont as loadCormorant} from '@remotion/google-fonts/CormorantGaramond';
-
-export const outfit = loadOutfit('normal', {weights: ['300', '500', '600'], subsets: ['latin']}).fontFamily;
-export const serif = loadCormorant('normal', {weights: ['500', '600'], subsets: ['latin']}).fontFamily;
+// Las letras se cargan desde public/fonts (ver src/fuentes.ts).
+export {outfit, serif} from './fuentes';
 
 export const C = {
   purpleDark: '#3A1248',

@@ -1,0 +1,682 @@
+/* ESTILO CÓMIC 77Rentals: viñetas de cómic con muñequitos animados, apartamentos turísticos
+   frente al mar, globos de diálogo y un recuadro de texto que se enciende con la voz.
+   Sigue brand/BRAND.md: morado #341D63, dorado #CBA54D, blanco, Fraunces en títulos.
+   Todo se dibuja con código (SVG); el logo es el original (public/img/logo.jpeg). */
+import React from 'react';
+import {AbsoluteFill, Audio, Easing, Img, Sequence, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {fraunces, outfit} from '../../fuentes';
+import {Narracion, VOZ_INICIO, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
+import type {Historia} from '../../historias/tipos';
+
+const FPS = 30;
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+
+export const ESTILO = {
+  morado: '#341D63',
+  moradoOscuro: '#251547',
+  moradoClaro: '#F1EEF6',
+  dorado: '#CBA54D',
+  doradoClaro: '#E0C585',
+  blanco: '#FFFFFF',
+  tinta: '#251547',
+  apagado: '#B8B0C8',
+  mar: '#3FA7C9',
+  marOscuro: '#2A86A8',
+  arena: '#F3DDB0',
+  cielo: '#CBEAF6',
+  piel1: '#E9B796',
+  piel2: '#C98B62',
+  pelo: '#3B2416',
+  entrada: 14, // frames que tarda la viñeta nueva en deslizarse
+  porPalabra: 0.34,
+};
+const E = ESTILO;
+const INK = {stroke: E.tinta, strokeWidth: 4, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+
+/* ================= piezas de dibujo (coordenadas de la viñeta: 940 x 700) ================= */
+const parpadea = (f: number, desfase = 0) => ((f + desfase) % 96 < 4 ? 1 : 9);
+
+type Pose = {f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
+
+const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
+  const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
+  const brazoD = brazosArriba ? -150 + Math.sin(f / 4) * 12 : saluda ? -140 + Math.sin(f / 4) * 22 : señala ? -95 : 12;
+  const brazoI = brazosArriba ? 150 - Math.sin(f / 4) * 12 : -12;
+  const boca = habla ? 3 + Math.abs(Math.sin(f / 2.6)) * 8 : 0;
+  return (
+    <g transform={`translate(${x} ${y + dy}) scale(${espejo ? -s : s} ${s})`}>
+      <ellipse cx={0} cy={4} rx={50} ry={9} fill="#000" opacity={0.12} />
+      <rect x={-28} y={-72} width={18} height={70} rx={8} fill={E.piel1} {...INK} />
+      <rect x={10} y={-72} width={18} height={70} rx={8} fill={E.piel1} {...INK} />
+      <ellipse cx={-20} cy={-2} rx={16} ry={8} fill={E.dorado} {...INK} />
+      <ellipse cx={20} cy={-2} rx={16} ry={8} fill={E.dorado} {...INK} />
+      <ellipse cx={0} cy={-205} rx={76} ry={92} fill={E.pelo} {...INK} />
+      <g transform={`rotate(${brazoI} -38 -160)`}>
+        <rect x={-50} y={-162} width={20} height={78} rx={10} fill={E.piel1} {...INK} />
+      </g>
+      <path d="M-58,-68 L-36,-172 Q0,-182 36,-172 L58,-68 Z" fill={E.morado} {...INK} />
+      <path d="M-44,-132 L44,-132" stroke={E.dorado} strokeWidth={8} />
+      <g transform={`rotate(${brazoD} 38 -160)`}>
+        <rect x={30} y={-162} width={20} height={78} rx={10} fill={E.piel1} {...INK} />
+      </g>
+      <rect x={-12} y={-186} width={24} height={20} fill={E.piel1} {...INK} />
+      <circle cx={0} cy={-238} r={62} fill={E.piel1} {...INK} />
+      <path d="M-63,-240 Q-52,-308 0,-302 Q56,-308 65,-238 Q34,-276 -2,-262 Q-36,-278 -63,-240 Z" fill={E.pelo} {...INK} />
+      <ellipse cx={-22} cy={-232} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      <ellipse cx={22} cy={-232} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      <circle cx={-38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
+      <circle cx={38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
+      {habla ? <ellipse cx={0} cy={-202} rx={11} ry={boca} fill="#8E2F3C" stroke={E.tinta} strokeWidth={3} /> : <path d="M-15,-206 Q0,-192 15,-206" fill="none" {...INK} />}
+      <circle cx={-61} cy={-214} r={7} fill={E.dorado} {...INK} strokeWidth={2} />
+      <circle cx={61} cy={-214} r={7} fill={E.dorado} {...INK} strokeWidth={2} />
+    </g>
+  );
+};
+
+const Dueno: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, brazosArriba, mano, espejo, desfase = 7}) => {
+  const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 30 : Math.sin((f + desfase) / 14) * 3;
+  const brazoD = brazosArriba ? -150 + Math.sin(f / 4) * 12 : saluda ? -140 + Math.sin(f / 4) * 22 : mano === 'llaves' ? -60 + Math.sin(f / 8) * 10 : 10;
+  const brazoI = brazosArriba ? 150 - Math.sin(f / 4) * 12 : -10;
+  const boca = habla ? 3 + Math.abs(Math.sin(f / 2.4)) * 9 : 0;
+  return (
+    <g transform={`translate(${x} ${y + dy}) scale(${espejo ? -s : s} ${s})`}>
+      <ellipse cx={0} cy={4} rx={52} ry={9} fill="#000" opacity={0.12} />
+      <rect x={-30} y={-80} width={22} height={78} rx={8} fill={E.moradoOscuro} {...INK} />
+      <rect x={8} y={-80} width={22} height={78} rx={8} fill={E.moradoOscuro} {...INK} />
+      <ellipse cx={-20} cy={-2} rx={17} ry={8} fill="#fff" {...INK} />
+      <ellipse cx={20} cy={-2} rx={17} ry={8} fill="#fff" {...INK} />
+      <g transform={`rotate(${brazoI} -40 -168)`}>
+        <rect x={-54} y={-170} width={22} height={80} rx={10} fill={E.piel2} {...INK} />
+      </g>
+      <path d="M-50,-74 L-46,-176 Q0,-186 46,-176 L50,-74 Z" fill="#fff" {...INK} />
+      <path d="M0,-178 L0,-76" stroke={E.tinta} strokeWidth={3} />
+      {[-150, -125, -100].map((cy) => (
+        <circle key={cy} cx={8} cy={cy} r={4} fill={E.dorado} />
+      ))}
+      <g transform={`rotate(${brazoD} 40 -168)`}>
+        <rect x={32} y={-170} width={22} height={80} rx={10} fill={E.piel2} {...INK} />
+        {mano === 'llaves' && (
+          <g transform="translate(43 -84)">
+            <circle cx={0} cy={0} r={11} fill="none" stroke={E.dorado} strokeWidth={6} />
+            <rect x={-4} y={8} width={8} height={30} fill={E.dorado} />
+            <rect x={4} y={26} width={10} height={6} fill={E.dorado} />
+          </g>
+        )}
+      </g>
+      <rect x={-12} y={-192} width={24} height={20} fill={E.piel2} {...INK} />
+      <circle cx={0} cy={-244} r={60} fill={E.piel2} {...INK} />
+      <path d="M-60,-252 Q-58,-312 0,-308 Q58,-312 60,-252 Q40,-280 0,-276 Q-40,-280 -60,-252 Z" fill="#1E1410" {...INK} />
+      <ellipse cx={-22} cy={-240} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      <ellipse cx={22} cy={-240} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      <path d="M-34,-258 L-12,-262 M12,-262 L34,-258" {...INK} />
+      {habla ? <ellipse cx={0} cy={-208} rx={12} ry={boca} fill="#7A2633" stroke={E.tinta} strokeWidth={3} /> : <path d="M-16,-212 Q0,-196 16,-212" fill="none" {...INK} />}
+    </g>
+  );
+};
+
+const Fotografo: React.FC<{f: number; x: number; y: number; s?: number}> = ({f, x, y, s = 1}) => {
+  const dy = Math.sin(f / 10) * 3;
+  return (
+    <g transform={`translate(${x} ${y + dy}) scale(${s})`}>
+      <ellipse cx={0} cy={4} rx={50} ry={9} fill="#000" opacity={0.12} />
+      <rect x={-28} y={-78} width={20} height={76} rx={8} fill="#5B6B7A" {...INK} />
+      <rect x={8} y={-78} width={20} height={76} rx={8} fill="#5B6B7A" {...INK} />
+      <path d="M-48,-74 L-44,-176 Q0,-186 44,-176 L48,-74 Z" fill={E.moradoOscuro} {...INK} />
+      <rect x={-12} y={-192} width={24} height={20} fill={E.piel1} {...INK} />
+      <circle cx={0} cy={-242} r={58} fill={E.piel1} {...INK} />
+      <path d="M-62,-262 Q-60,-310 0,-306 Q60,-310 62,-262 Z" fill={E.dorado} {...INK} />
+      <rect x={30} y={-272} width={50} height={14} rx={7} fill={E.dorado} {...INK} />
+      <path d="M-16,-210 Q0,-198 16,-210" fill="none" {...INK} />
+      {/* cámara delante de la cara */}
+      <rect x={-50} y={-268} width={100} height={64} rx={10} fill="#2B2B33" {...INK} />
+      <circle cx={0} cy={-236} r={22} fill="#5D6C8A" {...INK} />
+      <circle cx={0} cy={-236} r={10} fill="#1A1A22" />
+      <rect x={20} y={-282} width={24} height={14} rx={3} fill="#fff" {...INK} strokeWidth={3} />
+      <rect x={-64} y={-226} width={20} height={70} rx={10} fill={E.piel1} {...INK} />
+      <rect x={44} y={-226} width={20} height={70} rx={10} fill={E.piel1} {...INK} />
+    </g>
+  );
+};
+
+const Globo: React.FC<{x: number; y: number; w: number; lineas: string[]; cola: 'izq' | 'der'; aparece: number; f: number; tam?: number}> = ({x, y, w, lineas, cola, aparece, f, tam = 40}) => {
+  const k = interpolate(f, [aparece, aparece + 8], [0, 1], {...clamp, easing: Easing.out(Easing.back(2))});
+  const h = lineas.length * (tam * 1.15) + 36;
+  const cx = cola === 'izq' ? x + w * 0.25 : x + w * 0.75;
+  return (
+    <g transform={`translate(${x + w / 2} ${y + h}) scale(${k}) translate(${-(x + w / 2)} ${-(y + h)})`}>
+      <path d={`M${cx - 22},${y + h - 4} L${cx + (cola === 'izq' ? -34 : 34)},${y + h + 48} L${cx + 22},${y + h - 4} Z`} fill="#fff" {...INK} strokeWidth={5} />
+      <rect x={x} y={y} width={w} height={h} rx={34} fill="#fff" {...INK} strokeWidth={5} />
+      <rect x={cx - 18} y={y + h - 9} width={36} height={10} fill="#fff" />
+      {lineas.map((l, i) => (
+        <text key={i} x={x + w / 2} y={y + 18 + tam * 0.95 + i * tam * 1.15} textAnchor="middle" fontFamily={outfit} fontWeight={600} fontSize={tam} fill={E.morado}>
+          {l}
+        </text>
+      ))}
+    </g>
+  );
+};
+
+const estrella = (n: number, R: number, r: number) =>
+  Array.from({length: n * 2}, (_, i) => {
+    const a = (i * Math.PI) / n - Math.PI / 2;
+    const rr = i % 2 ? r : R;
+    return `${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr).toFixed(1)}`;
+  }).join(' ');
+
+const Explosion: React.FC<{x: number; y: number; R: number; texto: string[]; f: number; aparece?: number; tam?: number; rot?: number}> = ({x, y, R, texto, f, aparece = 6, tam = 54, rot = -8}) => {
+  const k = interpolate(f, [aparece, aparece + 10], [0, 1], {...clamp, easing: Easing.out(Easing.back(2.5))});
+  const late = 1 + Math.sin(f / 7) * 0.03;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${k * late})`}>
+      <polygon points={estrella(14, R, R * 0.74)} fill={E.dorado} {...INK} strokeWidth={6} />
+      <polygon points={estrella(14, R * 0.82, R * 0.6)} fill={E.doradoClaro} />
+      {texto.map((t, i) => (
+        <text key={i} x={0} y={(i - (texto.length - 1) / 2) * tam * 1.05 + tam * 0.36} textAnchor="middle" fontFamily={fraunces} fontWeight={600} fontSize={tam} fill={E.morado}>
+          {t}
+        </text>
+      ))}
+    </g>
+  );
+};
+
+const Gaviota: React.FC<{x: number; y: number; f: number}> = ({x, y, f}) => {
+  const a = Math.sin(f / 4) * 8;
+  return <path d={`M${x - 18},${y + a} Q${x - 8},${y - 8} ${x},${y} Q${x + 8},${y - 8} ${x + 18},${y + a}`} fill="none" stroke={E.tinta} strokeWidth={3.5} strokeLinecap="round" />;
+};
+
+const Olas: React.FC<{f: number; y: number; ancho: number; color: string; fase?: number; amp?: number}> = ({f, y, ancho, color, fase = 0, amp = 10}) => {
+  const off = ((f * 2 + fase) % 120) - 120;
+  let d = `M${off},${y}`;
+  for (let x = off; x < ancho + 120; x += 60) d += ` q15,${-amp} 30,0 q15,${amp} 30,0`;
+  d += ` L${ancho + 120},700 L${off},700 Z`;
+  return <path d={d} fill={color} />;
+};
+
+const Palmera: React.FC<{x: number; y: number; f: number; s?: number}> = ({x, y, f, s = 1}) => {
+  const r = Math.sin(f / 20) * 4;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M0,0 Q-14,-110 10,-220" fill="none" stroke="#8A6239" strokeWidth={18} strokeLinecap="round" />
+      <g transform={`translate(10 -220) rotate(${r})`}>
+        {[-160, -120, -60, -20, 20].map((a) => (
+          <path key={a} d="M0,0 Q50,-30 100,10 Q50,-8 0,0 Z" fill="#3E9A5B" stroke={E.tinta} strokeWidth={3} transform={`rotate(${a})`} />
+        ))}
+        <circle cx={0} cy={4} r={9} fill="#7A5230" />
+      </g>
+    </g>
+  );
+};
+
+const Edificio: React.FC<{x: number; y: number; w: number; h: number}> = ({x, y, w, h}) => {
+  const filas = Math.floor((h - 30) / 46);
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill="#fff" {...INK} />
+      {Array.from({length: filas}).map((_, r) => (
+        <g key={r}>
+          <rect x={x + 10} y={y + 20 + r * 46} width={w - 20} height={28} rx={4} fill={E.moradoClaro} stroke={E.tinta} strokeWidth={2.5} />
+          <line x1={x + 6} x2={x + w - 6} y1={y + 52 + r * 46} y2={y + 52 + r * 46} stroke={E.dorado} strokeWidth={3} />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** Fondo exterior: cielo, sol, edificios turísticos, mar con olas, arena, palmera y gaviotas. */
+const Playa: React.FC<{f: number; edificios?: boolean}> = ({f, edificios = true}) => (
+  <g>
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={E.cielo} />
+        <stop offset="1" stopColor={E.moradoClaro} />
+      </linearGradient>
+    </defs>
+    <rect width={940} height={700} fill="url(#cielo)" />
+    <g transform={`translate(800 110) rotate(${f * 0.6})`}>
+      {Array.from({length: 12}).map((_, i) => (
+        <rect key={i} x={-4} y={-96} width={8} height={22} rx={4} fill={E.dorado} transform={`rotate(${i * 30})`} />
+      ))}
+    </g>
+    <circle cx={800} cy={110} r={58} fill={E.dorado} {...INK} />
+    <Gaviota x={((f * 2.2) % 1100) - 80} y={150} f={f} />
+    <Gaviota x={((f * 2.2 + 70) % 1100) - 80} y={190} f={f + 5} />
+    {edificios && (
+      <>
+        <Edificio x={40} y={140} w={130} h={300} />
+        <Edificio x={185} y={90} w={150} h={350} />
+        <Edificio x={350} y={190} w={110} h={250} />
+      </>
+    )}
+    <rect y={420} width={940} height={130} fill={E.mar} />
+    <Olas f={f} y={440} ancho={940} color={E.marOscuro} amp={8} />
+    <Olas f={f} y={480} ancho={940} color={E.mar} fase={40} amp={10} />
+    <path d="M0,540 Q470,515 940,540 L940,700 L0,700 Z" fill={E.arena} />
+    <Olas f={f * 0.7} y={536} ancho={940} color="#ffffff" fase={20} amp={6} />
+    <path d="M0,548 Q470,523 940,548 L940,700 L0,700 Z" fill={E.arena} />
+    <Palmera x={880} y={600} f={f} s={1.1} />
+  </g>
+);
+
+/** Fondo interior: sala con ventana grande que mira al mar. */
+const Sala: React.FC<{f: number}> = ({f}) => (
+  <g>
+    <rect width={940} height={700} fill={E.moradoClaro} />
+    <g>
+      <clipPath id="ventana">
+        <rect x={500} y={70} width={380} height={300} rx={10} />
+      </clipPath>
+      <g clipPath="url(#ventana)">
+        <rect x={500} y={70} width={380} height={300} fill={E.cielo} />
+        <circle cx={800} cy={140} r={36} fill={E.dorado} />
+        <g transform="translate(500 0)">
+          <rect y={240} width={380} height={130} fill={E.mar} />
+          <Olas f={f} y={260} ancho={380} color={E.marOscuro} amp={7} />
+          <Olas f={f} y={300} ancho={380} color={E.mar} fase={30} amp={8} />
+        </g>
+        <Gaviota x={500 + ((f * 2) % 420)} y={130} f={f} />
+      </g>
+      <rect x={500} y={70} width={380} height={300} rx={10} fill="none" {...INK} strokeWidth={6} />
+      <line x1={690} x2={690} y1={70} y2={370} stroke={E.tinta} strokeWidth={6} />
+    </g>
+    <rect y={560} width={940} height={140} fill="#D9B98C" />
+    {Array.from({length: 8}).map((_, i) => (
+      <line key={i} x1={i * 130} x2={i * 130 - 40} y1={560} y2={700} stroke="#B8925F" strokeWidth={3} />
+    ))}
+    <line x1={0} x2={940} y1={560} y2={560} {...INK} />
+  </g>
+);
+
+/* ================= escenas ================= */
+type EscenaProps = {f: number};
+
+const Portada: React.FC<EscenaProps> = ({f}) => (
+  <>
+    <Playa f={f} />
+    <Dueno f={f} x={560} y={650} s={1.15} mano="llaves" salta={f > 20 && f < 70} />
+    <Explosion x={250} y={500} R={170} texto={['¡5', 'claves!']} f={f} aparece={10} tam={70} />
+  </>
+);
+
+const Emocion: React.FC<EscenaProps> = ({f}) => {
+  const entra = interpolate(f, [20, 50], [1100, 700], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <>
+      <Playa f={f} />
+      <Dueno f={f} x={260} y={650} s={1.1} salta={f < 70} brazosArriba={f < 70} habla={f >= 8 && f < 60} />
+      <Claudia f={f} x={entra} y={650} s={1.1} saluda={f > 50 && f < 110} habla={f > 70} espejo />
+      <Globo x={40} y={30} w={420} lineas={['¡Lo quiero subir', 'ya mismo!']} cola="izq" aparece={8} f={f} />
+      <Globo x={500} y={70} w={400} lineas={['¡Espérate', 'tantico!']} cola="der" aparece={60} f={f} />
+    </>
+  );
+};
+
+const Clave1: React.FC<EscenaProps> = ({f}) => {
+  const tacha = interpolate(f, [40, 56], [0, 1], clamp);
+  return (
+    <>
+      <Sala f={f} />
+      {/* cama sin tender */}
+      <g transform="translate(70 430)">
+        <rect x={0} y={60} width={330} height={80} rx={10} fill="#fff" {...INK} />
+        <rect x={0} y={20} width={30} height={150} rx={6} fill="#8A6239" {...INK} />
+        <path d="M30,60 Q120,10 190,70 Q260,30 330,62 L330,100 L30,100 Z" fill="#B8D8E8" {...INK} />
+        <rect x={40} y={36} width={80} height={34} rx={14} fill="#fff" {...INK} transform="rotate(-14 80 50)" />
+        <path d={`M-10,-10 L${-10 + 350 * tacha},${-10 + 200 * tacha}`} stroke="#D64545" strokeWidth={18} strokeLinecap="round" />
+        <path d={`M340,-10 L${340 - 350 * tacha},${-10 + 200 * tacha}`} stroke="#D64545" strokeWidth={18} strokeLinecap="round" />
+      </g>
+      {/* cronómetro */}
+      <g transform={`translate(260 210) scale(${1 + Math.sin(f / 5) * 0.03})`}>
+        <rect x={-18} y={-128} width={36} height={26} rx={6} fill={E.dorado} {...INK} />
+        <circle r={110} fill="#fff" {...INK} strokeWidth={6} />
+        <circle r={94} fill="none" stroke={E.dorado} strokeWidth={10} />
+        {Array.from({length: 12}).map((_, i) => (
+          <line key={i} x1={0} x2={0} y1={-80} y2={-66} stroke={E.tinta} strokeWidth={5} transform={`rotate(${i * 30})`} />
+        ))}
+        <line x1={0} y1={0} x2={0} y2={-74} stroke="#D64545" strokeWidth={7} strokeLinecap="round" transform={`rotate(${f * 7})`} />
+        <circle r={10} fill={E.tinta} />
+      </g>
+      <Claudia f={f} x={760} y={660} s={1.05} señala espejo habla />
+    </>
+  );
+};
+
+const Clave2: React.FC<EscenaProps> = ({f}) => {
+  const cae = spring({frame: f - 10, fps: FPS, config: {damping: 8, stiffness: 90}});
+  const doradas = [5, 6, 12, 13, 19, 20, 24, 25, 26];
+  return (
+    <>
+      <Sala f={f} />
+      {/* calendario */}
+      <g transform="translate(60 80)">
+        <rect width={400} height={420} rx={16} fill="#fff" {...INK} strokeWidth={5} />
+        <rect width={400} height={70} rx={16} fill={E.morado} {...INK} strokeWidth={5} />
+        <text x={200} y={48} textAnchor="middle" fontFamily={fraunces} fontWeight={600} fontSize={38} fill="#fff">
+          Temporada alta
+        </text>
+        {Array.from({length: 28}).map((_, i) => {
+          const c = i % 7;
+          const r = Math.floor(i / 7);
+          const oro = doradas.includes(i);
+          const brillo = oro ? interpolate(f, [30 + doradas.indexOf(i) * 4, 38 + doradas.indexOf(i) * 4], [0, 1], clamp) : 0;
+          return (
+            <g key={i} transform={`translate(${22 + c * 52} ${96 + r * 76})`}>
+              <rect width={44} height={62} rx={8} fill={oro ? E.dorado : E.moradoClaro} opacity={oro ? 0.25 + brillo * 0.75 : 1} stroke={E.tinta} strokeWidth={2} />
+              <text x={22} y={42} textAnchor="middle" fontFamily={outfit} fontWeight={600} fontSize={24} fill={E.morado}>
+                {i + 1}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+      {/* etiqueta 20% */}
+      <g transform={`translate(640 ${-160 + cae * 380}) rotate(${-12 + Math.sin(f / 9) * 4})`}>
+        <line x1={0} y1={-150} x2={0} y2={-95} stroke={E.tinta} strokeWidth={4} />
+        <path d="M-95,-95 L95,-95 L95,90 L0,140 L-95,90 Z" fill={E.dorado} {...INK} strokeWidth={6} />
+        <circle cx={0} cy={-70} r={12} fill={E.moradoClaro} {...INK} />
+        <text x={0} y={30} textAnchor="middle" fontFamily={fraunces} fontWeight={600} fontSize={84} fill={E.morado}>
+          20%
+        </text>
+        <text x={0} y={80} textAnchor="middle" fontFamily={outfit} fontWeight={600} fontSize={26} fill={E.morado}>
+          3 primeras
+        </text>
+      </g>
+      <Claudia f={f} x={790} y={665} s={0.95} señala espejo habla />
+    </>
+  );
+};
+
+const Clave3: React.FC<EscenaProps> = ({f}) => {
+  const t = f % 45;
+  const flash = interpolate(t, [0, 2, 10], [0, 0.85, 0], clamp);
+  return (
+    <>
+      <Sala f={f} />
+      {/* cama bien tendida */}
+      <g transform="translate(470 470)">
+        <rect x={0} y={40} width={300} height={70} rx={10} fill="#fff" {...INK} />
+        <rect x={270} y={0} width={30} height={130} rx={6} fill="#8A6239" {...INK} />
+        <rect x={0} y={56} width={270} height={40} fill={E.morado} />
+        <rect x={0} y={84} width={270} height={10} fill={E.dorado} />
+        <rect x={200} y={14} width={64} height={34} rx={14} fill="#fff" {...INK} />
+      </g>
+      <Fotografo f={f} x={230} y={660} s={1.05} />
+      <Claudia f={f} x={430} y={665} s={0.95} señala={true} habla />
+      <g transform="translate(330 300)" opacity={flash > 0.05 ? 1 : 0}>
+        <polygon points={estrella(8, 70, 26)} fill="#FFF6C8" />
+      </g>
+      <rect width={940} height={700} fill="#fff" opacity={flash * 0.6} />
+    </>
+  );
+};
+
+const Clave4: React.FC<EscenaProps> = ({f}) => {
+  const mx = 460 + Math.sin(f / 22) * 160;
+  const my = 330 + Math.sin(f / 15) * 90;
+  const casas = [
+    [170, 260],
+    [330, 210],
+    [520, 300],
+    [690, 240],
+    [260, 430],
+    [460, 470],
+    [650, 430],
+  ];
+  return (
+    <>
+      <rect width={940} height={700} fill={E.moradoClaro} />
+      {/* mapa */}
+      <g transform="translate(40 40)">
+        <rect width={860} height={620} rx={20} fill="#F7F1E3" {...INK} strokeWidth={6} />
+        <path d="M0,20 Q0,0 20,0 L840,0 Q860,0 860,20 L860,130 Q640,170 430,120 Q200,70 0,130 Z" fill={E.mar} {...INK} />
+        <path d={`M${30 + (f % 60)},60 q15,-8 30,0 q15,8 30,0 M${330 + (f % 60)},80 q15,-8 30,0 q15,8 30,0 M${600 + (f % 60)},55 q15,-8 30,0 q15,8 30,0`} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" />
+        <path d="M60,620 L240,140 M520,620 L600,130 M0,330 Q430,290 860,350" stroke="#fff" strokeWidth={22} fill="none" />
+        <path d="M60,620 L240,140 M520,620 L600,130 M0,330 Q430,290 860,350" stroke="#E2D5B8" strokeWidth={4} fill="none" strokeDasharray="14 12" />
+      </g>
+      {casas.map(([x, y], i) => {
+        const cerca = Math.hypot(mx - x, my - y) < 120;
+        const k = interpolate(f, [8 + i * 4, 18 + i * 4], [0, 1], {...clamp, easing: Easing.out(Easing.back(2))});
+        return (
+          <g key={i} transform={`translate(${x} ${y}) scale(${k * (cerca ? 1.25 : 1)})`}>
+            <path d="M-34,0 L0,-34 L34,0 Z" fill={cerca ? E.dorado : E.morado} {...INK} />
+            <rect x={-26} y={0} width={52} height={40} fill="#fff" {...INK} />
+            <rect x={-8} y={14} width={16} height={26} fill={cerca ? E.dorado : E.moradoClaro} stroke={E.tinta} strokeWidth={2.5} />
+          </g>
+        );
+      })}
+      {/* lupa */}
+      <g transform={`translate(${mx} ${my})`}>
+        <line x1={70} y1={70} x2={150} y2={150} stroke={E.tinta} strokeWidth={30} strokeLinecap="round" />
+        <line x1={70} y1={70} x2={150} y2={150} stroke={E.dorado} strokeWidth={18} strokeLinecap="round" />
+        <circle r={100} fill="#fff" opacity={0.25} />
+        <circle r={100} fill="none" stroke={E.tinta} strokeWidth={22} />
+        <circle r={100} fill="none" stroke={E.dorado} strokeWidth={12} />
+        <path d="M-60,-40 Q-50,-70 -20,-78" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" />
+      </g>
+    </>
+  );
+};
+
+const Clave5: React.FC<EscenaProps> = ({f}) => {
+  const sube = spring({frame: f - 6, fps: FPS, config: {damping: 10}});
+  const estrellas = [
+    [180, 170],
+    [300, 90],
+    [470, 60],
+    [640, 90],
+    [760, 170],
+  ];
+  return (
+    <>
+      <Playa f={f} edificios={false} />
+      <g transform={`translate(470 ${700 - sube * 250}) scale(${1 + Math.sin(f / 8) * 0.03})`}>
+        <rect x={-90} y={60} width={180} height={50} rx={6} fill={E.morado} {...INK} />
+        <rect x={-30} y={10} width={60} height={50} fill={E.dorado} {...INK} />
+        <path d="M-150,-170 Q-200,-100 -100,-60 M150,-170 Q200,-100 100,-60" fill="none" stroke={E.dorado} strokeWidth={22} />
+        <path d="M-150,-170 Q-200,-100 -100,-60 M150,-170 Q200,-100 100,-60" fill="none" stroke={E.tinta} strokeWidth={4} />
+        <path d="M-120,-200 L120,-200 Q120,-20 0,10 Q-120,-20 -120,-200 Z" fill={E.dorado} {...INK} strokeWidth={6} />
+        <path d="M-80,-180 Q-80,-80 -30,-40" fill="none" stroke="#FFF1C4" strokeWidth={14} strokeLinecap="round" />
+        <polygon points={estrella(5, 40, 17)} fill="#fff" transform="translate(0 -110)" {...INK} strokeWidth={3} />
+      </g>
+      {estrellas.map(([x, y], i) => {
+        const k = interpolate(f, [24 + i * 7, 32 + i * 7], [0, 1], {...clamp, easing: Easing.out(Easing.back(3))});
+        return <polygon key={i} points={estrella(5, 38, 16)} fill={E.dorado} {...INK} transform={`translate(${x} ${y}) scale(${k}) rotate(${Math.sin((f + i * 9) / 10) * 10})`} />;
+      })}
+      <Claudia f={f} x={150} y={660} s={0.9} brazosArriba={f > 40} />
+      <Dueno f={f} x={790} y={660} s={0.9} brazosArriba={f > 40} salta={f > 40} espejo />
+    </>
+  );
+};
+
+const Cierre: React.FC<EscenaProps> = ({f}) => {
+  const junta = interpolate(f, [10, 34], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const choca = f > 34;
+  return (
+    <>
+      <Playa f={f} />
+      {/* baranda de balcón */}
+      <rect x={0} y={560} width={940} height={14} fill="#fff" {...INK} />
+      {Array.from({length: 16}).map((_, i) => (
+        <rect key={i} x={20 + i * 60} y={574} width={10} height={126} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
+      ))}
+      <Claudia f={f} x={320 + junta * 60} y={660} s={1.1} saluda={choca} habla />
+      <Dueno f={f} x={640 - junta * 60} y={660} s={1.1} saluda={choca} espejo />
+      {choca && <Explosion x={470} y={200} R={80} texto={['¡Listo!']} f={f - 34} aparece={0} tam={34} rot={6} />}
+    </>
+  );
+};
+
+const Firma: React.FC<EscenaProps> = ({f}) => (
+  <>
+    <rect width={940} height={700} fill={E.morado} />
+    <Olas f={f} y={600} ancho={940} color={E.moradoOscuro} amp={10} />
+    <Claudia f={f} x={470} y={575} s={1.3} saluda />
+  </>
+);
+
+/* ================= catálogo de escenas ================= */
+type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; clave?: number; tipo?: 'normal' | 'cierre' | 'firma'};
+
+export const ESCENAS_COMIC: Record<string, DefEscena> = {
+  portada: {comp: Portada, min: 120, titulo: 'Para propietarios que van a publicar'},
+  emocion: {comp: Emocion, min: 150, titulo: '¡Me lo entregan!'},
+  clave1: {comp: Clave1, min: 150, titulo: 'Publica cuando esté listo del todo', clave: 1},
+  clave2: {comp: Clave2, min: 150, titulo: 'Tus primeras reservas valen oro', clave: 2},
+  clave3: {comp: Clave3, min: 150, titulo: 'Fotos que enamoren', clave: 3},
+  clave4: {comp: Clave4, min: 150, titulo: 'Estudia tu zona', clave: 4},
+  clave5: {comp: Clave5, min: 150, titulo: 'Ve por Favorito entre huéspedes', clave: 5},
+  cierre: {comp: Cierre, min: 150, titulo: 'Te acompañamos', tipo: 'cierre'},
+  firma: {comp: Firma, min: 150, titulo: 'Con mucho cariño', tipo: 'firma'},
+};
+
+/* ================= motor ================= */
+const segundos = (texto: string) => 0.6 + texto.split(/\s+/).filter(Boolean).length * E.porPalabra + 1.2;
+const linea = (h: Historia) => {
+  let at = 0;
+  return h.escenas.map((e, i) => {
+    const def = ESCENAS_COMIC[e.escena];
+    if (!def) throw new Error(`Escena desconocida en "${h.id}": ${e.escena}`);
+    const voz = vozDe(h, i, e.texto);
+    const secs = voz ? VOZ_INICIO / FPS + voz.dur + 0.7 : segundos(e.texto);
+    const dur = Math.max(def.min, Math.ceil(secs * FPS) + E.entrada);
+    const s = {from: at, dur, voz, i, def, ...e};
+    at += dur;
+    return s;
+  });
+};
+export const framesComic = (h: Historia) => linea(h).reduce((a, s) => a + s.dur, 0) + 30;
+
+const puntos = `radial-gradient(${E.doradoClaro}33 2.5px, transparent 3px)`;
+
+const Encabezado: React.FC<{titulo: string; clave?: number}> = ({titulo, clave}) => {
+  const f = useCurrentFrame();
+  const y = interpolate(f, [0, 12], [-60, 0], {...clamp, easing: Easing.out(Easing.back(1.6))});
+  const o = interpolate(f, [0, 8], [0, 1], clamp);
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top: 165, height: 225, display: 'flex', alignItems: 'center', gap: 30, transform: `translateY(${y}px)`, opacity: o}}>
+      {clave ? (
+        <div style={{flex: 'none', width: 170, height: 170, borderRadius: 85, background: E.dorado, border: `7px solid ${E.blanco}`, boxShadow: `8px 8px 0 ${E.moradoOscuro}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(-8deg)`}}>
+          <div style={{fontFamily: outfit, fontWeight: 600, fontSize: 30, color: E.morado, letterSpacing: 3}}>CLAVE</div>
+          <div style={{fontFamily: fraunces, fontWeight: 600, fontSize: 92, lineHeight: 0.9, color: E.morado}}>{clave}</div>
+        </div>
+      ) : null}
+      <div style={{fontFamily: fraunces, fontWeight: 400, fontSize: titulo.length > 26 ? 66 : 80, lineHeight: 1.05, color: E.blanco}}>{titulo}</div>
+    </div>
+  );
+};
+
+const Vineta: React.FC<{def: DefEscena; top: number; height: number}> = ({def, top, height}) => {
+  const f = useCurrentFrame();
+  const k = spring({frame: f - 2, fps: FPS, config: {damping: 13}});
+  const Scene = def.comp;
+  return (
+    <div style={{position: 'absolute', left: 60, top, width: 960, height, transform: `scale(${0.9 + k * 0.1}) rotate(${(1 - k) * -2}deg)`, borderRadius: 26, border: `8px solid ${E.blanco}`, boxShadow: `14px 14px 0 ${E.moradoOscuro}`, overflow: 'hidden', background: E.blanco}}>
+      <svg viewBox={`0 ${def.tipo === 'cierre' ? 60 : 0} 940 ${def.tipo === 'cierre' ? 640 : 700}`} width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <Scene f={f} />
+      </svg>
+    </div>
+  );
+};
+
+const Recuadro: React.FC<{texto: string; voz?: LineaVoz; top: number; height: number}> = ({texto, voz, top, height}) => {
+  const f = useCurrentFrame();
+  const t = f / FPS;
+  const words = texto.split(/\s+/).filter(Boolean);
+  const largo = texto.length;
+  const tam = largo > 170 ? 48 : largo > 120 ? 54 : largo > 70 ? 58 : 70;
+  const o = interpolate(f, [6, 16], [0, 1], clamp);
+  const y = interpolate(f, [6, 16], [40, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <div style={{position: 'absolute', left: 60, top, width: 960, minHeight: height, opacity: o, transform: `translateY(${y}px)`, background: E.blanco, borderRadius: 22, border: `6px solid ${E.dorado}`, boxShadow: `10px 10px 0 ${E.moradoOscuro}`, padding: '30px 40px', boxSizing: 'border-box', display: 'flex', alignItems: 'center'}}>
+      <div style={{fontFamily: outfit, fontWeight: 500, fontSize: tam, lineHeight: 1.28, color: E.morado}}>
+        {words.map((w, i) => {
+          const at = voz ? VOZ_INICIO / FPS + momentoPalabra(voz, i, words.length) : 0.5 + i * E.porPalabra;
+          return (
+            <span key={i} style={{color: t >= at ? E.morado : E.apagado}}>
+              {w}{' '}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const Plataformas: React.FC<{top: number}> = ({top}) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', gap: 24}}>
+      {['airbnb', 'booking', 'despegar'].map((p, i) => {
+        const k = spring({frame: f - 30 - i * 8, fps: FPS, config: {damping: 10}});
+        return (
+          <div key={p} style={{flex: 1, height: 120, background: E.blanco, borderRadius: 20, boxShadow: `8px 8px 0 ${E.moradoOscuro}`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 22, boxSizing: 'border-box', transform: `scale(${k})`}}>
+            <Img src={staticFile(`img/plataformas/${p}.svg`)} style={{width: '100%', height: 64, objectFit: 'contain'}} />
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const Contacto: React.FC<{top: number}> = ({top}) => {
+  const f = useCurrentFrame();
+  const k = spring({frame: f - 20, fps: FPS, config: {damping: 12}});
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: k, transform: `translateY(${(1 - k) * 40}px)`}}>
+      <Img src={staticFile('img/logo.jpeg')} style={{width: 340, borderRadius: 28, border: `5px solid ${E.dorado}`}} />
+      <div style={{fontFamily: outfit, fontWeight: 600, fontSize: 46, color: E.blanco}}>Claudia Moreno · tu anfitriona</div>
+      <div style={{fontFamily: outfit, fontWeight: 600, fontSize: 44, color: E.dorado}}>WhatsApp +57 304 673 6241</div>
+      <div style={{fontFamily: outfit, fontWeight: 500, fontSize: 38, color: E.doradoClaro}}>wa.me/573046736241 · 77rentals.com</div>
+    </div>
+  );
+};
+
+const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def, texto, voz}) => {
+  const f = useCurrentFrame();
+  const x = interpolate(f, [0, E.entrada], [1080, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <AbsoluteFill style={{transform: `translateX(${x}px)`, background: E.morado, backgroundImage: puntos, backgroundSize: '26px 26px', boxShadow: '-20px 0 40px rgba(0,0,0,.35)'}}>
+      <Encabezado titulo={def.titulo} clave={def.clave} />
+      {def.tipo === 'firma' ? (
+        <>
+          <Vineta def={def} top={410} height={470} />
+          <Recuadro texto={texto} voz={voz} top={910} height={200} />
+          <Contacto top={1160} />
+        </>
+      ) : def.tipo === 'cierre' ? (
+        <>
+          <Vineta def={def} top={410} height={560} />
+          <Recuadro texto={texto} voz={voz} top={1000} height={400} />
+          <Plataformas top={1440} />
+        </>
+      ) : (
+        <>
+          <Vineta def={def} top={410} height={745} />
+          <Recuadro texto={texto} voz={voz} top={1190} height={420} />
+        </>
+      )}
+      <div style={{position: 'absolute', right: 60, bottom: 150, fontFamily: outfit, fontWeight: 600, fontSize: 30, color: E.doradoClaro, letterSpacing: 2}}>77Rentals</div>
+    </AbsoluteFill>
+  );
+};
+
+export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
+  const {durationInFrames} = useVideoConfig();
+  const musica = h.musica !== false && getStaticFiles().some((s) => s.name === 'music.mp3');
+  const v = tieneVoz(h) ? 0.12 : 0.32;
+  const lin = linea(h);
+  return (
+    <AbsoluteFill style={{background: E.morado}}>
+      {lin.map((s) => (
+        <Sequence key={s.i} from={s.from} durationInFrames={s.i < lin.length - 1 ? s.dur + E.entrada : durationInFrames - s.from}>
+          <Escena def={s.def} texto={s.texto} voz={s.voz} />
+          {s.voz && (
+            <Sequence from={VOZ_INICIO}>
+              <Narracion id={h.id} i={s.i} />
+            </Sequence>
+          )}
+        </Sequence>
+      ))}
+      {musica && <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, v, v, 0], clamp)} />}
+    </AbsoluteFill>
+  );
+};
