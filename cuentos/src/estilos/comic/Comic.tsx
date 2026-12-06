@@ -833,7 +833,7 @@ export const ESCENAS_COMIC: Record<string, DefEscena> = {
   clave3: {comp: Clave3, min: 150, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 3},
   clave4: {comp: Clave4, min: 150, titulo: 'Estudia tu zona', letra: {familia: playfair, peso: 900, tam: 82}, clave: 4},
   clave5: {comp: Clave5, min: 150, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
-  cierre: {comp: Cierre, min: 150, titulo: 'Te acompañamos', letra: {familia: bangers, peso: 400, tam: 104}, tipo: 'cierre'},
+  cierre: {comp: Cierre, min: 150, titulo: '¿Necesitas asesoría?', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
   firma: {comp: Firma, min: 150, titulo: 'Con mucho cariño', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
 };
 
@@ -945,9 +945,9 @@ const Contacto: React.FC<{top: number}> = ({top}) => {
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: k, transform: `translateY(${(1 - k) * 40}px)`}}>
       <Img src={staticFile('img/logo.jpeg')} style={{width: 300, borderRadius: 28, border: `5px solid ${E.dorado}`}} />
-      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 52, color: E.blanco}}>Claudia Moreno · 77Rentals</div>
-      <div style={{fontFamily: baloo, fontWeight: 700, fontSize: 48, color: E.dorado}}>WhatsApp +57 304 673 6241</div>
-      <div style={{fontFamily: outfit, fontWeight: 500, fontSize: 38, color: E.doradoClaro}}>wa.me/573046736241 · 77rentals.com</div>
+      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 50, lineHeight: 1.2, color: E.blanco, textAlign: 'center'}}>Your host, Claudia Moreno</div>
+      <div style={{fontFamily: baloo, fontWeight: 700, fontSize: 56, color: E.dorado}}>304 673 6241</div>
+      <div style={{fontFamily: outfit, fontWeight: 500, fontSize: 38, color: E.doradoClaro}}>77rentals.com</div>
     </div>
   );
 };
