@@ -36,7 +36,7 @@ const INK = {stroke: E.tinta, strokeWidth: 4, strokeLinejoin: 'round' as const, 
 /* ================= piezas de dibujo (coordenadas de la viñeta: 940 x 700) ================= */
 const parpadea = (f: number, desfase = 0) => ((f + desfase) % 96 < 4 ? 1 : 9);
 
-type Pose = {perrita?: ModoPerrita | false; f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
+type Pose = {f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
 
 /* Claudia: pelo rubio y crespo, blazer morado con blusa blanca y pantalón de vestir. */
 const TRAJE = '#FBF8F2';
@@ -49,7 +49,7 @@ const PELO_PUNTAS = '#EBD39A'; // puntas rubias
 const PELO_MECHA = '#F4E4B4';
 const PELO_LINEA = '#7A5A35';
 
-const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
+const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
   const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
   const brazoD = brazosArriba ? -150 + Math.sin(f / 4) * 12 : saluda ? -140 + Math.sin(f / 4) * 22 : señala ? -95 : 12;
   const brazoI = brazosArriba ? 150 - Math.sin(f / 4) * 12 : -12;
@@ -137,99 +137,128 @@ const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, hab
           <circle cx={ex} cy={-210} r={5.5} fill="none" stroke={E.dorado} strokeWidth={2.4} />
         </g>
       ))}
-      {perrita && <Chihuahua f={f} modo={perrita} />}
     </g>
   );
 };
 
-/** La chihuahua blanca y chiquita de Claudia, con su aura amarilla de angelita sobre la cabeza. */
-type ModoPerrita = 'pasea' | 'juega' | 'mira' | 'gira';
-
-/* La perrita vive su vida en un ciclo de 11 segundos: camina, se detiene a oler algo,
-   da la vuelta, regresa, se tira boca arriba a jugar pataleando, se levanta, se sienta
-   y mira a un lado y al otro. Cada escena empieza en otro momento del ciclo (modo),
-   así nunca se ve igual. */
-const DESFASE_PERRITA: Record<ModoPerrita, number> = {pasea: 0, juega: 205, mira: 270, gira: 90};
+/** Kira: la chihuahua blanca y chiquita de Claudia, con su aura amarilla de angelita.
+    Anda suelta por toda la viñeta y en cada escena hace algo distinto (guion). */
+type GuionKira = 'corre' | 'boca-arriba' | 'olfatea' | 'mira-y-se-echa' | 'salta' | 'cruza-y-se-sienta' | 'descansa';
+type EstadoKira = {x: number; mira: number; camina?: boolean; rapido?: boolean; alto?: number; rot?: number; patalea?: boolean; sentada?: boolean; echada?: number; cabeza?: number; orejas?: number};
 const suave = {...clamp, easing: Easing.inOut(Easing.sin)};
 
-const Chihuahua: React.FC<{f: number; modo: ModoPerrita}> = ({f, modo}) => {
-  const C = 330;
-  const p = (f + DESFASE_PERRITA[modo]) % C;
-  const lerp = (a: number, b: number, v0: number, v1: number) => interpolate(p, [a, b], [v0, v1], suave);
-  let x = -60;
-  let mira = -1; // -1 = mira a la derecha, 1 = a la izquierda
-  let camina = false;
-  let cabeza = 0;
-  let rot = 0;
-  let patalea = false;
-  let sentada = false;
-  if (p < 80) {
-    x = lerp(0, 80, -60, 100);
-    camina = true;
-  } else if (p < 125) {
-    x = 100;
-    cabeza = -24 + Math.sin(p / 2) * 3; // huele el piso
-  } else if (p < 135) {
-    x = 100;
-    mira = p < 130 ? -1 : 1;
-  } else if (p < 205) {
-    x = lerp(135, 205, 100, -60);
-    mira = 1;
-    camina = true;
-  } else if (p < 275) {
-    x = -60;
-    mira = 1;
-    rot = p < 220 ? lerp(205, 220, 0, 180) : p < 260 ? 180 + Math.sin(p / 3) * 12 : lerp(260, 275, 180, 360);
-    patalea = p >= 215 && p < 262;
-  } else {
-    x = -60;
-    sentada = true;
-    mira = p < 295 ? 1 : p < 315 ? -1 : 1;
-    cabeza = Math.sin(p / 6) * 6;
+/* mira: -1 = mira a la derecha, 1 = a la izquierda. orejas: 1 = paradas, 0 = caídas. echada: 0..1 */
+const estadoKira = (g: GuionKira, f: number): EstadoKira => {
+  const L = (v: number, a: number[], b: number[]) => interpolate(v, a, b, suave);
+  switch (g) {
+    case 'corre': {
+      // corre por toda la playa de un lado al otro, feliz
+      const t = f / 26;
+      return {x: 470 + Math.sin(t) * 390, mira: Math.cos(t) > 0 ? -1 : 1, camina: true, rapido: true, alto: Math.abs(Math.sin(f / 2.4)) * 9, orejas: 1};
+    }
+    case 'boca-arriba': {
+      // acostada en su lomo jugando, con las orejas caídas; de vez en cuando se voltea y vuelve
+      const p = f % 160;
+      const rot = p < 120 ? 180 + Math.sin(f / 4) * 14 : p < 135 ? L(p, [120, 135], [180, 360]) : p < 145 ? 0 : L(p, [145, 160], [0, 180]);
+      return {x: 480 + Math.sin(f / 30) * 20, mira: 1, rot, patalea: p < 118, orejas: p >= 133 && p < 147 ? 1 : 0};
+    }
+    case 'olfatea': {
+      // camina despacio por todo el piso oliendo, con las orejas hacia atrás
+      const p = f % 260;
+      const x = p < 110 ? L(p, [0, 110], [110, 640]) : p < 140 ? 640 : p < 240 ? L(p, [140, 240], [640, 110]) : 110;
+      const quieta = (p >= 110 && p < 140) || p >= 240;
+      return {x, mira: p < 120 || p >= 250 ? -1 : 1, camina: !quieta, cabeza: quieta ? -26 + Math.sin(f / 2) * 3 : -14, orejas: 0.25};
+    }
+    case 'mira-y-se-echa': {
+      // sentada mirando al fotógrafo con la cabeza ladeada; luego se echa a descansar
+      const echada = L(f, [110, 135], [0, 1]);
+      return {x: 860, mira: 1, sentada: echada < 0.5, echada, cabeza: echada < 0.5 ? Math.sin(f / 9) * 12 : 0, orejas: f % 70 < 55 && echada < 0.5 ? 1 : 0.1};
+    }
+    case 'salta': {
+      // brinca de alegría alrededor del trofeo
+      const t = f / 32;
+      return {x: 470 + Math.sin(t) * 230, mira: Math.cos(t) > 0 ? -1 : 1, camina: true, alto: Math.max(0, Math.sin(f / 5)) * 34, orejas: 1};
+    }
+    case 'cruza-y-se-sienta': {
+      // cruza todo el balcón caminando y se sienta entre los dos
+      const x = L(f, [0, 140], [60, 880]);
+      const vuelve = L(f, [160, 230], [880, 520]);
+      if (f < 140) return {x, mira: -1, camina: true, orejas: 0.6};
+      if (f < 160) return {x: 880, mira: -1, cabeza: -20, orejas: 0.3};
+      if (f < 230) return {x: vuelve, mira: 1, camina: true, orejas: 0.6};
+      return {x: 520, mira: f % 60 < 30 ? 1 : -1, sentada: true, orejas: 1};
+    }
+    default: {
+      // descansa echada con la cabecita en las patas; a ratos se acuesta boca arriba
+      const p = f % 180;
+      const rot = p < 100 ? 0 : p < 115 ? L(p, [100, 115], [0, 180]) : p < 160 ? 180 + Math.sin(f / 4) * 10 : L(p, [160, 175], [180, 360]);
+      return {x: 640, mira: 1, echada: rot < 20 || rot > 340 ? 1 : 0, rot, patalea: p >= 115 && p < 160, cabeza: 10, orejas: 0};
+    }
   }
-  const alto = camina ? Math.abs(Math.sin(p / 3.2)) * 4 : 0;
-  const boca = rot > 20 && rot < 340 ? 14 : 0;
+};
+
+const Kira: React.FC<{f: number; guion: GuionKira; y: number; s?: number}> = ({f, guion, y, s = 1}) => {
+  const k = estadoKira(guion, f);
+  const rot = k.rot ?? 0;
+  const deEspaldas = rot > 20 && rot < 340;
+  const echada = k.echada ?? 0;
   return (
-    <g>
-      <ellipse cx={x} cy={2} rx={rot > 20 && rot < 340 ? 34 : 26} ry={5} fill="#000" opacity={0.1} />
-      <g transform={`translate(${x} ${-alto - boca}) scale(${mira} 1) rotate(${rot} 0 -46)`}>
-        <CuerpoPerrita f={f} camina={camina} patalea={patalea} sentada={sentada} cabeza={cabeza} />
+    <g transform={`translate(0 ${y}) scale(${s})`}>
+      <g transform={`translate(${k.x / s} 0)`}>
+        <ellipse cx={0} cy={2} rx={deEspaldas || echada > 0.5 ? 34 : 26 - (k.alto ?? 0) * 0.4} ry={5} fill="#000" opacity={0.1} />
+        <g transform={`translate(0 ${-(k.alto ?? 0) - (deEspaldas ? 14 : 0) + echada * 16}) scale(${k.mira} 1) rotate(${rot} 0 -46)`}>
+          <CuerpoKira f={f} k={k} />
+        </g>
       </g>
     </g>
   );
 };
 
-const CuerpoPerrita: React.FC<{f: number; camina: boolean; patalea: boolean; sentada: boolean; cabeza: number}> = ({f, camina, patalea, sentada, cabeza}) => {
-  const cola = Math.sin(f / (camina ? 3 : 2.2)) * 22;
-  const paso = camina ? Math.sin(f / 2.6) * 20 : patalea ? Math.sin(f / 1.6) * 30 : 0;
+const CuerpoKira: React.FC<{f: number; k: EstadoKira}> = ({f, k}) => {
+  const echada = k.echada ?? 0;
+  const cola = Math.sin(f / (k.rapido ? 1.6 : k.camina ? 3 : echada ? 6 : 2.2)) * (echada ? 12 : 22);
+  const paso = k.camina ? Math.sin(f / (k.rapido ? 1.4 : 2.6)) * (k.rapido ? 30 : 20) : k.patalea ? Math.sin(f / 1.6) * 30 : 0;
+  const o = k.orejas ?? 1;
+  const cabeza = (k.cabeza ?? 0) + echada * 8;
   return (
-    <g transform={sentada ? 'rotate(-14 10 0)' : undefined}>
-      {/* patitas, cuerpo y cola */}
+    <g transform={k.sentada ? 'rotate(-14 10 0)' : undefined}>
       {[-18, -8, 8, 18].map((lx, i) => (
-        <rect key={lx} x={lx - 3} y={-24} width={6} height={24} rx={3} fill="#fff" stroke={E.tinta} strokeWidth={2.5} transform={`rotate(${i % 2 ? paso : -paso} ${lx} -22)`} />
+        <g key={lx} transform={`translate(0 ${-22 * (1 - (1 - echada * 0.75))}) scale(1 ${1 - echada * 0.75})`}>
+          <rect x={lx - 3} y={-24} width={6} height={24} rx={3} fill="#fff" stroke={E.tinta} strokeWidth={2.5} transform={`rotate(${i % 2 ? paso : -paso} ${lx} -22)`} />
+        </g>
       ))}
       <g transform={`rotate(${cola} 24 -34)`}>
         <path d="M24,-34 Q44,-44 36,-62" fill="none" stroke={E.tinta} strokeWidth={8} strokeLinecap="round" />
         <path d="M24,-34 Q44,-44 36,-62" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
       </g>
       <ellipse cx={2} cy={-32} rx={27} ry={15} fill="#fff" stroke={E.tinta} strokeWidth={3} />
-      {/* cabeza con orejotas */}
       <g transform={`rotate(${cabeza} -14 -48)`}>
-      <path d="M-34,-66 L-48,-104 L-22,-78 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
-      <path d="M-36,-72 L-44,-96 L-28,-80 Z" fill="#F6C1C7" />
-      <path d="M-12,-74 L-2,-108 L-24,-80 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
-      <path d="M-12,-78 L-5,-100 L-20,-82 Z" fill="#F6C1C7" />
-      <circle cx={-24} cy={-60} r={19} fill="#fff" stroke={E.tinta} strokeWidth={3} />
-      <ellipse cx={-36} cy={-53} rx={9} ry={7} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
-      <circle cx={-31} cy={-63} r={4.5} fill={E.tinta} />
-      <circle cx={-17} cy={-63} r={4.5} fill={E.tinta} />
-      <circle cx={-30} cy={-64.5} r={1.5} fill="#fff" />
-      <circle cx={-16} cy={-64.5} r={1.5} fill="#fff" />
-      <ellipse cx={-42} cy={-55} rx={3.5} ry={2.5} fill={E.tinta} />
-      <circle cx={-14} cy={-52} r={3.5} fill="#F6C1C7" opacity={0.8} />
-      {/* halo de angelita */}
-      <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFE45C" strokeWidth={9} opacity={0.35} />
-      <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFD93B" strokeWidth={5} />
+        {/* orejas: paradas (o = 1) o caídas hacia los lados (o = 0) */}
+        <g transform={`rotate(${(1 - o) * -80} -34 -72)`}>
+          <path d="M-34,-66 L-48,-104 L-22,-78 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M-36,-72 L-44,-96 L-28,-80 Z" fill="#F6C1C7" />
+        </g>
+        <g transform={`rotate(${(1 - o) * 70} -16 -76)`}>
+          <path d="M-12,-74 L-2,-108 L-24,-80 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M-12,-78 L-5,-100 L-20,-82 Z" fill="#F6C1C7" />
+        </g>
+        <circle cx={-24} cy={-60} r={19} fill="#fff" stroke={E.tinta} strokeWidth={3} />
+        <ellipse cx={-36} cy={-53} rx={9} ry={7} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
+        {echada > 0.5 && !k.patalea && f % 120 < 40 ? (
+          <path d="M-35,-63 L-27,-63 M-21,-63 L-13,-63" stroke={E.tinta} strokeWidth={3} strokeLinecap="round" />
+        ) : (
+          <>
+            <circle cx={-31} cy={-63} r={4.5} fill={E.tinta} />
+            <circle cx={-17} cy={-63} r={4.5} fill={E.tinta} />
+            <circle cx={-30} cy={-64.5} r={1.5} fill="#fff" />
+            <circle cx={-16} cy={-64.5} r={1.5} fill="#fff" />
+          </>
+        )}
+        <ellipse cx={-42} cy={-55} rx={3.5} ry={2.5} fill={E.tinta} />
+        <circle cx={-14} cy={-52} r={3.5} fill="#F6C1C7" opacity={0.8} />
+        {/* aura de angelita */}
+        <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFE45C" strokeWidth={9} opacity={0.35} />
+        <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFD93B" strokeWidth={5} />
       </g>
     </g>
   );
@@ -466,6 +495,7 @@ const Emocion: React.FC<EscenaProps> = ({f}) => {
       <Playa f={f} />
       <Dueno f={f} x={260} y={650} s={1.1} salta={f < 70} brazosArriba={f < 70} habla={f >= 8 && f < 60} />
       <Claudia f={f} x={entra} y={650} s={1.1} saluda={f > 50 && f < 110} habla={f > 70} espejo />
+      <Kira f={f} guion="corre" y={655} />
       <Globo x={40} y={30} w={420} lineas={['¡Lo quiero subir', 'ya mismo!']} cola="izq" aparece={8} f={f} />
       <Globo x={500} y={70} w={400} lineas={['¡Espérate', 'tantico!']} cola="der" aparece={60} f={f} />
     </>
@@ -497,7 +527,8 @@ const Clave1: React.FC<EscenaProps> = ({f}) => {
         <line x1={0} y1={0} x2={0} y2={-74} stroke="#D64545" strokeWidth={7} strokeLinecap="round" transform={`rotate(${f * 7})`} />
         <circle r={10} fill={E.tinta} />
       </g>
-      <Claudia f={f} x={760} y={660} s={1.05} señala espejo habla perrita="juega" />
+      <Claudia f={f} x={760} y={660} s={1.05} señala espejo habla />
+      <Kira f={f} guion="boca-arriba" y={672} />
     </>
   );
 };
@@ -542,7 +573,8 @@ const Clave2: React.FC<EscenaProps> = ({f}) => {
           3 primeras
         </text>
       </g>
-      <Claudia f={f} x={790} y={665} s={0.95} señala espejo habla perrita="mira" />
+      <Claudia f={f} x={790} y={665} s={0.95} señala espejo habla />
+      <Kira f={f} guion="olfatea" y={672} />
     </>
   );
 };
@@ -562,7 +594,8 @@ const Clave3: React.FC<EscenaProps> = ({f}) => {
         <rect x={200} y={14} width={64} height={34} rx={14} fill="#fff" {...INK} />
       </g>
       <Fotografo f={f} x={230} y={660} s={1.05} />
-      <Claudia f={f} x={430} y={665} s={0.95} señala={true} habla perrita="gira" />
+      <Claudia f={f} x={430} y={665} s={0.95} señala={true} habla />
+      <Kira f={f} guion="mira-y-se-echa" y={672} />
       <g transform="translate(330 300)" opacity={flash > 0.05 ? 1 : 0}>
         <polygon points={estrella(8, 70, 26)} fill="#FFF6C8" />
       </g>
@@ -643,7 +676,8 @@ const Clave5: React.FC<EscenaProps> = ({f}) => {
         const k = interpolate(f, [24 + i * 7, 32 + i * 7], [0, 1], {...clamp, easing: Easing.out(Easing.back(3))});
         return <polygon key={i} points={estrella(5, 38, 16)} fill={E.dorado} {...INK} transform={`translate(${x} ${y}) scale(${k}) rotate(${Math.sin((f + i * 9) / 10) * 10})`} />;
       })}
-      <Claudia f={f} x={150} y={660} s={0.9} brazosArriba={f > 40} perrita="juega" />
+      <Claudia f={f} x={150} y={660} s={0.9} brazosArriba={f > 40} />
+      <Kira f={f} guion="salta" y={665} />
       <Dueno f={f} x={790} y={660} s={0.9} brazosArriba={f > 40} salta={f > 40} espejo />
     </>
   );
@@ -661,6 +695,7 @@ const Cierre: React.FC<EscenaProps> = ({f}) => {
         <rect key={i} x={20 + i * 60} y={574} width={10} height={126} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
       ))}
       <Claudia f={f} x={320 + junta * 60} y={660} s={1.1} saluda={choca} habla />
+      <Kira f={f} guion="cruza-y-se-sienta" y={672} />
       <Dueno f={f} x={640 - junta * 60} y={660} s={1.1} saluda={choca} espejo />
       {choca && <Explosion x={470} y={200} R={80} texto={['¡Listo!']} f={f - 34} aparece={0} tam={34} rot={6} />}
     </>
@@ -671,7 +706,8 @@ const Firma: React.FC<EscenaProps> = ({f}) => (
   <>
     <rect width={940} height={700} fill={E.morado} />
     <Olas f={f} y={600} ancho={940} color={E.moradoOscuro} amp={10} />
-    <Claudia f={f} x={470} y={575} s={1.3} saluda perrita="juega" />
+    <Claudia f={f} x={470} y={575} s={1.3} saluda />
+    <Kira f={f} guion="descansa" y={585} s={1.25} />
   </>
 );
 
