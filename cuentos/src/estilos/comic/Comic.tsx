@@ -827,14 +827,14 @@ type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; letr
 
 export const ESCENAS_COMIC: Record<string, DefEscena> = {
   portada: {comp: Portada, min: 100, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
-  emocion: {comp: Emocion, min: 110, titulo: '¡Quiero publicarlo ya!', letra: {familia: bangers, peso: 400, tam: 104}},
-  clave1: {comp: Clave1, min: 110, titulo: 'Publica cuando esté listo del todo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 3},
-  clave2: {comp: Clave2, min: 110, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 4},
-  clave3: {comp: Clave3, min: 110, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 2},
-  clave4: {comp: Clave4, min: 110, titulo: 'Estudia tu zona', letra: {familia: playfair, peso: 900, tam: 82}, clave: 1},
-  clave5: {comp: Clave5, min: 110, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
-  cierre: {comp: Cierre, min: 110, titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
-  firma: {comp: Firma, min: 110, titulo: 'Escríbenos', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
+  emocion: {comp: Emocion, min: 90, titulo: '¡Quiero publicarla ya!', letra: {familia: bangers, peso: 400, tam: 104}},
+  clave1: {comp: Clave1, min: 90, titulo: 'Abre cuando esté todo listo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 3},
+  clave2: {comp: Clave2, min: 90, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 4},
+  clave3: {comp: Clave3, min: 90, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 2},
+  clave4: {comp: Clave4, min: 90, titulo: 'Analiza tu competencia', letra: {familia: playfair, peso: 900, tam: 82}, clave: 1},
+  clave5: {comp: Clave5, min: 90, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
+  cierre: {comp: Cierre, min: 90, titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
+  firma: {comp: Firma, min: 90, titulo: 'Escríbenos', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
 };
 
 /* ================= motor ================= */
