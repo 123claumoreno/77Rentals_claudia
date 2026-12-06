@@ -48,6 +48,35 @@ const PELO_MEDIO = '#C9A66E';
 const PELO_PUNTAS = '#EBD39A'; // puntas rubias
 const PELO_MECHA = '#F4E4B4';
 const PELO_LINEA = '#7A5A35';
+/* Crespos: color según la altura (raíz castaña arriba, rubio abajo) */
+const mezcla = (a: string, b: string, t: number) => {
+  const h = (c: string, i: number) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
+  return '#' + [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * t).toString(16).padStart(2, '0')).join('');
+};
+const colorCrespo = (y: number) => {
+  const t = Math.min(1, Math.max(0, (y + 300) / 160));
+  return t < 0.35 ? mezcla(PELO_RAIZ, PELO_MEDIO, t / 0.35) : mezcla(PELO_MEDIO, PELO_PUNTAS, (t - 0.35) / 0.65);
+};
+// [x, y, radio] de un solo lado (x negativo); se reflejan al otro lado
+const CRESPOS_ATRAS: [number, number, number][] = [
+  [-22, -306, 11], [-44, -300, 12], [-64, -286, 13], [-78, -264, 13], [-86, -240, 13], [-88, -216, 13],
+  [-92, -192, 13], [-94, -168, 13], [-88, -148, 12], [-74, -140, 11], [-60, -142, 9],
+];
+const CRESPOS_FRENTE: [number, number, number][] = [
+  [-10, -300, 8], [-28, -298, 9], [-46, -288, 10], [-58, -270, 10], [-64, -250, 10], [-66, -228, 10],
+  [-62, -206, 10], [-62, -186, 10], [-64, -166, 10], [-56, -150, 9], [-44, -146, 8], [-46, -238, 7], [-48, -204, 7], [-42, -168, 7],
+];
+const Crespo: React.FC<{x: number; y: number; r: number}> = ({x, y, r}) => (
+  <g>
+    <circle cx={x} cy={y} r={r} fill={colorCrespo(y)} stroke={PELO_LINEA} strokeWidth={2.5} />
+    <path d={`M${x - r * 0.45},${y + r * 0.1} a${r * 0.45},${r * 0.45} 0 1 1 ${r * 0.5},${r * 0.35}`} fill="none" stroke={PELO_LINEA} strokeWidth={1.8} strokeLinecap="round" opacity={0.75} />
+  </g>
+);
+const Crespos: React.FC<{lista: [number, number, number][]}> = ({lista}) => (
+  <>
+    {lista.flatMap(([x, y, r], i) => [<Crespo key={`i${i}`} x={x} y={y} r={r} />, <Crespo key={`d${i}`} x={-x} y={y} r={r} />])}
+  </>
+);
 
 const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
   const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
@@ -70,6 +99,7 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala,
         </linearGradient>
       </defs>
       <path d="M0,-306 C-62,-308 -86,-262 -84,-226 C-84,-206 -92,-192 -86,-178 C-98,-168 -94,-148 -80,-144 Q-74,-130 -60,-140 L60,-140 Q74,-130 80,-144 C94,-148 98,-168 86,-178 C92,-192 84,-206 84,-226 C86,-262 62,-308 0,-306 Z" fill="url(#peloClaudia)" stroke={PELO_LINEA} strokeWidth={3.5} strokeLinejoin="round" />
+      <Crespos lista={CRESPOS_ATRAS} />
       {[1, -1].map((k) => (
         <g key={k} transform={`scale(${k} 1)`} fill="none" strokeLinecap="round">
           {/* crespos al final */}
@@ -112,7 +142,8 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala,
           <path d="M-56,-196 q-7,7 -1,15" fill="none" stroke={PELO_MECHA} strokeWidth={3} strokeLinecap="round" />
         </g>
       ))}
-      <path d="M0,-304 L0,-288" stroke={PELO_RAIZ} strokeWidth={3} strokeLinecap="round" />
+      <Crespos lista={CRESPOS_FRENTE} />
+      <path d="M0,-306 L0,-290" stroke={PELO_LINEA} strokeWidth={3} strokeLinecap="round" />
       {parpadea(f, desfase) > 1 ? (
         [-22, 22].map((ex) => (
           <g key={ex}>
