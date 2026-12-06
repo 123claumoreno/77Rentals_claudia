@@ -39,20 +39,15 @@ const parpadea = (f: number, desfase = 0) => ((f + desfase) % 96 < 4 ? 1 : 9);
 type Pose = {perrita?: ModoPerrita | false; f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
 
 /* Claudia: pelo rubio y crespo, blazer morado con blusa blanca y pantalón de vestir. */
-const RUBIO = '#EDC75B';
 const TRAJE = '#FBF8F2';
 const TRAJE_SOLAPA = '#E8DFCC';
 const OJOS = '#9AAE3C'; // hazel entre verde y amarillo
 const OJOS_CENTRO = '#D2B13A';
-const RUBIO_SOMBRA = '#B98A2C';
-const RIZOS_ATRAS: [number, number, number][] = [
-  [-56, -284, 22], [-28, -302, 22], [0, -308, 23], [28, -302, 22], [56, -284, 22],
-  [-74, -256, 21], [74, -256, 21], [-80, -226, 20], [80, -226, 20],
-  [-80, -196, 19], [80, -196, 19], [-74, -168, 18], [74, -168, 18], [-62, -146, 16], [62, -146, 16],
-];
-const RIZOS_ARRIBA: [number, number, number][] = [
-  [-62, -232, 11], [-66, -210, 11], [62, -232, 11], [66, -210, 11],
-];
+const PELO_RAIZ = '#8B6A47'; // raíz castaña clara
+const PELO_MEDIO = '#C9A66E';
+const PELO_PUNTAS = '#EBD39A'; // puntas rubias
+const PELO_MECHA = '#F4E4B4';
+const PELO_LINEA = '#7A5A35';
 
 const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
   const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
@@ -67,8 +62,16 @@ const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, hab
       <path d="M-34,0 L-6,0 L-6,-8 Q-22,-14 -34,-8 Z" fill={E.dorado} {...INK} strokeWidth={3} />
       <path d="M34,0 L6,0 L6,-8 Q22,-14 34,-8 Z" fill={E.dorado} {...INK} strokeWidth={3} />
       {/* rizos de atrás */}
-      {RIZOS_ATRAS.map(([cx, cy, r], i) => (
-        <circle key={i} cx={cx} cy={cy} r={r} fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} />
+      <defs>
+        <linearGradient id="peloClaudia" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={PELO_RAIZ} />
+          <stop offset="0.35" stopColor={PELO_MEDIO} />
+          <stop offset="1" stopColor={PELO_PUNTAS} />
+        </linearGradient>
+      </defs>
+      <path d="M0,-306 C-62,-308 -86,-262 -84,-224 C-82,-200 -98,-186 -92,-166 C-86,-148 -102,-134 -94,-116 C-88,-102 -98,-92 -84,-84 Q-70,-78 -62,-92 L62,-92 Q70,-78 84,-84 C98,-92 88,-102 94,-116 C102,-134 86,-148 92,-166 C98,-186 82,-200 84,-224 C86,-262 62,-308 0,-306 Z" fill="url(#peloClaudia)" stroke={PELO_LINEA} strokeWidth={3.5} strokeLinejoin="round" />
+      {[1, -1].map((k) => (
+        <path key={k} transform={`scale(${k} 1)`} d="M-78,-186 q-12,12 -2,24 q10,12 -2,24 q-12,12 -2,26 M-70,-150 q-8,10 0,20 q8,10 -2,22" fill="none" stroke={PELO_MECHA} strokeWidth={3.5} strokeLinecap="round" opacity={0.85} />
       ))}
       {/* brazo izquierdo: manga del blazer y mano */}
       <g transform={`rotate(${brazoI} -40 -160)`}>
@@ -92,14 +95,17 @@ const Claudia: React.FC<Pose> = ({perrita = 'pasea', f, x, y, s = 1, saluda, hab
       </g>
       <rect x={-11} y={-188} width={22} height={18} fill={E.piel1} {...INK} />
       <circle cx={0} cy={-238} r={60} fill={E.piel1} {...INK} />
-      {/* pelo partido por la mitad, sin flequillo: cae a los dos lados de la cara */}
-      <path d="M0,-302 Q-44,-304 -63,-268 Q-70,-236 -64,-200 Q-56,-236 -44,-256 Q-24,-280 -2,-286 Z" fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} strokeLinejoin="round" />
-      <path d="M0,-302 Q44,-304 63,-268 Q70,-236 64,-200 Q56,-236 44,-256 Q24,-280 2,-286 Z" fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} strokeLinejoin="round" />
-      <path d="M-30,-290 Q-46,-280 -52,-258 M30,-290 Q46,-280 52,-258" fill="none" stroke={RUBIO_SOMBRA} strokeWidth={2.5} strokeLinecap="round" />
-      <path d="M0,-302 L0,-286" stroke={RUBIO_SOMBRA} strokeWidth={3} strokeLinecap="round" />
-      {RIZOS_ARRIBA.map(([cx, cy, r], i) => (
-        <circle key={i} cx={cx} cy={cy} r={r} fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} />
+      {/* pelo largo partido por la mitad: raíz castaña, mechas rubias y ondas sueltas que caen sobre los hombros */}
+      {[1, -1].map((k) => (
+        <g key={k} transform={`scale(${k} 1)`}>
+          <path d="M-2,-302 C-42,-304 -68,-278 -68,-240 C-68,-214 -58,-196 -63,-176 C-68,-158 -52,-146 -59,-127 C-63,-114 -50,-104 -38,-110 C-46,-122 -35,-137 -41,-154 C-47,-172 -38,-190 -45,-214 C-50,-240 -36,-272 -2,-286 Z" fill="url(#peloClaudia)" stroke={PELO_LINEA} strokeWidth={3.5} strokeLinejoin="round" />
+          <path d="M-22,-292 C-48,-280 -56,-250 -55,-226 C-54,-204 -48,-190 -52,-172 C-55,-156 -44,-146 -48,-130" fill="none" stroke={PELO_MECHA} strokeWidth={4} strokeLinecap="round" opacity={0.9} />
+          <path d="M-40,-262 C-58,-240 -60,-214 -57,-196" fill="none" stroke={PELO_RAIZ} strokeWidth={2.5} strokeLinecap="round" opacity={0.6} />
+          <path d="M-50,-140 q-10,8 -2,18 q8,8 14,2" fill="none" stroke={PELO_LINEA} strokeWidth={2.5} strokeLinecap="round" />
+          <path d="M-60,-186 q-6,8 0,16" fill="none" stroke={PELO_LINEA} strokeWidth={2} strokeLinecap="round" opacity={0.7} />
+        </g>
       ))}
+      <path d="M0,-304 L0,-288" stroke={PELO_RAIZ} strokeWidth={3} strokeLinecap="round" />
       {parpadea(f, desfase) > 1 ? (
         [-22, 22].map((ex) => (
           <g key={ex}>
