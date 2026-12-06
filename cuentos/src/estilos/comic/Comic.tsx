@@ -42,7 +42,8 @@ type Pose = {perrita?: boolean; f: number; x: number; y: number; s?: number; sal
 const RUBIO = '#EDC75B';
 const TRAJE = '#FBF8F2';
 const TRAJE_SOLAPA = '#E8DFCC';
-const OJOS = '#7FB08A';
+const OJOS = '#9AAE3C'; // hazel entre verde y amarillo
+const OJOS_CENTRO = '#D2B13A';
 const RUBIO_SOMBRA = '#B98A2C';
 const RIZOS_ATRAS: [number, number, number][] = [
   [-56, -284, 22], [-28, -302, 22], [0, -308, 23], [28, -302, 22], [56, -284, 22],
@@ -99,8 +100,9 @@ const Claudia: React.FC<Pose> = ({perrita = true, f, x, y, s = 1, saluda, habla,
         [-22, 22].map((ex) => (
           <g key={ex}>
             <ellipse cx={ex} cy={-230} rx={9} ry={10} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
-            <circle cx={ex} cy={-229} r={6.5} fill={OJOS} />
-            <circle cx={ex} cy={-229} r={3} fill={E.tinta} />
+            <circle cx={ex} cy={-229} r={6.8} fill={OJOS} stroke="#5F6E22" strokeWidth={1.2} />
+            <circle cx={ex} cy={-229} r={4.6} fill={OJOS_CENTRO} />
+            <circle cx={ex} cy={-229} r={2.6} fill={E.tinta} />
             <circle cx={ex + 2.5} cy={-232} r={1.8} fill="#fff" />
           </g>
         ))
@@ -124,29 +126,12 @@ const Claudia: React.FC<Pose> = ({perrita = true, f, x, y, s = 1, saluda, habla,
   );
 };
 
-/** La chihuahua blanca y chiquita de Claudia, con aura y halo de angelita. */
+/** La chihuahua blanca y chiquita de Claudia, con su aura amarilla de angelita sobre la cabeza. */
 const Chihuahua: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
   const salto = Math.abs(Math.sin(f / 7)) * 4;
   const cola = Math.sin(f / 2.5) * 22;
-  const ala = Math.sin(f / 3) * 14;
-  const brillo = 0.45 + Math.sin(f / 10) * 0.15;
   return (
     <g transform={`translate(${x} ${y - salto})`}>
-      <defs>
-        <radialGradient id="aura">
-          <stop offset="0" stopColor="#ffffff" stopOpacity={1} />
-          <stop offset="0.6" stopColor="#FFF8E1" stopOpacity={0.6} />
-          <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
-        </radialGradient>
-      </defs>
-      <circle cx={-6} cy={-50} r={66} fill="url(#aura)" opacity={brillo} />
-      {/* alitas */}
-      <g transform={`rotate(${-ala} 6 -44)`}>
-        <path d="M6,-44 Q20,-82 44,-70 Q34,-60 40,-52 Q26,-50 6,-44 Z" fill="#fff" stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" />
-      </g>
-      <g transform={`rotate(${ala} -4 -44)`}>
-        <path d="M-4,-44 Q-2,-86 24,-80 Q16,-68 22,-58 Q8,-54 -4,-44 Z" fill="#fff" stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" opacity={0.9} />
-      </g>
       {/* patitas, cuerpo y cola */}
       {[-18, -8, 8, 18].map((lx) => (
         <rect key={lx} x={lx - 3} y={-24} width={6} height={24} rx={3} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
@@ -170,8 +155,8 @@ const Chihuahua: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
       <ellipse cx={-42} cy={-55} rx={3.5} ry={2.5} fill={E.tinta} />
       <circle cx={-14} cy={-52} r={3.5} fill="#F6C1C7" opacity={0.8} />
       {/* halo de angelita */}
-      <ellipse cx={-24} cy={-112 + Math.sin(f / 8) * 3} rx={17} ry={5} fill="none" stroke="#FFF3B0" strokeWidth={6} />
-      <ellipse cx={-24} cy={-112 + Math.sin(f / 8) * 3} rx={17} ry={5} fill="none" stroke={E.dorado} strokeWidth={2} />
+      <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFE45C" strokeWidth={9} opacity={0.35} />
+      <ellipse cx={-24} cy={-114 + Math.sin(f / 8) * 3} rx={19} ry={6} fill="none" stroke="#FFD93B" strokeWidth={5} />
     </g>
   );
 };
