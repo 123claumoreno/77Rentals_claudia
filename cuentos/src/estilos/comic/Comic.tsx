@@ -4,7 +4,7 @@
    Todo se dibuja con código (SVG); el logo es el original (public/img/logo.jpeg). */
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, Sequence, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {fraunces, outfit} from '../../fuentes';
+import {fraunces, hand, outfit} from '../../fuentes';
 import {Narracion, VOZ_INICIO, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
 import type {Historia} from '../../historias/tipos';
 
@@ -38,6 +38,18 @@ const parpadea = (f: number, desfase = 0) => ((f + desfase) % 96 < 4 ? 1 : 9);
 
 type Pose = {f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
 
+/* Claudia: pelo rubio y crespo, blazer morado con blusa blanca y pantalón de vestir. */
+const RUBIO = '#EDC75B';
+const RUBIO_SOMBRA = '#B98A2C';
+const RIZOS_ATRAS: [number, number, number][] = [
+  [-56, -284, 22], [-28, -302, 22], [0, -308, 23], [28, -302, 22], [56, -284, 22],
+  [-74, -256, 21], [74, -256, 21], [-80, -226, 20], [80, -226, 20],
+  [-80, -196, 19], [80, -196, 19], [-74, -168, 18], [74, -168, 18], [-62, -146, 16], [62, -146, 16],
+];
+const RIZOS_ARRIBA: [number, number, number][] = [
+  [-42, -282, 15], [-20, -293, 16], [4, -296, 16], [28, -292, 16], [48, -278, 15],
+];
+
 const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
   const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
   const brazoD = brazosArriba ? -150 + Math.sin(f / 4) * 12 : saluda ? -140 + Math.sin(f / 4) * 22 : señala ? -95 : 12;
@@ -46,29 +58,46 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala,
   return (
     <g transform={`translate(${x} ${y + dy}) scale(${espejo ? -s : s} ${s})`}>
       <ellipse cx={0} cy={4} rx={50} ry={9} fill="#000" opacity={0.12} />
-      <rect x={-28} y={-72} width={18} height={70} rx={8} fill={E.piel1} {...INK} />
-      <rect x={10} y={-72} width={18} height={70} rx={8} fill={E.piel1} {...INK} />
-      <ellipse cx={-20} cy={-2} rx={16} ry={8} fill={E.dorado} {...INK} />
-      <ellipse cx={20} cy={-2} rx={16} ry={8} fill={E.dorado} {...INK} />
-      <ellipse cx={0} cy={-205} rx={76} ry={92} fill={E.pelo} {...INK} />
-      <g transform={`rotate(${brazoI} -38 -160)`}>
-        <rect x={-50} y={-162} width={20} height={78} rx={10} fill={E.piel1} {...INK} />
+      {/* pantalón de vestir y zapatos */}
+      <path d="M-34,-92 L-30,-4 L-6,-4 L-2,-60 L2,-60 L6,-4 L30,-4 L34,-92 Z" fill={E.moradoOscuro} {...INK} />
+      <path d="M-34,0 L-6,0 L-6,-8 Q-22,-14 -34,-8 Z" fill={E.tinta} {...INK} strokeWidth={3} />
+      <path d="M34,0 L6,0 L6,-8 Q22,-14 34,-8 Z" fill={E.tinta} {...INK} strokeWidth={3} />
+      {/* rizos de atrás */}
+      {RIZOS_ATRAS.map(([cx, cy, r], i) => (
+        <circle key={i} cx={cx} cy={cy} r={r} fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} />
+      ))}
+      {/* brazo izquierdo: manga del blazer y mano */}
+      <g transform={`rotate(${brazoI} -40 -160)`}>
+        <rect x={-54} y={-164} width={24} height={70} rx={11} fill={E.morado} {...INK} />
+        <circle cx={-42} cy={-88} r={10} fill={E.piel1} {...INK} strokeWidth={3} />
       </g>
-      <path d="M-58,-68 L-36,-172 Q0,-182 36,-172 L58,-68 Z" fill={E.morado} {...INK} />
-      <path d="M-44,-132 L44,-132" stroke={E.dorado} strokeWidth={8} />
-      <g transform={`rotate(${brazoD} 38 -160)`}>
-        <rect x={30} y={-162} width={20} height={78} rx={10} fill={E.piel1} {...INK} />
+      {/* blusa blanca y blazer morado */}
+      <path d="M-40,-174 Q0,-184 40,-174 L36,-88 L-36,-88 Z" fill="#fff" {...INK} />
+      <path d="M-42,-174 L-14,-174 L0,-128 L0,-86 L-40,-86 Q-46,-130 -42,-174 Z" fill={E.morado} {...INK} />
+      <path d="M42,-174 L14,-174 L0,-128 L0,-86 L40,-86 Q46,-130 42,-174 Z" fill={E.morado} {...INK} />
+      <path d="M-14,-174 L-4,-150 L-18,-146 Z M14,-174 L4,-150 L18,-146 Z" fill={E.moradoOscuro} stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" />
+      <circle cx={-8} cy={-112} r={4.5} fill={E.dorado} />
+      <circle cx={-8} cy={-98} r={4.5} fill={E.dorado} />
+      <circle cx={-26} cy={-150} r={5} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
+      {/* brazo derecho */}
+      <g transform={`rotate(${brazoD} 40 -160)`}>
+        <rect x={30} y={-164} width={24} height={70} rx={11} fill={E.morado} {...INK} />
+        <circle cx={42} cy={-88} r={10} fill={E.piel1} {...INK} strokeWidth={3} />
       </g>
-      <rect x={-12} y={-186} width={24} height={20} fill={E.piel1} {...INK} />
-      <circle cx={0} cy={-238} r={62} fill={E.piel1} {...INK} />
-      <path d="M-63,-240 Q-52,-308 0,-302 Q56,-308 65,-238 Q34,-276 -2,-262 Q-36,-278 -63,-240 Z" fill={E.pelo} {...INK} />
-      <ellipse cx={-22} cy={-232} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
-      <ellipse cx={22} cy={-232} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      <rect x={-11} y={-188} width={22} height={18} fill={E.piel1} {...INK} />
+      <circle cx={0} cy={-238} r={60} fill={E.piel1} {...INK} />
+      {/* rizos de arriba (flequillo) */}
+      {RIZOS_ARRIBA.map(([cx, cy, r], i) => (
+        <circle key={i} cx={cx} cy={cy} r={r} fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} />
+      ))}
+      <ellipse cx={-22} cy={-230} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      <ellipse cx={22} cy={-230} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      <path d="M-32,-246 Q-22,-252 -12,-247 M12,-247 Q22,-252 32,-246" fill="none" stroke={RUBIO_SOMBRA} strokeWidth={4} strokeLinecap="round" />
       <circle cx={-38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
       <circle cx={38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
-      {habla ? <ellipse cx={0} cy={-202} rx={11} ry={boca} fill="#8E2F3C" stroke={E.tinta} strokeWidth={3} /> : <path d="M-15,-206 Q0,-192 15,-206" fill="none" {...INK} />}
-      <circle cx={-61} cy={-214} r={7} fill={E.dorado} {...INK} strokeWidth={2} />
-      <circle cx={61} cy={-214} r={7} fill={E.dorado} {...INK} strokeWidth={2} />
+      {habla ? <ellipse cx={0} cy={-202} rx={11} ry={boca} fill="#B0384A" stroke={E.tinta} strokeWidth={3} /> : <path d="M-15,-206 Q0,-192 15,-206" fill="none" stroke="#B0384A" strokeWidth={5} strokeLinecap="round" />}
+      <circle cx={-60} cy={-216} r={6} fill={E.dorado} {...INK} strokeWidth={2} />
+      <circle cx={60} cy={-216} r={6} fill={E.dorado} {...INK} strokeWidth={2} />
     </g>
   );
 };
@@ -148,7 +177,7 @@ const Globo: React.FC<{x: number; y: number; w: number; lineas: string[]; cola: 
       <rect x={x} y={y} width={w} height={h} rx={34} fill="#fff" {...INK} strokeWidth={5} />
       <rect x={cx - 18} y={y + h - 9} width={36} height={10} fill="#fff" />
       {lineas.map((l, i) => (
-        <text key={i} x={x + w / 2} y={y + 18 + tam * 0.95 + i * tam * 1.15} textAnchor="middle" fontFamily={outfit} fontWeight={600} fontSize={tam} fill={E.morado}>
+        <text key={i} x={x + w / 2} y={y + 18 + tam * 0.95 + i * tam * 1.15} textAnchor="middle" fontFamily={hand} fontWeight={700} fontSize={tam * 1.25} fill={E.morado}>
           {l}
         </text>
       ))}
@@ -514,10 +543,10 @@ const Firma: React.FC<EscenaProps> = ({f}) => (
 );
 
 /* ================= catálogo de escenas ================= */
-type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; clave?: number; tipo?: 'normal' | 'cierre' | 'firma'};
+type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; clave?: number; tipo?: 'normal' | 'portada' | 'cierre' | 'firma'};
 
 export const ESCENAS_COMIC: Record<string, DefEscena> = {
-  portada: {comp: Portada, min: 120, titulo: 'Para propietarios que van a publicar'},
+  portada: {comp: Portada, min: 120, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
   emocion: {comp: Emocion, min: 150, titulo: '¡Me lo entregan!'},
   clave1: {comp: Clave1, min: 150, titulo: 'Publica cuando esté listo del todo', clave: 1},
   clave2: {comp: Clave2, min: 150, titulo: 'Tus primeras reservas valen oro', clave: 2},
@@ -555,11 +584,24 @@ const Encabezado: React.FC<{titulo: string; clave?: number}> = ({titulo, clave})
     <div style={{position: 'absolute', left: 60, right: 60, top: 165, height: 225, display: 'flex', alignItems: 'center', gap: 30, transform: `translateY(${y}px)`, opacity: o}}>
       {clave ? (
         <div style={{flex: 'none', width: 170, height: 170, borderRadius: 85, background: E.dorado, border: `7px solid ${E.blanco}`, boxShadow: `8px 8px 0 ${E.moradoOscuro}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(-8deg)`}}>
-          <div style={{fontFamily: outfit, fontWeight: 600, fontSize: 30, color: E.morado, letterSpacing: 3}}>CLAVE</div>
+          <div style={{fontFamily: hand, fontWeight: 700, fontSize: 44, lineHeight: 1, color: E.morado}}>Clave</div>
           <div style={{fontFamily: fraunces, fontWeight: 600, fontSize: 92, lineHeight: 0.9, color: E.morado}}>{clave}</div>
         </div>
       ) : null}
       <div style={{fontFamily: fraunces, fontWeight: 400, fontSize: titulo.length > 26 ? 66 : 80, lineHeight: 1.05, color: E.blanco}}>{titulo}</div>
+    </div>
+  );
+};
+
+const TituloPortada: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = (d: number) => interpolate(f, [d, d + 12], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.8))});
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top: 150, height: 470, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+      <div style={{alignSelf: 'flex-start', background: E.dorado, color: E.morado, fontFamily: outfit, fontWeight: 600, fontSize: 34, letterSpacing: 4, padding: '10px 26px', borderRadius: 999, boxShadow: `6px 6px 0 ${E.moradoOscuro}`, transform: `scale(${a(0)})`, transformOrigin: 'left center'}}>GUÍA DE ANFITRIÓN</div>
+      <div style={{fontFamily: fraunces, fontWeight: 600, fontSize: 84, lineHeight: 1.02, color: E.blanco, marginTop: 26, opacity: a(4), transform: `translateY(${(1 - a(4)) * 30}px)`}}>Para propietarios que</div>
+      <div style={{fontFamily: hand, fontWeight: 700, fontSize: 140, lineHeight: 1, marginTop: 14, color: E.dorado, transform: `rotate(-4deg) scale(${a(12)})`, transformOrigin: 'left center', textShadow: `6px 6px 0 ${E.moradoOscuro}`}}>por primera vez</div>
+      <div style={{fontFamily: fraunces, fontWeight: 400, fontSize: 62, lineHeight: 1.05, color: E.blanco, marginTop: 10, opacity: a(20), transform: `translateY(${(1 - a(20)) * 30}px)`}}>van a publicar sus propiedades</div>
     </div>
   );
 };
@@ -635,8 +677,13 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
   const x = interpolate(f, [0, E.entrada], [1080, 0], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
     <AbsoluteFill style={{transform: `translateX(${x}px)`, background: E.morado, backgroundImage: puntos, backgroundSize: '26px 26px', boxShadow: '-20px 0 40px rgba(0,0,0,.35)'}}>
-      <Encabezado titulo={def.titulo} clave={def.clave} />
-      {def.tipo === 'firma' ? (
+      {def.tipo === 'portada' ? <TituloPortada /> : <Encabezado titulo={def.titulo} clave={def.clave} />}
+      {def.tipo === 'portada' ? (
+        <>
+          <Vineta def={def} top={680} height={580} />
+          <Recuadro texto={texto} voz={voz} top={1295} height={290} />
+        </>
+      ) : def.tipo === 'firma' ? (
         <>
           <Vineta def={def} top={410} height={470} />
           <Recuadro texto={texto} voz={voz} top={910} height={200} />
