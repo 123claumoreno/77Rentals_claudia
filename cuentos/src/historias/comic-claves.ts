@@ -14,7 +14,7 @@ export const comicClaves: Historia = {
     {escena: 'clave3', texto: 'Contrata un fotógrafo profesional, pero dirígelo tú: él sabe de luz y tú sabes qué busca el huésped. Que salgan todos los espacios, la vista, la cama bien tendida y la cocina lista.'},
     {escena: 'clave4', texto: 'El precio no lo pones tú, lo pone el mercado. Entra como huésped y mira los anuncios mejor ubicados cerca de ti: qué ofrecen, cómo se ven y cuánto cobran.'},
     {escena: 'clave5', texto: 'Es la insignia que Airbnb les da a los alojamientos mejor calificados. Se gana con reseñas de 5 estrellas y buenas notas en limpieza, comunicación, ubicación y calidad-precio.', dicho: 'Es la insignia que Airbnb les da a los alojamientos mejor calificados. Se gana con reseñas de cinco estrellas y buenas notas en limpieza, comunicación, ubicación y calidad precio.'},
-    {escena: 'cierre', texto: '¿Te parece mucho? Tranquilo, para eso estamos. Te acompañamos a publicar en Airbnb, Booking y Despegar, con asesoría personalizada a un precio cómodo.'},
-    {escena: 'firma', texto: 'Con mucho cariño, Claudia Moreno, tu anfitriona.'},
+    {escena: 'cierre', texto: '¿Te parece mucho? Tranquilo, para eso estamos. Te acompañamos a publicar en Airbnb, Booking, Despegar y Expedia, con asesoría personalizada a un precio cómodo.'},
+    {escena: 'firma', texto: 'Con mucho cariño, Claudia Moreno. ¡Éxitos con tu propiedad!'},
   ],
 };

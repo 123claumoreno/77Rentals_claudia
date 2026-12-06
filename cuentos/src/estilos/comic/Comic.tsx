@@ -36,10 +36,13 @@ const INK = {stroke: E.tinta, strokeWidth: 4, strokeLinejoin: 'round' as const, 
 /* ================= piezas de dibujo (coordenadas de la viñeta: 940 x 700) ================= */
 const parpadea = (f: number, desfase = 0) => ((f + desfase) % 96 < 4 ? 1 : 9);
 
-type Pose = {f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
+type Pose = {perrita?: boolean; f: number; x: number; y: number; s?: number; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
 
 /* Claudia: pelo rubio y crespo, blazer morado con blusa blanca y pantalón de vestir. */
 const RUBIO = '#EDC75B';
+const TRAJE = '#FBF8F2';
+const TRAJE_SOLAPA = '#E8DFCC';
+const OJOS = '#7FB08A';
 const RUBIO_SOMBRA = '#B98A2C';
 const RIZOS_ATRAS: [number, number, number][] = [
   [-56, -284, 22], [-28, -302, 22], [0, -308, 23], [28, -302, 22], [56, -284, 22],
@@ -50,7 +53,7 @@ const RIZOS_ARRIBA: [number, number, number][] = [
   [-42, -282, 15], [-20, -293, 16], [4, -296, 16], [28, -292, 16], [48, -278, 15],
 ];
 
-const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
+const Claudia: React.FC<Pose> = ({perrita = true, f, x, y, s = 1, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
   const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
   const brazoD = brazosArriba ? -150 + Math.sin(f / 4) * 12 : saluda ? -140 + Math.sin(f / 4) * 22 : señala ? -95 : 12;
   const brazoI = brazosArriba ? 150 - Math.sin(f / 4) * 12 : -12;
@@ -59,29 +62,31 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala,
     <g transform={`translate(${x} ${y + dy}) scale(${espejo ? -s : s} ${s})`}>
       <ellipse cx={0} cy={4} rx={50} ry={9} fill="#000" opacity={0.12} />
       {/* pantalón de vestir y zapatos */}
-      <path d="M-34,-92 L-30,-4 L-6,-4 L-2,-60 L2,-60 L6,-4 L30,-4 L34,-92 Z" fill={E.moradoOscuro} {...INK} />
-      <path d="M-34,0 L-6,0 L-6,-8 Q-22,-14 -34,-8 Z" fill={E.tinta} {...INK} strokeWidth={3} />
-      <path d="M34,0 L6,0 L6,-8 Q22,-14 34,-8 Z" fill={E.tinta} {...INK} strokeWidth={3} />
+      <path d="M-34,-92 L-30,-4 L-6,-4 L-2,-60 L2,-60 L6,-4 L30,-4 L34,-92 Z" fill={TRAJE} {...INK} />
+      <path d="M-34,0 L-6,0 L-6,-8 Q-22,-14 -34,-8 Z" fill={E.dorado} {...INK} strokeWidth={3} />
+      <path d="M34,0 L6,0 L6,-8 Q22,-14 34,-8 Z" fill={E.dorado} {...INK} strokeWidth={3} />
       {/* rizos de atrás */}
       {RIZOS_ATRAS.map(([cx, cy, r], i) => (
         <circle key={i} cx={cx} cy={cy} r={r} fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} />
       ))}
       {/* brazo izquierdo: manga del blazer y mano */}
       <g transform={`rotate(${brazoI} -40 -160)`}>
-        <rect x={-54} y={-164} width={24} height={70} rx={11} fill={E.morado} {...INK} />
+        <rect x={-54} y={-164} width={24} height={70} rx={11} fill={TRAJE} {...INK} />
         <circle cx={-42} cy={-88} r={10} fill={E.piel1} {...INK} strokeWidth={3} />
       </g>
       {/* blusa blanca y blazer morado */}
-      <path d="M-40,-174 Q0,-184 40,-174 L36,-88 L-36,-88 Z" fill="#fff" {...INK} />
-      <path d="M-42,-174 L-14,-174 L0,-128 L0,-86 L-40,-86 Q-46,-130 -42,-174 Z" fill={E.morado} {...INK} />
-      <path d="M42,-174 L14,-174 L0,-128 L0,-86 L40,-86 Q46,-130 42,-174 Z" fill={E.morado} {...INK} />
-      <path d="M-14,-174 L-4,-150 L-18,-146 Z M14,-174 L4,-150 L18,-146 Z" fill={E.moradoOscuro} stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" />
-      <circle cx={-8} cy={-112} r={4.5} fill={E.dorado} />
-      <circle cx={-8} cy={-98} r={4.5} fill={E.dorado} />
-      <circle cx={-26} cy={-150} r={5} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
+      <path d="M-40,-174 Q0,-184 40,-174 L36,-88 L-36,-88 Z" fill={E.morado} {...INK} />
+      <path d="M-16,-176 Q0,-160 16,-176" fill="none" stroke={E.dorado} strokeWidth={4} />
+      <circle cx={0} cy={-164} r={5} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
+      <path d="M-42,-174 L-14,-174 L0,-128 L0,-86 L-40,-86 Q-46,-130 -42,-174 Z" fill={TRAJE} {...INK} />
+      <path d="M42,-174 L14,-174 L0,-128 L0,-86 L40,-86 Q46,-130 42,-174 Z" fill={TRAJE} {...INK} />
+      <path d="M-14,-174 L-4,-150 L-18,-146 Z M14,-174 L4,-150 L18,-146 Z" fill={TRAJE_SOLAPA} stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" />
+      <path d="M-38,-92 L38,-92" stroke={E.dorado} strokeWidth={5} />
+      <circle cx={-8} cy={-114} r={4.5} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
+      <circle cx={-26} cy={-148} r={5} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
       {/* brazo derecho */}
       <g transform={`rotate(${brazoD} 40 -160)`}>
-        <rect x={30} y={-164} width={24} height={70} rx={11} fill={E.morado} {...INK} />
+        <rect x={30} y={-164} width={24} height={70} rx={11} fill={TRAJE} {...INK} />
         <circle cx={42} cy={-88} r={10} fill={E.piel1} {...INK} strokeWidth={3} />
       </g>
       <rect x={-11} y={-188} width={22} height={18} fill={E.piel1} {...INK} />
@@ -90,14 +95,83 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, saluda, habla, salta, señala,
       {RIZOS_ARRIBA.map(([cx, cy, r], i) => (
         <circle key={i} cx={cx} cy={cy} r={r} fill={RUBIO} stroke={RUBIO_SOMBRA} strokeWidth={3.5} />
       ))}
-      <ellipse cx={-22} cy={-230} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
-      <ellipse cx={22} cy={-230} rx={7} ry={parpadea(f, desfase)} fill={E.tinta} />
+      {parpadea(f, desfase) > 1 ? (
+        [-22, 22].map((ex) => (
+          <g key={ex}>
+            <ellipse cx={ex} cy={-230} rx={9} ry={10} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
+            <circle cx={ex} cy={-229} r={6.5} fill={OJOS} />
+            <circle cx={ex} cy={-229} r={3} fill={E.tinta} />
+            <circle cx={ex + 2.5} cy={-232} r={1.8} fill="#fff" />
+          </g>
+        ))
+      ) : (
+        <path d="M-31,-230 L-13,-230 M13,-230 L31,-230" stroke={E.tinta} strokeWidth={3.5} strokeLinecap="round" />
+      )}
       <path d="M-32,-246 Q-22,-252 -12,-247 M12,-247 Q22,-252 32,-246" fill="none" stroke={RUBIO_SOMBRA} strokeWidth={4} strokeLinecap="round" />
       <circle cx={-38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
       <circle cx={38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
       {habla ? <ellipse cx={0} cy={-202} rx={11} ry={boca} fill="#B0384A" stroke={E.tinta} strokeWidth={3} /> : <path d="M-15,-206 Q0,-192 15,-206" fill="none" stroke="#B0384A" strokeWidth={5} strokeLinecap="round" />}
-      <circle cx={-60} cy={-216} r={6} fill={E.dorado} {...INK} strokeWidth={2} />
-      <circle cx={60} cy={-216} r={6} fill={E.dorado} {...INK} strokeWidth={2} />
+      {[-60, 60].map((ex) => (
+        <g key={ex} transform={`rotate(${Math.sin((f + desfase) / 9) * 8} ${ex} -220)`}>
+          <circle cx={ex} cy={-220} r={4} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
+          <circle cx={ex} cy={-203} r={12} fill="none" stroke={E.tinta} strokeWidth={7} />
+          <circle cx={ex} cy={-203} r={12} fill="none" stroke={E.dorado} strokeWidth={4.5} />
+          <circle cx={ex} cy={-191} r={3.5} fill={E.doradoClaro} />
+        </g>
+      ))}
+      {perrita && <Chihuahua f={f} x={82} y={0} />}
+    </g>
+  );
+};
+
+/** La chihuahua blanca y chiquita de Claudia, con aura y halo de angelita. */
+const Chihuahua: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
+  const salto = Math.abs(Math.sin(f / 7)) * 4;
+  const cola = Math.sin(f / 2.5) * 22;
+  const ala = Math.sin(f / 3) * 14;
+  const brillo = 0.45 + Math.sin(f / 10) * 0.15;
+  return (
+    <g transform={`translate(${x} ${y - salto})`}>
+      <defs>
+        <radialGradient id="aura">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={1} />
+          <stop offset="0.6" stopColor="#FFF8E1" stopOpacity={0.6} />
+          <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <circle cx={-6} cy={-50} r={66} fill="url(#aura)" opacity={brillo} />
+      {/* alitas */}
+      <g transform={`rotate(${-ala} 6 -44)`}>
+        <path d="M6,-44 Q20,-82 44,-70 Q34,-60 40,-52 Q26,-50 6,-44 Z" fill="#fff" stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" />
+      </g>
+      <g transform={`rotate(${ala} -4 -44)`}>
+        <path d="M-4,-44 Q-2,-86 24,-80 Q16,-68 22,-58 Q8,-54 -4,-44 Z" fill="#fff" stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" opacity={0.9} />
+      </g>
+      {/* patitas, cuerpo y cola */}
+      {[-18, -8, 8, 18].map((lx) => (
+        <rect key={lx} x={lx - 3} y={-24} width={6} height={24} rx={3} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
+      ))}
+      <g transform={`rotate(${cola} 24 -34)`}>
+        <path d="M24,-34 Q44,-44 36,-62" fill="none" stroke={E.tinta} strokeWidth={8} strokeLinecap="round" />
+        <path d="M24,-34 Q44,-44 36,-62" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+      </g>
+      <ellipse cx={2} cy={-32} rx={27} ry={15} fill="#fff" stroke={E.tinta} strokeWidth={3} />
+      {/* cabeza con orejotas */}
+      <path d="M-34,-66 L-48,-104 L-22,-78 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
+      <path d="M-36,-72 L-44,-96 L-28,-80 Z" fill="#F6C1C7" />
+      <path d="M-12,-74 L-2,-108 L-24,-80 Z" fill="#fff" stroke={E.tinta} strokeWidth={3} strokeLinejoin="round" />
+      <path d="M-12,-78 L-5,-100 L-20,-82 Z" fill="#F6C1C7" />
+      <circle cx={-24} cy={-60} r={19} fill="#fff" stroke={E.tinta} strokeWidth={3} />
+      <ellipse cx={-36} cy={-53} rx={9} ry={7} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
+      <circle cx={-31} cy={-63} r={4.5} fill={E.tinta} />
+      <circle cx={-17} cy={-63} r={4.5} fill={E.tinta} />
+      <circle cx={-30} cy={-64.5} r={1.5} fill="#fff" />
+      <circle cx={-16} cy={-64.5} r={1.5} fill="#fff" />
+      <ellipse cx={-42} cy={-55} rx={3.5} ry={2.5} fill={E.tinta} />
+      <circle cx={-14} cy={-52} r={3.5} fill="#F6C1C7" opacity={0.8} />
+      {/* halo de angelita */}
+      <ellipse cx={-24} cy={-112 + Math.sin(f / 8) * 3} rx={17} ry={5} fill="none" stroke="#FFF3B0" strokeWidth={6} />
+      <ellipse cx={-24} cy={-112 + Math.sin(f / 8) * 3} rx={17} ry={5} fill="none" stroke={E.dorado} strokeWidth={2} />
     </g>
   );
 };
@@ -647,11 +721,11 @@ const Recuadro: React.FC<{texto: string; voz?: LineaVoz; top: number; height: nu
 const Plataformas: React.FC<{top: number}> = ({top}) => {
   const f = useCurrentFrame();
   return (
-    <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', gap: 24}}>
-      {['airbnb', 'booking', 'despegar'].map((p, i) => {
+    <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', gap: 16}}>
+      {['airbnb', 'booking', 'despegar', 'expedia'].map((p, i) => {
         const k = spring({frame: f - 30 - i * 8, fps: FPS, config: {damping: 10}});
         return (
-          <div key={p} style={{flex: 1, height: 120, background: E.blanco, borderRadius: 20, boxShadow: `8px 8px 0 ${E.moradoOscuro}`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 22, boxSizing: 'border-box', transform: `scale(${k})`}}>
+          <div key={p} style={{flex: 1, height: 110, background: E.blanco, borderRadius: 20, boxShadow: `8px 8px 0 ${E.moradoOscuro}`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, boxSizing: 'border-box', transform: `scale(${k})`}}>
             <Img src={staticFile(`img/plataformas/${p}.svg`)} style={{width: '100%', height: 64, objectFit: 'contain'}} />
           </div>
         );
@@ -665,8 +739,8 @@ const Contacto: React.FC<{top: number}> = ({top}) => {
   const k = spring({frame: f - 20, fps: FPS, config: {damping: 12}});
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: k, transform: `translateY(${(1 - k) * 40}px)`}}>
-      <Img src={staticFile('img/logo.jpeg')} style={{width: 340, borderRadius: 28, border: `5px solid ${E.dorado}`}} />
-      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 52, color: E.blanco}}>Claudia Moreno · tu anfitriona</div>
+      <Img src={staticFile('img/logo.jpeg')} style={{width: 300, borderRadius: 28, border: `5px solid ${E.dorado}`}} />
+      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 52, color: E.blanco}}>Claudia Moreno · 77Rentals</div>
       <div style={{fontFamily: baloo, fontWeight: 700, fontSize: 48, color: E.dorado}}>WhatsApp +57 304 673 6241</div>
       <div style={{fontFamily: outfit, fontWeight: 500, fontSize: 38, color: E.doradoClaro}}>wa.me/573046736241 · 77rentals.com</div>
     </div>
@@ -688,7 +762,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
         <>
           <Vineta def={def} top={410} height={470} />
           <Recuadro texto={texto} voz={voz} top={910} height={200} />
-          <Contacto top={1160} />
+          <Contacto top={1265} />
         </>
       ) : def.tipo === 'cierre' ? (
         <>
@@ -702,7 +776,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
           <Recuadro texto={texto} voz={voz} top={1190} height={420} />
         </>
       )}
-      <div style={{position: 'absolute', right: 60, bottom: 150, fontFamily: outfit, fontWeight: 600, fontSize: 30, color: E.doradoClaro, letterSpacing: 2}}>77Rentals</div>
+      {def.tipo !== 'firma' && <div style={{position: 'absolute', right: 60, bottom: 150, fontFamily: outfit, fontWeight: 600, fontSize: 30, color: E.doradoClaro, letterSpacing: 2}}>77Rentals</div>}
     </AbsoluteFill>
   );
 };
