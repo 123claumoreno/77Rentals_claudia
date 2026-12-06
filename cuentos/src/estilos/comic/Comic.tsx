@@ -28,7 +28,7 @@ export const ESTILO = {
   piel2: '#C98B62',
   pelo: '#3B2416',
   entrada: 14, // frames que tarda la viñeta nueva en deslizarse
-  porPalabra: 0.34,
+  porPalabra: 0.27,
 };
 const E = ESTILO;
 const INK = {stroke: E.tinta, strokeWidth: 4, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
@@ -826,26 +826,26 @@ type Letra = {familia: string; peso: number; tam: number};
 type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; letra?: Letra; clave?: number; tipo?: 'normal' | 'portada' | 'cierre' | 'firma'};
 
 export const ESCENAS_COMIC: Record<string, DefEscena> = {
-  portada: {comp: Portada, min: 120, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
-  emocion: {comp: Emocion, min: 150, titulo: '¡Quiero publicarlo ya!', letra: {familia: bangers, peso: 400, tam: 104}},
-  clave1: {comp: Clave1, min: 150, titulo: 'Publica cuando esté listo del todo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 3},
-  clave2: {comp: Clave2, min: 150, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 4},
-  clave3: {comp: Clave3, min: 150, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 2},
-  clave4: {comp: Clave4, min: 150, titulo: 'Estudia tu zona', letra: {familia: playfair, peso: 900, tam: 82}, clave: 1},
-  clave5: {comp: Clave5, min: 150, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
-  cierre: {comp: Cierre, min: 150, titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
-  firma: {comp: Firma, min: 150, titulo: 'Escríbenos', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
+  portada: {comp: Portada, min: 100, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
+  emocion: {comp: Emocion, min: 110, titulo: '¡Quiero publicarlo ya!', letra: {familia: bangers, peso: 400, tam: 104}},
+  clave1: {comp: Clave1, min: 110, titulo: 'Publica cuando esté listo del todo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 3},
+  clave2: {comp: Clave2, min: 110, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 4},
+  clave3: {comp: Clave3, min: 110, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 2},
+  clave4: {comp: Clave4, min: 110, titulo: 'Estudia tu zona', letra: {familia: playfair, peso: 900, tam: 82}, clave: 1},
+  clave5: {comp: Clave5, min: 110, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
+  cierre: {comp: Cierre, min: 110, titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
+  firma: {comp: Firma, min: 110, titulo: 'Escríbenos', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
 };
 
 /* ================= motor ================= */
-const segundos = (texto: string) => 0.6 + texto.split(/\s+/).filter(Boolean).length * E.porPalabra + 1.2;
+const segundos = (texto: string) => 0.4 + texto.split(/\s+/).filter(Boolean).length * E.porPalabra + 0.6;
 const linea = (h: Historia) => {
   let at = 0;
   return h.escenas.map((e, i) => {
     const def = ESCENAS_COMIC[e.escena];
     if (!def) throw new Error(`Escena desconocida en "${h.id}": ${e.escena}`);
     const voz = vozDe(h, i, e.texto);
-    const secs = voz ? VOZ_INICIO / FPS + voz.dur + 0.7 : segundos(e.texto);
+    const secs = voz ? VOZ_INICIO / FPS + voz.dur + 0.35 : segundos(e.texto);
     const dur = Math.max(def.min, Math.ceil(secs * FPS) + E.entrada);
     const s = {from: at, dur, voz, i, def, ...e};
     at += dur;
@@ -945,7 +945,7 @@ const Contacto: React.FC<{top: number}> = ({top}) => {
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: k, transform: `translateY(${(1 - k) * 40}px)`}}>
       <Img src={staticFile('img/logo.jpeg')} style={{width: 300, borderRadius: 28, border: `5px solid ${E.dorado}`}} />
-      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 50, lineHeight: 1.2, color: E.blanco, textAlign: 'center'}}>Your host, Claudia Moreno</div>
+      <div style={{fontFamily: pacifico, fontWeight: 400, fontSize: 50, lineHeight: 1.2, color: E.blanco, textAlign: 'center'}}>Your host, Clau Moreno</div>
       <div style={{fontFamily: baloo, fontWeight: 700, fontSize: 56, color: E.dorado}}>304 673 6241</div>
       <div style={{fontFamily: outfit, fontWeight: 500, fontSize: 38, color: E.doradoClaro}}>77rentals.com</div>
     </div>
@@ -961,7 +961,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
       {def.tipo === 'portada' ? (
         <>
           <Vineta def={def} top={680} height={580} />
-          <Recuadro texto={texto} voz={voz} top={1295} height={290} tamMax={50} />
+          <Recuadro texto={texto} voz={voz} top={1295} height={290} tamMax={58} />
         </>
       ) : def.tipo === 'firma' ? (
         <>
@@ -972,7 +972,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
       ) : def.tipo === 'cierre' ? (
         <>
           <Vineta def={def} top={410} height={560} />
-          <Recuadro texto={texto} voz={voz} top={1000} height={400} tamMax={50} />
+          <Recuadro texto={texto} voz={voz} top={1000} height={400} tamMax={58} />
           <Plataformas top={1440} />
         </>
       ) : (

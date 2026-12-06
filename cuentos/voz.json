@@ -4,5 +4,9 @@
     "id": "TsKSGPuG26FpNj0JzQBq"
   },
   "modelo": "eleven_v4",
-  "ajustes": null
+  "ajustes": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "speed": 1.1
+  }
 }
