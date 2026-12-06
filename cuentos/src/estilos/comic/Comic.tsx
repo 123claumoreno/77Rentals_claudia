@@ -827,14 +827,14 @@ type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; letr
 
 export const ESCENAS_COMIC: Record<string, DefEscena> = {
   portada: {comp: Portada, min: 120, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
-  emocion: {comp: Emocion, min: 150, titulo: '¡Me lo entregan!', letra: {familia: bangers, peso: 400, tam: 104}},
-  clave1: {comp: Clave1, min: 150, titulo: 'Publica cuando esté listo del todo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 1},
-  clave2: {comp: Clave2, min: 150, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 2},
-  clave3: {comp: Clave3, min: 150, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 3},
-  clave4: {comp: Clave4, min: 150, titulo: 'Estudia tu zona', letra: {familia: playfair, peso: 900, tam: 82}, clave: 4},
+  emocion: {comp: Emocion, min: 150, titulo: '¡Quiero publicarlo ya!', letra: {familia: bangers, peso: 400, tam: 104}},
+  clave1: {comp: Clave1, min: 150, titulo: 'Publica cuando esté listo del todo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 3},
+  clave2: {comp: Clave2, min: 150, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 4},
+  clave3: {comp: Clave3, min: 150, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 2},
+  clave4: {comp: Clave4, min: 150, titulo: 'Estudia tu zona', letra: {familia: playfair, peso: 900, tam: 82}, clave: 1},
   clave5: {comp: Clave5, min: 150, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
-  cierre: {comp: Cierre, min: 150, titulo: '¿Necesitas asesoría?', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
-  firma: {comp: Firma, min: 150, titulo: 'Con mucho cariño', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
+  cierre: {comp: Cierre, min: 150, titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
+  firma: {comp: Firma, min: 150, titulo: 'Escríbenos', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
 };
 
 /* ================= motor ================= */
@@ -961,7 +961,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
       {def.tipo === 'portada' ? (
         <>
           <Vineta def={def} top={680} height={580} />
-          <Recuadro texto={texto} voz={voz} top={1295} height={290} />
+          <Recuadro texto={texto} voz={voz} top={1295} height={290} tamMax={50} />
         </>
       ) : def.tipo === 'firma' ? (
         <>
