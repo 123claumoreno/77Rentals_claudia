@@ -878,7 +878,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
 
 export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
   const {durationInFrames} = useVideoConfig();
-  const musica = h.musica !== false && getStaticFiles().some((s) => s.name === 'music.mp3');
+  const musica = h.musica !== false && getStaticFiles().some((s) => s.name === 'musica-comic.mp3');
   const v = tieneVoz(h) ? 0.12 : 0.32;
   const lin = linea(h);
   return (
@@ -893,7 +893,7 @@ export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
           )}
         </Sequence>
       ))}
-      {musica && <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, v, v, 0], clamp)} />}
+      {musica && <Audio src={staticFile('musica-comic.mp3')} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, v, v, 0], clamp)} />}
     </AbsoluteFill>
   );
 };
