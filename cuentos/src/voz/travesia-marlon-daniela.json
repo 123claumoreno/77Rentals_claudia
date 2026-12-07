@@ -603,11 +603,107 @@
   ]
  },
  {
-  "texto": "",
-  "dicho": "",
-  "vozId": "",
-  "dur": 0,
-  "palabras": []
+  "texto": "Antes de dormir, el mecánico les avisó: ¡consiguieron el repuesto! Llega mañana en un bus directo a El Copey.",
+  "dicho": "Antes de dormir, el mecánico les avisó: ¡consiguieron el repuesto! Llega mañana en un bus directo a El Copey.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 7.76,
+  "palabras": [
+   {
+    "w": "Antes",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "de",
+    "s": 0.36,
+    "e": 0.4
+   },
+   {
+    "w": "dormir,",
+    "s": 0.48,
+    "e": 1.08
+   },
+   {
+    "w": "el",
+    "s": 1.12,
+    "e": 1.2
+   },
+   {
+    "w": "mecánico",
+    "s": 1.28,
+    "e": 1.84
+   },
+   {
+    "w": "les",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "w": "avisó:",
+    "s": 2.08,
+    "e": 2.88
+   },
+   {
+    "w": "¡consiguieron",
+    "s": 2.96,
+    "e": 3.52
+   },
+   {
+    "w": "el",
+    "s": 3.56,
+    "e": 3.6
+   },
+   {
+    "w": "repuesto!",
+    "s": 3.68,
+    "e": 4.68
+   },
+   {
+    "w": "Llega",
+    "s": 4.72,
+    "e": 4.96
+   },
+   {
+    "w": "mañana",
+    "s": 5.08,
+    "e": 5.44
+   },
+   {
+    "w": "en",
+    "s": 5.52,
+    "e": 5.6
+   },
+   {
+    "w": "un",
+    "s": 5.68,
+    "e": 5.76
+   },
+   {
+    "w": "bus",
+    "s": 5.84,
+    "e": 6
+   },
+   {
+    "w": "directo",
+    "s": 6.08,
+    "e": 6.52
+   },
+   {
+    "w": "a",
+    "s": 6.56,
+    "e": 6.6
+   },
+   {
+    "w": "El",
+    "s": 6.64,
+    "e": 6.8
+   },
+   {
+    "w": "Copey.",
+    "s": 6.84,
+    "e": 7.76
+   }
+  ]
  },
  {
   "texto": "Luego se fueron a la cama a descansar, esperando que llegue mañana lunes para que les arreglen el carro.",
@@ -713,10 +809,10 @@
   ]
  },
  {
-  "texto": "Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. Esta travesía apenas comienza…",
-  "dicho": "Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. Esta travesía apenas comienza…",
+  "texto": "Marlon y Daniela, ¡ánimo! Santa Marta los espera. Esta travesía apenas comienza…",
+  "dicho": "Marlon y Daniela, ¡ánimo! Santa Marta los espera. Esta travesía apenas comienza…",
   "vozId": "ByzPpv6d6pT90CCpgb7k",
-  "dur": 6.88,
+  "dur": 6.8,
   "palabras": [
    {
     "w": "Marlon",
@@ -739,49 +835,44 @@
     "e": 2.24
    },
    {
-    "w": "Los",
-    "s": 2.32,
-    "e": 2.4
-   },
-   {
-    "w": "esperamos",
-    "s": 2.48,
-    "e": 2.96
-   },
-   {
-    "w": "en",
-    "s": 3.04,
-    "e": 3.12
-   },
-   {
     "w": "Santa",
-    "s": 3.28,
-    "e": 3.44
+    "s": 2.44,
+    "e": 2.64
    },
    {
-    "w": "Marta.",
-    "s": 3.52,
-    "e": 4.08
+    "w": "Marta",
+    "s": 2.72,
+    "e": 3.04
+   },
+   {
+    "w": "los",
+    "s": 3.12,
+    "e": 3.2
+   },
+   {
+    "w": "espera.",
+    "s": 3.28,
+    "e": 4.04
    },
    {
     "w": "Esta",
-    "s": 4.24,
-    "e": 4.4
+    "s": 4.08,
+    "e": 4.32
    },
    {
     "w": "travesía",
-    "s": 4.48,
-    "e": 5.2
+    "s": 4.4,
+    "e": 5.12
    },
    {
     "w": "apenas",
-    "s": 5.4,
-    "e": 5.92
+    "s": 5.36,
+    "e": 5.76
    },
    {
     "w": "comienza…",
-    "s": 6,
-    "e": 6.88
+    "s": 5.84,
+    "e": 6.8
    }
   ]
  }
