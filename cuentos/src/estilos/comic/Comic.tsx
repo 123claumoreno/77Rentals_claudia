@@ -36,7 +36,7 @@ const INK = {stroke: E.tinta, strokeWidth: 4, strokeLinejoin: 'round' as const, 
 /* ================= piezas de dibujo (coordenadas de la viñeta: 940 x 700) ================= */
 const parpadea = (f: number, desfase = 0) => ((f + desfase) % 96 < 4 ? 1 : 9);
 
-type Pose = {f: number; x: number; y: number; s?: number; celular?: boolean; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
+type Pose = {f: number; x: number; y: number; s?: number; celular?: boolean; shock?: boolean; saluda?: boolean; habla?: boolean; salta?: boolean; señala?: boolean; brazosArriba?: boolean; mano?: 'llaves' | 'none'; espejo?: boolean; desfase?: number};
 
 /* Claudia: pelo rubio y crespo, blazer morado con blusa blanca y pantalón de vestir. */
 const TRAJE = '#FBF8F2';
@@ -78,10 +78,10 @@ const Crespos: React.FC<{lista: [number, number, number][]}> = ({lista}) => (
   </>
 );
 
-const Claudia: React.FC<Pose> = ({f, x, y, s = 1, celular, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
+const Claudia: React.FC<Pose> = ({f, x, y, s = 1, celular, shock, saluda, habla, salta, señala, brazosArriba, espejo, desfase = 0}) => {
   const dy = salta ? -Math.abs(Math.sin((f + desfase) / 6)) * 26 : Math.sin((f + desfase) / 14) * 3;
   const brazoD = celular ? -150 : brazosArriba ? -150 + Math.sin(f / 4) * 12 : saluda ? -140 + Math.sin(f / 4) * 22 : señala ? -95 : 12;
-  const brazoI = brazosArriba ? 150 - Math.sin(f / 4) * 12 : -12;
+  const brazoI = shock ? 150 + Math.sin(f / 3) * 4 : brazosArriba ? 150 - Math.sin(f / 4) * 12 : -12;
   const boca = habla ? 3 + Math.abs(Math.sin(f / 2.6)) * 8 : 0;
   return (
     <g transform={`translate(${x} ${y + dy}) scale(${espejo ? -s : s} ${s})`}>
@@ -145,7 +145,14 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, celular, saluda, habla, salta,
       ))}
       <Crespos lista={CRESPOS_FRENTE} />
       <path d="M0,-306 L0,-290" stroke={PELO_LINEA} strokeWidth={3} strokeLinecap="round" />
-      {parpadea(f, desfase) > 1 ? (
+      {shock ? (
+        [-22, 22].map((ex) => (
+          <g key={ex}>
+            <ellipse cx={ex} cy={-231} rx={12} ry={13} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
+            <circle cx={ex} cy={-230} r={3.6} fill={E.tinta} />
+          </g>
+        ))
+      ) : parpadea(f, desfase) > 1 ? (
         [-22, 22].map((ex) => (
           <g key={ex}>
             <ellipse cx={ex} cy={-230} rx={9} ry={10} fill="#fff" stroke={E.tinta} strokeWidth={2.5} />
@@ -158,10 +165,10 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, celular, saluda, habla, salta,
       ) : (
         <path d="M-31,-230 L-13,-230 M13,-230 L31,-230" stroke={E.tinta} strokeWidth={3.5} strokeLinecap="round" />
       )}
-      <path d="M-33,-244 Q-22,-251 -11,-245 M11,-245 Q22,-251 33,-244" fill="none" stroke="#5E4016" strokeWidth={5} strokeLinecap="round" />
+      <path d={shock ? 'M-34,-254 Q-22,-264 -10,-256 M10,-256 Q22,-264 34,-254' : 'M-33,-244 Q-22,-251 -11,-245 M11,-245 Q22,-251 33,-244'} fill="none" stroke="#5E4016" strokeWidth={5} strokeLinecap="round" />
       <circle cx={-38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
       <circle cx={38} cy={-210} r={9} fill="#F4A3A8" opacity={0.75} />
-      {habla ? <ellipse cx={0} cy={-202} rx={11} ry={boca} fill="#B0384A" stroke={E.tinta} strokeWidth={3} /> : <path d="M-15,-206 Q0,-192 15,-206" fill="none" stroke="#B0384A" strokeWidth={5} strokeLinecap="round" />}
+      {shock ? <ellipse cx={0} cy={-200} rx={10} ry={13} fill="#B0384A" stroke={E.tinta} strokeWidth={3} /> : habla ? <ellipse cx={0} cy={-202} rx={11} ry={boca} fill="#B0384A" stroke={E.tinta} strokeWidth={3} /> : <path d="M-15,-206 Q0,-192 15,-206" fill="none" stroke="#B0384A" strokeWidth={5} strokeLinecap="round" />}
       {[-60, 60].map((ex) => (
         <g key={ex} transform={`rotate(${Math.sin((f + desfase) / 9) * 8} ${ex} -220)`}>
           <circle cx={ex} cy={-218} r={2.6} fill={E.dorado} stroke={E.tinta} strokeWidth={1} />
@@ -175,7 +182,7 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, celular, saluda, habla, salta,
 
 /** Kira: la chihuahua blanca y chiquita de Claudia, con su aura amarilla de angelita.
     Anda suelta por toda la viñeta y en cada escena hace algo distinto (guion). */
-type GuionKira = 'corre' | 'osito' | 'bebe' | 'camita' | 'boca-arriba' | 'olfatea' | 'mira-y-se-echa' | 'salta' | 'cruza-y-se-sienta' | 'descansa';
+type GuionKira = 'sorprendida' | 'corre' | 'osito' | 'bebe' | 'camita' | 'boca-arriba' | 'olfatea' | 'mira-y-se-echa' | 'salta' | 'cruza-y-se-sienta' | 'descansa';
 type EstadoKira = {bebe?: boolean; x: number; mira: number; camina?: boolean; rapido?: boolean; alto?: number; rot?: number; patalea?: boolean; sentada?: boolean; echada?: number; cabeza?: number; orejas?: number};
 const suave = {...clamp, easing: Easing.inOut(Easing.sin)};
 
@@ -183,6 +190,11 @@ const suave = {...clamp, easing: Easing.inOut(Easing.sin)};
 const estadoKira = (g: GuionKira, f: number): EstadoKira => {
   const L = (v: number, a: number[], b: number[]) => interpolate(v, a, b, suave);
   switch (g) {
+    case 'sorprendida': {
+      // brinca del susto y se queda sentadita, con las orejas paradas, mirando a Clau
+      const brinco = f > 8 && f < 30 ? Math.sin(((f - 8) / 22) * Math.PI) * 30 : 0;
+      return {x: 850, mira: 1, sentada: brinco === 0, alto: brinco, orejas: 1, cabeza: Math.sin(f / 7) * 8};
+    }
     case 'corre': {
       // corre por toda la playa de un lado al otro, feliz
       const t = f / 26;
@@ -1167,7 +1179,7 @@ const MecanicoEscena: React.FC<EscenaProps> = ({f}) => {
   );
 };
 
-const Llamada: React.FC<EscenaProps> = ({f}) => {
+const LadoLlamada: React.FC<{f: number; calma?: boolean}> = ({f, calma}) => {
   const ring = (f % 30) / 30;
   return (
     <>
@@ -1179,25 +1191,40 @@ const Llamada: React.FC<EscenaProps> = ({f}) => {
         <rect width={940} height={700} fill={E.cielo} />
         <Montanas color="#A9B98A" y={380} />
         <rect y={480} width={940} height={220} fill="#E3CF95" />
-        <Carro f={f} x={150} y={560} s={0.5} humo={0.4} />
-        <Marlon f={f} x={110} y={660} s={0.85} brazoI={-30} />
-        <Daniela f={f} x={290} y={662} s={0.9} celular habla={f > 8 && f < 70} />
+        <Carro f={f} x={150} y={560} s={0.5} humo={calma ? 0.15 : 0.4} />
+        <Daniela f={f} x={110} y={660} s={0.82} cara={calma ? 'feliz' : 'preocupada'} />
+        <Marlon f={f} x={290} y={662} s={0.9} celular habla={calma ? false : f > 8 && f < 80} cara={calma ? 'feliz' : undefined} />
       </g>
       <g clipPath="url(#ladoDer)">
         <Sala f={f} />
-        <Claudia f={f} x={700} y={660} s={0.9} espejo habla={f > 70} celular />
-        <Kira f={f} guion="mira-y-se-echa" y={672} s={0.9} />
+        <Claudia f={f} x={690} y={660} s={0.9} espejo celular shock={!calma && f > 20} habla={calma && f > 10} />
+        <Kira f={f} guion={calma ? 'olfatea' : 'sorprendida'} y={672} s={0.9} />
+        {!calma && f > 20 && [-1, 1].map((k) => <path key={k} d={`M${690 + k * 70},${330 - (f % 8)} l${k * 18},-22 M${690 + k * 82},${360 - (f % 8)} l${k * 24},-8`} stroke={E.tinta} strokeWidth={5} strokeLinecap="round" />)}
       </g>
       <line x1={520} y1={0} x2={420} y2={700} stroke="#fff" strokeWidth={16} />
       <line x1={520} y1={0} x2={420} y2={700} stroke={E.tinta} strokeWidth={4} />
-      {[0, 1].map((i) => (
+      {!calma && [0, 1].map((i) => (
         <path key={i} d="M0,-30 Q22,0 0,30" fill="none" stroke={E.dorado} strokeWidth={6} strokeLinecap="round" opacity={1 - ((ring + i * 0.5) % 1)} transform={`translate(${380 + ((ring + i * 0.5) % 1) * 30} 400)`} />
       ))}
-      <Globo x={20} y={20} w={360} lineas={['¿Aló, Clau?']} cola="der" aparece={6} f={f} />
-      <Globo x={560} y={40} w={340} lineas={['¡Cuéntenme!']} cola="izq" aparece={60} f={f} />
+      {calma ? (
+        <>
+          <Globo x={500} y={20} w={420} lineas={['¡No te preocupes!', 'Estaremos pendientes']} cola="izq" aparece={10} f={f} tam={36} />
+          {[0, 1, 2].map((i) => {
+            const t = ((f + i * 25) % 75) / 75;
+            return <path key={i} d="M0,8 C-14,-4 -10,-18 0,-10 C10,-18 14,-4 0,8 Z" fill="#E85D7A" stroke={E.tinta} strokeWidth={2} opacity={1 - t} transform={`translate(${470 + i * 20} ${470 - t * 160}) scale(${1.6 + t})`} />;
+          })}
+        </>
+      ) : (
+        <>
+          <Globo x={20} y={20} w={400} lineas={['¡Clau, se nos', 'varó el carro!']} cola="der" aparece={6} f={f} tam={36} />
+          <Globo x={600} y={40} w={240} lineas={['¡¿Qué?!']} cola="izq" aparece={30} f={f} />
+        </>
+      )}
     </>
   );
 };
+const Llamada: React.FC<EscenaProps> = ({f}) => <LadoLlamada f={f} />;
+const Tranquilos: React.FC<EscenaProps> = ({f}) => <LadoLlamada f={f} calma />;
 
 const Residencia: React.FC<EscenaProps> = ({f}) => {
   const lleva = interpolate(f, [15, 75], [0, 1], suave);
@@ -1270,6 +1297,7 @@ export const ESCENAS_COMIC: Record<string, DefEscena> = {
   varada: {comp: Varada, min: 130, titulo: '¡Se varó!', letra: {familia: bangers, peso: 400, tam: 130}},
   mecanico: {comp: MecanicoEscena, min: 90, titulo: 'El mecánico', letra: {familia: playfair, peso: 900, tam: 90}},
   llamada: {comp: Llamada, min: 90, titulo: '¡Aló, Clau!', letra: {familia: pacifico, peso: 400, tam: 90}},
+  tranquilos: {comp: Tranquilos, min: 100, titulo: 'Tranquilo, Marlon', letra: {familia: pacifico, peso: 400, tam: 84}},
   residencia: {comp: Residencia, min: 100, titulo: 'Noche de espera', letra: {familia: bangers, peso: 400, tam: 110}},
   final: {comp: Final, min: 100, titulo: 'La travesía apenas comienza…', letra: {familia: pacifico, peso: 400, tam: 66}, tipo: 'firma'},
 };
