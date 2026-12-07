@@ -9,7 +9,7 @@ export const travesiaMarlonDaniela: Historia = {
   estilo: 'comic',
   escenas: [
     {escena: 'salida', texto: 'Este domingo, Marlon y Daniela salieron de Ocaña, Norte de Santander, en su carro rojo. Destino: el Edificio Delventto, en Santa Marta, cerca de la playa.'},
-    {escena: 'varada', texto: 'Iban felices por la carretera, hasta que en El Copey, Cesar, el carro dijo: hasta aquí llegué.'},
+    {escena: 'varada', texto: 'Iban felices por la carretera, hasta que en El Copey el carro dijo: hasta aquí llegué.'},
     {escena: 'mecanico', texto: 'El mecánico les dio la mala noticia: el repuesto no se conseguía.'},
     {escena: 'llamada', texto: 'Entonces Marlon llamó a Clau y le contó lo que les había pasado. Clau quedó en shock.'},
     {escena: 'tranquilos', texto: 'Pero enseguida le dijo: no te preocupes, Marlon, nosotros vamos a estar muy pendientes. Confíen en Dios, que todo va a salir bien.'},
