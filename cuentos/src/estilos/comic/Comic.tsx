@@ -1404,7 +1404,7 @@ export const ESCENAS_COMIC: Record<string, DefEscena> = {
   tranquilos: {comp: Tranquilos, min: 100, fondo: '#2E7D62', titulo: 'Tranquilo, Marlon', letra: {familia: pacifico, peso: 400, tam: 84}},
   residencia: {comp: Residencia, min: 100, fondo: '#B56A1F', titulo: 'Una mano amiga', letra: {familia: playfair, peso: 900, tam: 90}},
   descanso: {comp: Descanso, min: 100, fondo: '#24305E', titulo: 'Noche de espera', letra: {familia: bangers, peso: 400, tam: 110}},
-  final: {comp: Final, min: 100, titulo: 'Esta travesía continúa…', letra: {familia: pacifico, peso: 400, tam: 70}, tipo: 'firma'},
+  final: {comp: Final, min: 100, titulo: 'Esta travesía apenas comienza…', letra: {familia: pacifico, peso: 400, tam: 64}, tipo: 'firma'},
 };
 
 /* ================= motor ================= */

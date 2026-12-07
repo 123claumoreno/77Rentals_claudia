@@ -15,6 +15,6 @@ export const travesiaMarlonDaniela: Historia = {
     {escena: 'tranquilos', texto: 'Pero enseguida le dijo: no te preocupes, Marlon, nosotros vamos a estar muy pendientes. Confíen en Dios, que todo va a salir bien.'},
     {escena: 'residencia', texto: 'Llegaron a una residencia sencilla, donde el personal les ayudó a conservar sus alimentos en las neveras.'},
     {escena: 'descanso', texto: 'Luego se fueron a la cama a descansar, esperando que llegue mañana lunes para que les arreglen el carro.'},
-    {escena: 'final', texto: 'Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. Esta travesía continúa…'},
+    {escena: 'final', texto: 'Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. Esta travesía apenas comienza…'},
   ],
 };
