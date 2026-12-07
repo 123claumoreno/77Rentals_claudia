@@ -1462,14 +1462,14 @@ type TextoPortada = {chip: string; l1: string; l2: string; l3: string};
 type DefEscena = {comp: React.FC<EscenaProps>; min: number; fondo?: string; titulo: string; letra?: Letra; clave?: number; tipo?: 'normal' | 'portada' | 'cierre' | 'firma'; portada?: TextoPortada};
 
 export const ESCENAS_COMIC: Record<string, DefEscena> = {
-  portada: {comp: Portada, min: 100, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
-  emocion: {comp: Emocion, min: 90, titulo: '¡Quiero publicarla ya!', letra: {familia: bangers, peso: 400, tam: 104}},
-  clave1: {comp: Clave1, min: 90, titulo: 'Abre cuando esté todo listo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 3},
-  clave2: {comp: Clave2, min: 90, titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 4},
-  clave3: {comp: Clave3, min: 90, titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 2},
-  clave4: {comp: Clave4, min: 90, titulo: 'Analiza tu competencia', letra: {familia: playfair, peso: 900, tam: 82}, clave: 1},
-  clave5: {comp: Clave5, min: 90, titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
-  cierre: {comp: Cierre, min: 90, titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
+  portada: {comp: Portada, min: 100, fondo: '#1F7A8C', titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
+  emocion: {comp: Emocion, min: 90, fondo: '#B8492F', titulo: '¡Quiero publicarla ya!', letra: {familia: bangers, peso: 400, tam: 104}},
+  clave1: {comp: Clave1, min: 90, fondo: '#2E7D62', titulo: 'Abre cuando esté todo listo', letra: {familia: playfair, peso: 900, tam: 64}, clave: 3},
+  clave2: {comp: Clave2, min: 90, fondo: '#B56A1F', titulo: 'Tus primeras reservas valen oro', letra: {familia: pacifico, peso: 400, tam: 58}, clave: 4},
+  clave3: {comp: Clave3, min: 90, fondo: '#A8345F', titulo: 'Fotos que enamoren', letra: {familia: bangers, peso: 400, tam: 104}, clave: 2},
+  clave4: {comp: Clave4, min: 90, fondo: '#2F5D8A', titulo: 'Analiza tu competencia', letra: {familia: playfair, peso: 900, tam: 82}, clave: 1},
+  clave5: {comp: Clave5, min: 90, fondo: '#24305E', titulo: 'Ve por Favorito entre huéspedes', letra: {familia: pacifico, peso: 400, tam: 62}, clave: 5},
+  cierre: {comp: Cierre, min: 90, fondo: '#1F6E8C', titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
   firma: {comp: Firma, min: 90, titulo: 'Escríbenos', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
   /* La travesía de Marlon y Daniela */
   salida: {comp: Salida, min: 100, fondo: '#1F7A8C', titulo: 'La travesía de Marlon y Daniela', tipo: 'portada', portada: {chip: 'CAPÍTULO 1', l1: 'La travesía de', l2: 'Marlon y Daniela', l3: 'rumbo a Santa Marta'}},

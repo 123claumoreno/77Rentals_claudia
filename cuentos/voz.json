@@ -1,12 +1,12 @@
 {
   "voz": {
-    "nombre": "Luisa",
-    "id": "ByzPpv6d6pT90CCpgb7k"
+    "nombre": "Linda",
+    "id": "TsKSGPuG26FpNj0JzQBq"
   },
   "modelo": "eleven_v4",
   "ajustes": {
     "stability": 0.5,
     "similarity_boost": 0.75,
-    "speed": 1.05
+    "speed": 1.15
   }
 }
