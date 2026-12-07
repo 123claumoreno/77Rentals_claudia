@@ -3,7 +3,7 @@
    Sigue brand/BRAND.md: morado #341D63, dorado #CBA54D, blanco, Fraunces en títulos.
    Todo se dibuja con código (SVG); el logo es el original (public/img/logo.jpeg). */
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, Img, Sequence, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, Sequence, continueRender, delayRender, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {baloo, bangers, hand, outfit, pacifico, playfair} from '../../fuentes';
 import {Narracion, VOZ_INICIO, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
 import type {Historia} from '../../historias/tipos';
@@ -122,7 +122,13 @@ const Claudia: React.FC<Pose> = ({f, x, y, s = 1, celular, shock, saluda, habla,
       <path d="M-14,-174 L-4,-150 L-18,-146 Z M14,-174 L4,-150 L18,-146 Z" fill={TRAJE_SOLAPA} stroke={E.tinta} strokeWidth={2.5} strokeLinejoin="round" />
       <path d="M-38,-92 L38,-92" stroke={E.dorado} strokeWidth={5} />
       <circle cx={-8} cy={-114} r={4.5} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
-      <circle cx={-26} cy={-148} r={5} fill={E.dorado} stroke={E.tinta} strokeWidth={1.5} />
+      {/* chaqueta de 77Rentals: logo original pequeñito y el nombre "Clau" al lado derecho del pecho */}
+      <defs>
+        <clipPath id="parcheLogo"><rect x={-40} y={-140} width={24} height={24} rx={5} /></clipPath>
+      </defs>
+      <image href={staticFile('img/logo.jpeg')} x={-40} y={-140} width={24} height={24} preserveAspectRatio="xMidYMid slice" clipPath="url(#parcheLogo)" />
+      <rect x={-40} y={-140} width={24} height={24} rx={5} fill="none" stroke={E.dorado} strokeWidth={1.6} />
+      <text x={-27} y={-101} textAnchor="middle" fontFamily={hand} fontWeight={700} fontSize={13} fill={E.morado}>Clau</text>
       {/* brazo derecho */}
       <g transform={`rotate(${brazoD} 40 -160)`}>
         <rect x={30} y={-164} width={24} height={70} rx={11} fill={TRAJE} {...INK} />
@@ -1378,7 +1384,7 @@ const Final: React.FC<EscenaProps> = ({f}) => {
 /* ================= catálogo de escenas ================= */
 type Letra = {familia: string; peso: number; tam: number};
 type TextoPortada = {chip: string; l1: string; l2: string; l3: string};
-type DefEscena = {comp: React.FC<EscenaProps>; min: number; titulo: string; letra?: Letra; clave?: number; tipo?: 'normal' | 'portada' | 'cierre' | 'firma'; portada?: TextoPortada};
+type DefEscena = {comp: React.FC<EscenaProps>; min: number; fondo?: string; titulo: string; letra?: Letra; clave?: number; tipo?: 'normal' | 'portada' | 'cierre' | 'firma'; portada?: TextoPortada};
 
 export const ESCENAS_COMIC: Record<string, DefEscena> = {
   portada: {comp: Portada, min: 100, titulo: 'Para propietarios que por primera vez van a publicar sus propiedades', tipo: 'portada'},
@@ -1391,13 +1397,13 @@ export const ESCENAS_COMIC: Record<string, DefEscena> = {
   cierre: {comp: Cierre, min: 90, titulo: 'Asesoría personalizada', letra: {familia: bangers, peso: 400, tam: 96}, tipo: 'cierre'},
   firma: {comp: Firma, min: 90, titulo: 'Escríbenos', letra: {familia: pacifico, peso: 400, tam: 80}, tipo: 'firma'},
   /* La travesía de Marlon y Daniela */
-  salida: {comp: Salida, min: 100, titulo: 'La travesía de Marlon y Daniela', tipo: 'portada', portada: {chip: 'CAPÍTULO 1', l1: 'La travesía de', l2: 'Marlon y Daniela', l3: 'rumbo a Santa Marta'}},
-  varada: {comp: Varada, min: 130, titulo: '¡Se varó!', letra: {familia: bangers, peso: 400, tam: 130}},
-  mecanico: {comp: MecanicoEscena, min: 90, titulo: 'El mecánico', letra: {familia: playfair, peso: 900, tam: 90}},
-  llamada: {comp: Llamada, min: 90, titulo: '¡Aló, Clau!', letra: {familia: pacifico, peso: 400, tam: 90}},
-  tranquilos: {comp: Tranquilos, min: 100, titulo: 'Tranquilo, Marlon', letra: {familia: pacifico, peso: 400, tam: 84}},
-  residencia: {comp: Residencia, min: 100, titulo: 'Una mano amiga', letra: {familia: playfair, peso: 900, tam: 90}},
-  descanso: {comp: Descanso, min: 100, titulo: 'Noche de espera', letra: {familia: bangers, peso: 400, tam: 110}},
+  salida: {comp: Salida, min: 100, fondo: '#1F7A8C', titulo: 'La travesía de Marlon y Daniela', tipo: 'portada', portada: {chip: 'CAPÍTULO 1', l1: 'La travesía de', l2: 'Marlon y Daniela', l3: 'rumbo a Santa Marta'}},
+  varada: {comp: Varada, min: 130, fondo: '#B8492F', titulo: '¡Se varó!', letra: {familia: bangers, peso: 400, tam: 130}},
+  mecanico: {comp: MecanicoEscena, min: 90, fondo: '#2F5D8A', titulo: 'El mecánico', letra: {familia: playfair, peso: 900, tam: 90}},
+  llamada: {comp: Llamada, min: 90, fondo: '#A8345F', titulo: '¡Aló, Clau!', letra: {familia: pacifico, peso: 400, tam: 90}},
+  tranquilos: {comp: Tranquilos, min: 100, fondo: '#2E7D62', titulo: 'Tranquilo, Marlon', letra: {familia: pacifico, peso: 400, tam: 84}},
+  residencia: {comp: Residencia, min: 100, fondo: '#B56A1F', titulo: 'Una mano amiga', letra: {familia: playfair, peso: 900, tam: 90}},
+  descanso: {comp: Descanso, min: 100, fondo: '#24305E', titulo: 'Noche de espera', letra: {familia: bangers, peso: 400, tam: 110}},
   final: {comp: Final, min: 100, titulo: 'Esta travesía continúa…', letra: {familia: pacifico, peso: 400, tam: 70}, tipo: 'firma'},
 };
 
@@ -1521,7 +1527,7 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
   const f = useCurrentFrame();
   const x = interpolate(f, [0, E.entrada], [1080, 0], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
-    <AbsoluteFill style={{transform: `translateX(${x}px)`, background: E.morado, backgroundImage: puntos, backgroundSize: '26px 26px', boxShadow: '-20px 0 40px rgba(0,0,0,.35)'}}>
+    <AbsoluteFill style={{transform: `translateX(${x}px)`, background: def.fondo ?? E.morado, backgroundImage: puntos, backgroundSize: '26px 26px', boxShadow: '-20px 0 40px rgba(0,0,0,.35)'}}>
       {def.tipo === 'portada' ? <TituloPortada t={def.portada} /> : <Encabezado titulo={def.titulo} clave={def.clave} letra={def.letra ?? {familia: playfair, peso: 900, tam: 70}} />}
       {def.tipo === 'portada' ? (
         <>
@@ -1553,6 +1559,13 @@ const Escena: React.FC<{def: DefEscena; texto: string; voz?: LineaVoz}> = ({def,
 
 export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
   const {durationInFrames} = useVideoConfig();
+  // el logo de la chaqueta de Claudia es una imagen dentro del SVG: esperamos a que cargue antes de dibujar
+  const [esperaLogo] = React.useState(() => delayRender('logo de la chaqueta'));
+  React.useEffect(() => {
+    const img = new Image();
+    img.onload = img.onerror = () => continueRender(esperaLogo);
+    img.src = staticFile('img/logo.jpeg');
+  }, [esperaLogo]);
   const musica = h.musica !== false && getStaticFiles().some((s) => s.name === 'musica-comic.mp3');
   const v = tieneVoz(h) ? 0.12 : 0.32;
   const lin = linea(h);
