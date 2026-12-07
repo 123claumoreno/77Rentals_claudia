@@ -1273,6 +1273,11 @@ const Final: React.FC<EscenaProps> = ({f}) => {
       <Carro f={f} x={cx} y={690} s={0.3} giro={f * 8} caras="feliz" />
       <Claudia f={f} x={430} y={575} s={1.3} saluda />
       <Kira f={f} guion="descansa" y={585} s={1.25} />
+      {/* sello de "Continuará…" */}
+      <g transform={`translate(735 250) rotate(-8) scale(${0.85 * interpolate(f, [20, 34], [0, 1], {...clamp, easing: Easing.out(Easing.back(2.2))}) * (1 + Math.sin(f / 8) * 0.03)})`}>
+        <path d="M-190,-46 L190,-46 L170,0 L190,46 L-190,46 L-170,0 Z" fill={E.dorado} {...INK} strokeWidth={5} />
+        <text x={0} y={18} textAnchor="middle" fontFamily={bangers} fontWeight={400} fontSize={56} letterSpacing={4} fill={E.morado}>CONTINUARÁ…</text>
+      </g>
     </>
   );
 };
@@ -1299,7 +1304,7 @@ export const ESCENAS_COMIC: Record<string, DefEscena> = {
   llamada: {comp: Llamada, min: 90, titulo: '¡Aló, Clau!', letra: {familia: pacifico, peso: 400, tam: 90}},
   tranquilos: {comp: Tranquilos, min: 100, titulo: 'Tranquilo, Marlon', letra: {familia: pacifico, peso: 400, tam: 84}},
   residencia: {comp: Residencia, min: 100, titulo: 'Noche de espera', letra: {familia: bangers, peso: 400, tam: 110}},
-  final: {comp: Final, min: 100, titulo: 'La travesía apenas comienza…', letra: {familia: pacifico, peso: 400, tam: 66}, tipo: 'firma'},
+  final: {comp: Final, min: 100, titulo: 'Esta travesía continúa…', letra: {familia: pacifico, peso: 400, tam: 70}, tipo: 'firma'},
 };
 
 /* ================= motor ================= */
