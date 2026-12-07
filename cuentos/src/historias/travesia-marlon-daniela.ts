@@ -12,8 +12,9 @@ export const travesiaMarlonDaniela: Historia = {
     {escena: 'varada', texto: 'Iban felices por la carretera, hasta que en El Copey, Cesar, el carro dijo: hasta aquí llegué.'},
     {escena: 'mecanico', texto: 'El mecánico les dio la mala noticia: el repuesto no se conseguía.'},
     {escena: 'llamada', texto: 'Entonces Marlon llamó a Clau y le contó lo que les había pasado. Clau quedó en shock.'},
-    {escena: 'tranquilos', texto: 'Pero enseguida le dijo: no te preocupes, Marlon, nosotros vamos a estar muy pendientes.'},
-    {escena: 'residencia', texto: 'Pasaron la noche en una residencia sencilla, donde el personal les ayudó a guardar la comida. Mañana lunes llega el repuesto.'},
+    {escena: 'tranquilos', texto: 'Pero enseguida le dijo: no te preocupes, Marlon, nosotros vamos a estar muy pendientes. Confíen en Dios, que todo va a salir bien.'},
+    {escena: 'residencia', texto: 'Llegaron a una residencia sencilla, donde el personal les ayudó a conservar sus alimentos en las neveras.'},
+    {escena: 'descanso', texto: 'Luego se fueron a la cama a descansar, esperando que llegue mañana lunes para que les arreglen el carro.'},
     {escena: 'final', texto: 'Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. Esta travesía continúa…'},
   ],
 };
