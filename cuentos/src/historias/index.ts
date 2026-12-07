@@ -4,6 +4,7 @@ import {macondo} from './macondo';
 import {bienvenida} from './bienvenida';
 import {ejemploPlantilla} from './ejemplo-plantilla';
 import {comicClaves} from './comic-claves';
+import {travesiaMarlonDaniela} from './travesia-marlon-daniela';
 import type {Historia} from './tipos';
 
-export const HISTORIAS: Historia[] = [macondo, bienvenida, ejemploPlantilla, comicClaves];
+export const HISTORIAS: Historia[] = [macondo, bienvenida, ejemploPlantilla, comicClaves, travesiaMarlonDaniela];

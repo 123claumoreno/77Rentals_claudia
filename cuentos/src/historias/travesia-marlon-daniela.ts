@@ -1,0 +1,18 @@
+/* Cómic "La travesía de Marlon y Daniela", capítulo 1. Estilo 'comic'.
+   Regalo de Claudia para Marlon y Daniela (huéspedes), aprobado el 2026-12-07.
+   Diseño: docs/superpowers/specs/2026-12-07-travesia-marlon-daniela-design.md
+   Solo hechos contados por Claudia; la residencia va sin nombre. */
+import type {Historia} from './tipos';
+
+export const travesiaMarlonDaniela: Historia = {
+  id: 'travesia-marlon-daniela',
+  estilo: 'comic',
+  escenas: [
+    {escena: 'salida', texto: 'Este domingo, Marlon y Daniela salieron de Ocaña, Norte de Santander, en su carro rojo. Destino: el Edificio Delventto, en Santa Marta, cerca de la playa.'},
+    {escena: 'varada', texto: 'Iban felices por la carretera, hasta que en El Copey, Cesar, el carro dijo: hasta aquí llegué.'},
+    {escena: 'mecanico', texto: 'El mecánico les dio la mala noticia: el repuesto no se conseguía.'},
+    {escena: 'llamada', texto: 'Entonces llamaron a Clau para contarle lo que les había pasado.'},
+    {escena: 'residencia', texto: 'Pasaron la noche en una residencia sencilla, donde el personal les ayudó a guardar la comida. Mañana lunes llega el repuesto.'},
+    {escena: 'final', texto: 'Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. La travesía apenas comienza.'},
+  ],
+};
