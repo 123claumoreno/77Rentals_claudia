@@ -1296,6 +1296,81 @@ const Residencia: React.FC<EscenaProps> = ({f}) => {
   );
 };
 
+/** El bus directo que trae el repuesto, con la caja amarrada en el techo. */
+const Bus: React.FC<{f: number; x: number; y: number; s?: number}> = ({f, x, y, s = 1}) => {
+  const rebote = Math.abs(Math.sin(f / 3)) * 3;
+  return (
+    <g transform={`translate(${x} ${y - rebote}) scale(${s})`}>
+      <ellipse cx={0} cy={4 + rebote} rx={230} ry={12} fill="#000" opacity={0.15} />
+      {/* caja del repuesto */}
+      <g transform="translate(-20 -262)">
+        <rect x={-70} y={-60} width={140} height={60} rx={6} fill="#C9A06A" {...INK} />
+        <path d="M-70,-30 L70,-30" stroke="#8A6239" strokeWidth={4} />
+        <g transform={`translate(0 -30) rotate(${f * 3})`}>
+          <circle r={16} fill="#9AA3AD" stroke={E.tinta} strokeWidth={3} />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <rect key={a} x={-4} y={-22} width={8} height={9} fill="#9AA3AD" stroke={E.tinta} strokeWidth={2} transform={`rotate(${a})`} />)}
+          <circle r={6} fill="#C9A06A" stroke={E.tinta} strokeWidth={2} />
+        </g>
+        <text x={0} y={-6} textAnchor="middle" fontFamily={bangers} fontWeight={400} fontSize={20} letterSpacing={2} fill={E.tinta}>REPUESTO</text>
+      </g>
+      <rect x={-200} y={-262} width={360} height={8} rx={4} fill="#3A3A40" />
+      <path d="M-220,-40 L-220,-236 Q-220,-256 -200,-256 L170,-256 Q206,-256 214,-220 L226,-120 L226,-40 Z" fill="#F2C14E" {...INK} />
+      <rect x={-220} y={-120} width={446} height={26} fill="#2E8B57" stroke={E.tinta} strokeWidth={3} />
+      {[-196, -126, -56, 14, 84].map((wx) => <rect key={wx} x={wx} y={-226} width={58} height={70} rx={8} fill="#CDEBF7" stroke={E.tinta} strokeWidth={3} />)}
+      <path d="M156,-226 L196,-226 Q206,-226 208,-214 L214,-156 L156,-156 Z" fill="#CDEBF7" stroke={E.tinta} strokeWidth={3} />
+      <rect x={200} y={-90} width={22} height={18} rx={4} fill="#FFF3B0" stroke={E.tinta} strokeWidth={2.5} />
+      <text x={0} y={-58} textAnchor="middle" fontFamily={outfit} fontWeight={700} fontSize={26} fill={E.tinta}>DIRECTO · EL COPEY</text>
+      {[-140, 150].map((wx) => (
+        <g key={wx}>
+          <circle cx={wx} cy={-34} r={36} fill="#2B2B33" stroke={E.tinta} strokeWidth={4} />
+          <g transform={`rotate(${f * 12} ${wx} -34)`}>
+            <circle cx={wx} cy={-34} r={16} fill="#C8CDD3" stroke={E.tinta} strokeWidth={3} />
+            <line x1={wx} y1={-48} x2={wx} y2={-20} stroke={E.tinta} strokeWidth={3} />
+          </g>
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** Buena noticia: el mecánico les avisa que consiguieron el repuesto y que llega mañana en bus directo. */
+const Noticia: React.FC<EscenaProps> = ({f}) => {
+  const bx = interpolate(f, [0, 120], [-260, 470], {...clamp, easing: Easing.out(Easing.cubic)});
+  const inset = spring({frame: f - 4, fps: FPS, config: {damping: 11}});
+  return (
+    <>
+      <defs>
+        <linearGradient id="atardecer" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#6A4C93" />
+          <stop offset="0.6" stopColor="#F28C5B" />
+          <stop offset="1" stopColor="#F9C98A" />
+        </linearGradient>
+      </defs>
+      <rect width={940} height={700} fill="url(#atardecer)" />
+      <circle cx={760} cy={360} r={70} fill="#FFD27A" opacity={0.9} />
+      <Montanas color="#8F7AA8" y={420} />
+      <rect y={470} width={940} height={230} fill="#D9BE84" />
+      <rect y={540} width={940} height={110} fill="#5D5F66" />
+      <line x1={0} x2={940} y1={540} y2={540} {...INK} />
+      <line x1={0} x2={940} y1={650} y2={650} {...INK} />
+      {Array.from({length: 9}).map((_, i) => <rect key={i} x={i * 120 - 40} y={590} width={64} height={10} rx={4} fill="#F2D35C" />)}
+      <Letrero x={860} y={540} texto="El Copey" ancho={150} tam={30} />
+      <Bus f={f} x={bx} y={636} s={0.78} />
+      {/* el mecánico dando la noticia */}
+      <g transform={`translate(170 170) scale(${inset})`}>
+        <circle r={130} fill="#DCE1E7" stroke="#fff" strokeWidth={10} />
+        <circle r={130} fill="none" stroke={E.tinta} strokeWidth={4} />
+        <clipPath id="insetMec"><circle r={126} /></clipPath>
+        <g clipPath="url(#insetMec)">
+          <Mecanico f={f} x={0} y={260} s={0.95} brazoD={-140 + Math.sin(f / 4) * 18} cara="feliz" habla={f > 10 && f < 90} />
+        </g>
+      </g>
+      <Globo x={320} y={24} w={360} lineas={['¡Conseguimos', 'el repuesto!']} cola="izq" aparece={14} f={f} tam={38} />
+      {f > 60 && <Explosion x={770} y={140} R={100} texto={['¡HURRA!']} f={f - 60} aparece={0} tam={40} rot={8} />}
+    </>
+  );
+};
+
 /** Marlon y Daniela dormidos en la cama, soñando con el carro arreglado. */
 const Descanso: React.FC<EscenaProps> = ({f}) => {
   const respira = Math.sin(f / 18) * 4;
@@ -1403,6 +1478,7 @@ export const ESCENAS_COMIC: Record<string, DefEscena> = {
   llamada: {comp: Llamada, min: 90, fondo: '#A8345F', titulo: '¡Aló, Clau!', letra: {familia: pacifico, peso: 400, tam: 90}},
   tranquilos: {comp: Tranquilos, min: 100, fondo: '#2E7D62', titulo: 'Tranquilo, Marlon', letra: {familia: pacifico, peso: 400, tam: 84}},
   residencia: {comp: Residencia, min: 100, fondo: '#B56A1F', titulo: 'Una mano amiga', letra: {familia: playfair, peso: 900, tam: 90}},
+  noticia: {comp: Noticia, min: 130, fondo: '#C2571A', titulo: '¡Buena noticia!', letra: {familia: bangers, peso: 400, tam: 116}},
   descanso: {comp: Descanso, min: 100, fondo: '#24305E', titulo: 'Noche de espera', letra: {familia: bangers, peso: 400, tam: 110}},
   final: {comp: Final, min: 100, titulo: 'Esta travesía apenas comienza…', letra: {familia: pacifico, peso: 400, tam: 64}, tipo: 'firma'},
 };
