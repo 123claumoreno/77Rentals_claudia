@@ -1,0 +1,781 @@
+[
+ {
+  "texto": "Este domingo, Marlon y Daniela salieron de Ocaña, Norte de Santander, en su carro rojo. Destino: el Edificio Delventto, en Santa Marta, cerca de la playa.",
+  "dicho": "Este domingo, Marlon y Daniela salieron de Ocaña, Norte de Santander, en su carro rojo. Destino: el Edificio Delventto, en Santa Marta, cerca de la playa.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 10.556,
+  "palabras": [
+   {
+    "w": "Este",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "domingo,",
+    "s": 0.44,
+    "e": 1.04
+   },
+   {
+    "w": "Marlon",
+    "s": 1.12,
+    "e": 1.52
+   },
+   {
+    "w": "y",
+    "s": 1.56,
+    "e": 1.6
+   },
+   {
+    "w": "Daniela",
+    "s": 1.72,
+    "e": 2.08
+   },
+   {
+    "w": "salieron",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "w": "de",
+    "s": 2.64,
+    "e": 2.68
+   },
+   {
+    "w": "Ocaña,",
+    "s": 2.72,
+    "e": 3.44
+   },
+   {
+    "w": "Norte",
+    "s": 3.52,
+    "e": 3.84
+   },
+   {
+    "w": "de",
+    "s": 3.88,
+    "e": 3.92
+   },
+   {
+    "w": "Santander,",
+    "s": 4,
+    "e": 4.64
+   },
+   {
+    "w": "en",
+    "s": 4.72,
+    "e": 4.8
+   },
+   {
+    "w": "su",
+    "s": 4.88,
+    "e": 4.96
+   },
+   {
+    "w": "carro",
+    "s": 5.04,
+    "e": 5.28
+   },
+   {
+    "w": "rojo.",
+    "s": 5.36,
+    "e": 6
+   },
+   {
+    "w": "Destino:",
+    "s": 6.16,
+    "e": 6.8
+   },
+   {
+    "w": "el",
+    "s": 6.84,
+    "e": 6.88
+   },
+   {
+    "w": "Edificio",
+    "s": 6.96,
+    "e": 7.44
+   },
+   {
+    "w": "Delventto,",
+    "s": 7.52,
+    "e": 8.32
+   },
+   {
+    "w": "en",
+    "s": 8.36,
+    "e": 8.4
+   },
+   {
+    "w": "Santa",
+    "s": 8.48,
+    "e": 8.72
+   },
+   {
+    "w": "Marta,",
+    "s": 8.8,
+    "e": 9.36
+   },
+   {
+    "w": "cerca",
+    "s": 9.44,
+    "e": 9.68
+   },
+   {
+    "w": "de",
+    "s": 9.76,
+    "e": 9.8
+   },
+   {
+    "w": "la",
+    "s": 9.84,
+    "e": 9.92
+   },
+   {
+    "w": "playa.",
+    "s": 10,
+    "e": 10.48
+   }
+  ]
+ },
+ {
+  "texto": "Iban felices por la carretera, hasta que en El Copey, Cesar, el carro dijo: hasta aquí llegué.",
+  "dicho": "Iban felices por la carretera, hasta que en El Copey, Cesar, el carro dijo: hasta aquí llegué.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 6.96,
+  "palabras": [
+   {
+    "w": "Iban",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "felices",
+    "s": 0.4,
+    "e": 0.96
+   },
+   {
+    "w": "por",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "w": "la",
+    "s": 1.2,
+    "e": 1.28
+   },
+   {
+    "w": "carretera,",
+    "s": 1.36,
+    "e": 2.12
+   },
+   {
+    "w": "hasta",
+    "s": 2.16,
+    "e": 2.4
+   },
+   {
+    "w": "que",
+    "s": 2.48,
+    "e": 2.56
+   },
+   {
+    "w": "en",
+    "s": 2.6,
+    "e": 2.64
+   },
+   {
+    "w": "El",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "Copey,",
+    "s": 2.88,
+    "e": 3.56
+   },
+   {
+    "w": "Cesar,",
+    "s": 3.6,
+    "e": 4.28
+   },
+   {
+    "w": "el",
+    "s": 4.32,
+    "e": 4.48
+   },
+   {
+    "w": "carro",
+    "s": 4.56,
+    "e": 4.8
+   },
+   {
+    "w": "dijo:",
+    "s": 4.84,
+    "e": 5.4
+   },
+   {
+    "w": "hasta",
+    "s": 5.44,
+    "e": 5.76
+   },
+   {
+    "w": "aquí",
+    "s": 5.92,
+    "e": 6.16
+   },
+   {
+    "w": "llegué.",
+    "s": 6.213,
+    "e": 6.96
+   }
+  ]
+ },
+ {
+  "texto": "El mecánico les dio la mala noticia: el repuesto no se conseguía.",
+  "dicho": "El mecánico les dio la mala noticia: el repuesto no se conseguía.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 5.04,
+  "palabras": [
+   {
+    "w": "El",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "mecánico",
+    "s": 0.16,
+    "e": 0.72
+   },
+   {
+    "w": "les",
+    "s": 0.84,
+    "e": 0.96
+   },
+   {
+    "w": "dio",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "w": "la",
+    "s": 1.2,
+    "e": 1.36
+   },
+   {
+    "w": "mala",
+    "s": 1.44,
+    "e": 1.76
+   },
+   {
+    "w": "noticia:",
+    "s": 1.88,
+    "e": 2.68
+   },
+   {
+    "w": "el",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "repuesto",
+    "s": 2.88,
+    "e": 3.52
+   },
+   {
+    "w": "no",
+    "s": 3.6,
+    "e": 3.76
+   },
+   {
+    "w": "se",
+    "s": 3.84,
+    "e": 3.92
+   },
+   {
+    "w": "conseguía.",
+    "s": 4,
+    "e": 5.04
+   }
+  ]
+ },
+ {
+  "texto": "Entonces Marlon llamó a Clau y le contó lo que les había pasado. Clau quedó en shock.",
+  "dicho": "Entonces Marlon llamó a Clau y le contó lo que les había pasado. Clau quedó en shock.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 6.32,
+  "palabras": [
+   {
+    "w": "Entonces",
+    "s": 0,
+    "e": 0.56
+   },
+   {
+    "w": "Marlon",
+    "s": 0.64,
+    "e": 1.04
+   },
+   {
+    "w": "llamó",
+    "s": 1.12,
+    "e": 1.4
+   },
+   {
+    "w": "a",
+    "s": 1.44,
+    "e": 1.52
+   },
+   {
+    "w": "Clau",
+    "s": 1.6,
+    "e": 2
+   },
+   {
+    "w": "y",
+    "s": 2.08,
+    "e": 2.12
+   },
+   {
+    "w": "le",
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "w": "contó",
+    "s": 2.32,
+    "e": 2.68
+   },
+   {
+    "w": "lo",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "que",
+    "s": 2.88,
+    "e": 2.96
+   },
+   {
+    "w": "les",
+    "s": 3.04,
+    "e": 3.12
+   },
+   {
+    "w": "había",
+    "s": 3.2,
+    "e": 3.52
+   },
+   {
+    "w": "pasado.",
+    "s": 3.68,
+    "e": 4.36
+   },
+   {
+    "w": "Clau",
+    "s": 4.4,
+    "e": 4.72
+   },
+   {
+    "w": "quedó",
+    "s": 4.8,
+    "e": 5.16
+   },
+   {
+    "w": "en",
+    "s": 5.2,
+    "e": 5.44
+   },
+   {
+    "w": "shock.",
+    "s": 5.52,
+    "e": 6.32
+   }
+  ]
+ },
+ {
+  "texto": "Pero enseguida le dijo: no te preocupes, Marlon, nosotros vamos a estar muy pendientes. Confíen en Dios, que todo va a salir bien.",
+  "dicho": "Pero enseguida le dijo: no te preocupes, Marlon, nosotros vamos a estar muy pendientes. Confíen en Dios, que todo va a salir bien.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 9.12,
+  "palabras": [
+   {
+    "w": "Pero",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "enseguida",
+    "s": 0.32,
+    "e": 0.72
+   },
+   {
+    "w": "le",
+    "s": 0.8,
+    "e": 0.88
+   },
+   {
+    "w": "dijo:",
+    "s": 0.96,
+    "e": 1.6
+   },
+   {
+    "w": "no",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "w": "te",
+    "s": 1.84,
+    "e": 1.92
+   },
+   {
+    "w": "preocupes,",
+    "s": 2,
+    "e": 2.6
+   },
+   {
+    "w": "Marlon,",
+    "s": 2.64,
+    "e": 3.2
+   },
+   {
+    "w": "nosotros",
+    "s": 3.28,
+    "e": 3.68
+   },
+   {
+    "w": "vamos",
+    "s": 3.76,
+    "e": 4
+   },
+   {
+    "w": "a",
+    "s": 4.1,
+    "e": 4.2
+   },
+   {
+    "w": "estar",
+    "s": 4.3,
+    "e": 4.4
+   },
+   {
+    "w": "muy",
+    "s": 4.48,
+    "e": 4.72
+   },
+   {
+    "w": "pendientes.",
+    "s": 4.84,
+    "e": 5.787
+   },
+   {
+    "w": "Confíen",
+    "s": 5.893,
+    "e": 6.16
+   },
+   {
+    "w": "en",
+    "s": 6.24,
+    "e": 6.4
+   },
+   {
+    "w": "Dios,",
+    "s": 6.44,
+    "e": 6.92
+   },
+   {
+    "w": "que",
+    "s": 6.96,
+    "e": 7.2
+   },
+   {
+    "w": "todo",
+    "s": 7.36,
+    "e": 7.52
+   },
+   {
+    "w": "va",
+    "s": 7.6,
+    "e": 7.68
+   },
+   {
+    "w": "a",
+    "s": 7.72,
+    "e": 7.76
+   },
+   {
+    "w": "salir",
+    "s": 7.84,
+    "e": 8.16
+   },
+   {
+    "w": "bien.",
+    "s": 8.2,
+    "e": 9.12
+   }
+  ]
+ },
+ {
+  "texto": "Llegaron a una residencia sencilla, donde el personal les ayudó a conservar sus alimentos en las neveras.",
+  "dicho": "Llegaron a una residencia sencilla, donde el personal les ayudó a conservar sus alimentos en las neveras.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 6.56,
+  "palabras": [
+   {
+    "w": "Llegaron",
+    "s": 0,
+    "e": 0.48
+   },
+   {
+    "w": "a",
+    "s": 0.52,
+    "e": 0.56
+   },
+   {
+    "w": "una",
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "w": "residencia",
+    "s": 0.92,
+    "e": 1.44
+   },
+   {
+    "w": "sencilla,",
+    "s": 1.48,
+    "e": 2.28
+   },
+   {
+    "w": "donde",
+    "s": 2.32,
+    "e": 2.52
+   },
+   {
+    "w": "el",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "w": "personal",
+    "s": 2.92,
+    "e": 3.2
+   },
+   {
+    "w": "les",
+    "s": 3.28,
+    "e": 3.36
+   },
+   {
+    "w": "ayudó",
+    "s": 3.44,
+    "e": 3.76
+   },
+   {
+    "w": "a",
+    "s": 3.84,
+    "e": 3.92
+   },
+   {
+    "w": "conservar",
+    "s": 4.04,
+    "e": 4.48
+   },
+   {
+    "w": "sus",
+    "s": 4.56,
+    "e": 4.64
+   },
+   {
+    "w": "alimentos",
+    "s": 4.72,
+    "e": 5.28
+   },
+   {
+    "w": "en",
+    "s": 5.32,
+    "e": 5.36
+   },
+   {
+    "w": "las",
+    "s": 5.44,
+    "e": 5.52
+   },
+   {
+    "w": "neveras.",
+    "s": 5.6,
+    "e": 6.56
+   }
+  ]
+ },
+ {
+  "texto": "Luego se fueron a la cama a descansar, esperando que llegue mañana lunes para que les arreglen el carro.",
+  "dicho": "Luego se fueron a la cama a descansar, esperando que llegue mañana lunes para que les arreglen el carro.",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 6.32,
+  "palabras": [
+   {
+    "w": "Luego",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "se",
+    "s": 0.4,
+    "e": 0.48
+   },
+   {
+    "w": "fueron",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "w": "a",
+    "s": 0.84,
+    "e": 0.88
+   },
+   {
+    "w": "la",
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "w": "cama",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "w": "a",
+    "s": 1.4,
+    "e": 1.44
+   },
+   {
+    "w": "descansar,",
+    "s": 1.56,
+    "e": 2.44
+   },
+   {
+    "w": "esperando",
+    "s": 2.48,
+    "e": 2.96
+   },
+   {
+    "w": "que",
+    "s": 3.04,
+    "e": 3.12
+   },
+   {
+    "w": "llegue",
+    "s": 3.16,
+    "e": 3.44
+   },
+   {
+    "w": "mañana",
+    "s": 3.52,
+    "e": 3.92
+   },
+   {
+    "w": "lunes",
+    "s": 3.96,
+    "e": 4.32
+   },
+   {
+    "w": "para",
+    "s": 4.4,
+    "e": 4.56
+   },
+   {
+    "w": "que",
+    "s": 4.6,
+    "e": 4.64
+   },
+   {
+    "w": "les",
+    "s": 4.72,
+    "e": 4.88
+   },
+   {
+    "w": "arreglen",
+    "s": 4.96,
+    "e": 5.36
+   },
+   {
+    "w": "el",
+    "s": 5.44,
+    "e": 5.52
+   },
+   {
+    "w": "carro.",
+    "s": 5.64,
+    "e": 6.32
+   }
+  ]
+ },
+ {
+  "texto": "Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. Esta travesía continúa…",
+  "dicho": "Marlon y Daniela, ¡ánimo! Los esperamos en Santa Marta. Esta travesía continúa…",
+  "vozId": "ByzPpv6d6pT90CCpgb7k",
+  "dur": 6.48,
+  "palabras": [
+   {
+    "w": "Marlon",
+    "s": 0,
+    "e": 0.48
+   },
+   {
+    "w": "y",
+    "s": 0.52,
+    "e": 0.56
+   },
+   {
+    "w": "Daniela,",
+    "s": 0.72,
+    "e": 1.36
+   },
+   {
+    "w": "¡ánimo!",
+    "s": 1.44,
+    "e": 2.28
+   },
+   {
+    "w": "Los",
+    "s": 2.32,
+    "e": 2.4
+   },
+   {
+    "w": "esperamos",
+    "s": 2.48,
+    "e": 2.96
+   },
+   {
+    "w": "en",
+    "s": 3.04,
+    "e": 3.12
+   },
+   {
+    "w": "Santa",
+    "s": 3.2,
+    "e": 3.44
+   },
+   {
+    "w": "Marta.",
+    "s": 3.52,
+    "e": 4.2
+   },
+   {
+    "w": "Esta",
+    "s": 4.24,
+    "e": 4.48
+   },
+   {
+    "w": "travesía",
+    "s": 4.56,
+    "e": 5.28
+   },
+   {
+    "w": "continúa…",
+    "s": 5.52,
+    "e": 6.48
+   }
+  ]
+ }
+]

@@ -1219,10 +1219,10 @@ const LadoLlamada: React.FC<{f: number; calma?: boolean}> = ({f, calma}) => {
       ))}
       {calma ? (
         <>
-          {f < 105 ? (
+          {f < 180 ? (
             <Globo x={500} y={20} w={420} lineas={['¡No te preocupes!', 'Estaremos pendientes']} cola="izq" aparece={10} f={f} tam={36} />
           ) : (
-            <Globo x={500} y={20} w={420} lineas={['Confíen en Dios,', 'todo va a salir bien']} cola="izq" aparece={105} f={f} tam={36} />
+            <Globo x={500} y={20} w={420} lineas={['Confíen en Dios,', 'todo va a salir bien']} cola="izq" aparece={180} f={f} tam={36} />
           )}
           {[0, 1, 2].map((i) => {
             const t = ((f + i * 25) % 75) / 75;
