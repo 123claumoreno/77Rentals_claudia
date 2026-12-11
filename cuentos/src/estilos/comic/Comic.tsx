@@ -146,6 +146,37 @@ const Cambio: React.FC<{activo: boolean; children: React.ReactNode}> = ({activo,
   );
 };
 
+/* Background music for the whole video: public/music.mp3 sounds for ~54 s, so it starts again with a
+   4-second crossfade as many times as needed, and fades out at the end. */
+const MUSICA_DUR = 55 * FPS; // the track really ends at ~54 s (then silence)
+const CRUCE = 4 * FPS;
+const Musica: React.FC<{total: number; v: number}> = ({total, v}) => {
+  const paso = MUSICA_DUR - CRUCE;
+  const veces = Math.max(1, Math.ceil((total - CRUCE) / paso));
+  return (
+    <>
+      {Array.from({length: veces}, (_, k) => {
+        const from = k * paso;
+        const len = Math.min(MUSICA_DUR, total - from);
+        return (
+          <Sequence key={k} from={from} durationInFrames={len}>
+            <Audio
+              src={staticFile('music.mp3')}
+              volume={(f) => {
+                const g = from + f;
+                const entra = k === 0 ? interpolate(f, [0, 15], [0, 1], clamp) : interpolate(f, [0, CRUCE], [0, 1], clamp);
+                const sale = k < veces - 1 ? interpolate(f, [len - CRUCE, len], [1, 0], clamp) : 1;
+                const fin = interpolate(g, [total - 60, total], [1, 0], clamp);
+                return v * entra * sale * fin;
+              }}
+            />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
 export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
   const {durationInFrames} = useVideoConfig();
   const musica = h.musica !== false && getStaticFiles().some((s) => s.name === 'music.mp3');
@@ -171,7 +202,7 @@ export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
           </Sequence>
         );
       })}
-      {musica && <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 15, durationInFrames - 45, durationInFrames], [0, v, v, 0], clamp)} />}
+      {musica && <Musica total={durationInFrames} v={v} />}
     </AbsoluteFill>
   );
 };
