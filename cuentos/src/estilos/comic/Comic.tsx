@@ -11,6 +11,7 @@ import {INK} from './personajes';
 
 const CAMBIO = 16; // frames of the page wipe
 const POR_PALABRA = 0.3; // reading pace without voice (seconds per word)
+const PAUSA_INICIAL = 30; // frames the cover shows before the narrator starts (1 s)
 
 const segundos = (texto: string) => 1.0 + texto.split(/\s+/).filter(Boolean).length * POR_PALABRA + 1.8;
 
@@ -22,9 +23,10 @@ const linea = (h: Historia) => {
     if (!def) throw new Error(`Escena desconocida en "${h.id}": ${e.escena}`);
     if (!def.sinCabecera) paso++;
     const voz = vozDe(h, i, e.texto);
-    const secs = voz ? VOZ_INICIO / FPS + voz.dur + 1.0 : segundos(e.texto);
+    const inicio = i === 0 ? PAUSA_INICIAL : VOZ_INICIO;
+    const secs = voz ? inicio / FPS + voz.dur + 1.0 : segundos(e.texto) + (i === 0 ? PAUSA_INICIAL / FPS : 0);
     const dur = Math.max(def.min, Math.ceil(secs * FPS));
-    const s = {from: at, dur, voz, i, def, paso, ...e};
+    const s = {from: at, dur, voz, i, def, paso, inicio, ...e};
     at += dur;
     return s;
   });
@@ -88,7 +90,7 @@ const Cabecera: React.FC<{paso: number; titulo: string}> = ({paso, titulo}) => {
 };
 
 /* The narration box: words stamp in one by one, in sync with the voice when there is one. */
-const Recuadro: React.FC<{texto: string; voz?: LineaVoz}> = ({texto, voz}) => {
+const Recuadro: React.FC<{texto: string; voz?: LineaVoz; inicio: number}> = ({texto, voz, inicio}) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const p = pop(f, 6, 11);
@@ -115,7 +117,7 @@ const Recuadro: React.FC<{texto: string; voz?: LineaVoz}> = ({texto, voz}) => {
       }}
     >
       {words.map((w, i) => {
-        const at = voz ? VOZ_INICIO / FPS + momentoPalabra(voz, i, words.length) : 0.7 + i * POR_PALABRA;
+        const at = voz ? inicio / FPS + momentoPalabra(voz, i, words.length) : inicio / FPS + 0.5 + i * POR_PALABRA;
         const k = interpolate(t, [at, at + 0.15], [0, 1], clamp);
         return (
           <span key={i} style={{display: 'inline-block', opacity: 0.12 + 0.88 * k, transform: `translateY(${(1 - k) * 10}px)`, marginRight: 13}}>
@@ -192,10 +194,10 @@ export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
               <Pagina />
               {!s.def.sinCabecera && <Cabecera paso={s.paso} titulo={s.titulo ?? ''} />}
               <Scene />
-              {s.texto && <Recuadro texto={s.texto} voz={s.voz} />}
+              {s.texto && <Recuadro texto={s.texto} voz={s.voz} inicio={s.inicio} />}
             </Cambio>
             {s.voz && (
-              <Sequence from={VOZ_INICIO}>
+              <Sequence from={s.inicio}>
                 <Narracion id={h.id} i={s.i} />
               </Sequence>
             )}
