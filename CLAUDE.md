@@ -34,3 +34,10 @@ the key reaches ElevenLabs through the cloud environment's network secret.
 
 `cuentos/src/estilos/comic/` is the "Estilo Cómic" (purple comic pages with
 movement, a family of 3 and their dog). Use the `estilo-comic` skill.
+
+## Voz y entonación
+
+When Claudia says a narration sounds artificial, robotic or flat, or wants to
+change intonation, emotion, pauses or speed, use the `voz-entonacion` agent
+(`.claude/agents/voz-entonacion.md`). It spends ElevenLabs credits only with
+her explicit approval.
