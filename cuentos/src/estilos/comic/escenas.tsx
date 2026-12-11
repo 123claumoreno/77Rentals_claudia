@@ -773,9 +773,9 @@ const Cierre: React.FC = () => {
       <div style={{position: 'absolute', inset: 0, ...puntos('rgba(255,255,255,0.05)', 30)}} />
       <Img
         src={staticFile('img/logo.jpeg')}
-        style={{position: 'absolute', left: 540 - 210, top: 150, width: 420, height: 302, borderRadius: 32, transform: `scale(${l})`}}
+        style={{position: 'absolute', left: 540 - 190, top: 120, width: 380, height: 273, borderRadius: 30, transform: `scale(${l})`}}
       />
-      <div style={{position: 'absolute', top: 470, width: '100%', textAlign: 'center', transform: `translateY(${(1 - a) * 60}px)`, opacity: a}}>
+      <div style={{position: 'absolute', top: 405, width: '100%', textAlign: 'center', transform: `translateY(${(1 - a) * 60}px)`, opacity: a}}>
         <div style={{fontFamily: F.globo, fontWeight: 700, fontSize: 40, color: '#E0C585'}}>Tu anfitriona</div>
         <div style={{fontFamily: F.titulo, fontWeight: 900, fontSize: 84, color: 'white', textShadow: `6px 6px 0 ${INK}`}}>Claudia Moreno</div>
       </div>
@@ -783,7 +783,7 @@ const Cierre: React.FC = () => {
         style={{
           position: 'absolute',
           left: 540,
-          top: 690,
+          top: 615,
           transform: `translate(-50%,-50%) scale(${b}) rotate(-2deg)`,
           background: K.oroClaro,
           border: `7px solid ${INK}`,
@@ -799,7 +799,7 @@ const Cierre: React.FC = () => {
       >
         WhatsApp +57 304 673 6241
       </div>
-      <div style={{position: 'absolute', top: 760, width: '100%', textAlign: 'center', fontFamily: F.titulo, fontWeight: 700, fontSize: 52, color: 'white', opacity: b}}>
+      <div style={{position: 'absolute', top: 678, width: '100%', textAlign: 'center', fontFamily: F.titulo, fontWeight: 700, fontSize: 52, color: 'white', opacity: b}}>
         77rentals.com
       </div>
       <div
@@ -807,7 +807,7 @@ const Cierre: React.FC = () => {
           position: 'absolute',
           left: 80,
           width: 920,
-          top: 860,
+          top: 765,
           background: '#F1EEF6',
           border: `8px solid ${INK}`,
           borderRadius: 14,
@@ -822,38 +822,48 @@ const Cierre: React.FC = () => {
           Contamos con más de 11 años de experiencia en hospitalidad y rentas cortas a nivel nacional.
         </div>
       </div>
-      <div style={{position: 'absolute', top: 1140, width: '100%', textAlign: 'center', fontFamily: F.globo, fontWeight: 700, fontSize: 38, color: '#E0C585', opacity: pop(f, 44, 12)}}>
-        También nos encuentras en
+      <div style={{position: 'absolute', top: 1034, width: '100%', textAlign: 'center', fontFamily: F.globo, fontWeight: 700, fontSize: 40, color: '#E0C585', opacity: pop(f, 44, 12)}}>
+        Encuéntranos en
       </div>
-      <div style={{position: 'absolute', top: 1196, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22}}>
-        {['airbnb', 'booking', 'despegar'].map((n, i) => {
-          const q = pop(f, 48 + i * 6, 9);
-          return (
-            <div
-              key={n}
-              style={{
-                width: 290,
-                height: 104,
-                background: 'white',
-                border: `6px solid ${INK}`,
-                borderRadius: 18,
-                boxShadow: `7px 7px 0 ${K.sombra}`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '14px 22px',
-                boxSizing: 'border-box',
-                transform: `scale(${q}) rotate(${(i - 1) * 2}deg)`,
-              }}
-            >
-              <Img src={staticFile(`img/plataformas/${n}.svg`)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
-            </div>
-          );
-        })}
+      <div
+        style={{
+          position: 'absolute',
+          top: 1092,
+          left: 90,
+          width: 900,
+          background: 'white',
+          border: `7px solid ${INK}`,
+          borderRadius: 30,
+          boxShadow: `10px 10px 0 ${K.sombra}`,
+          padding: '30px 34px',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: '26px 30px',
+          alignItems: 'center',
+          justifyItems: 'center',
+          transform: `scale(${pop(f, 46, 11)}) rotate(-0.6deg)`,
+        }}
+      >
+        {(
+          [
+            ['airbnb', 62],
+            ['booking', 40],
+            ['despegar', 74],
+            ['vrbo', 48],
+            ['hotels', 40],
+            ['tripadvisor', 46],
+          ] as const
+        ).map(([n, h], i) => (
+          <Img
+            key={n}
+            src={staticFile(`img/plataformas/${n}.svg`)}
+            style={{height: h, maxWidth: 240, objectFit: 'contain', transform: `scale(${pop(f, 52 + i * 4, 9)})`}}
+          />
+        ))}
       </div>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
         <g transform={`translate(0 ${(1 - pop(f, 40, 10)) * 300})`}>
-          <Perro x={930} y={866} s={0.5} cara={-1} seed={4} />
+          <Perro x={930} y={771} s={0.5} cara={-1} seed={4} />
         </g>
       </svg>
     </AbsoluteFill>
