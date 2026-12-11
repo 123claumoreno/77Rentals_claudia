@@ -1,26 +1,30 @@
 /* ESTILO CÓMIC: the family (mamá, papá, niña) and their medium dog, drawn with thick comic ink.
    Everyone is drawn standing with the feet at (0,0); scenes place them with x, y and s (scale). */
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {staticFile, useCurrentFrame} from 'remotion';
 
 export const INK = '#1B1235';
 export const ln = {stroke: INK, strokeWidth: 6, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 
-export type Quien = 'mama' | 'papa' | 'nina';
+/** claudia = the host: blonde curly hair, dressed in white with the 77Rentals logo on her blouse */
+export type Quien = 'mama' | 'papa' | 'nina' | 'claudia';
 
 type Look = {skin: string; hair: string; top: string; bottom: string; shoes: string};
-const PIEL = {mama: '#E6B595', papa: '#D69F7B', nina: '#E2AE8C'};
+const PIEL = {mama: '#E6B595', papa: '#D69F7B', nina: '#E2AE8C', claudia: '#F0C6A8'};
+const CLAUDIA: Look = {skin: PIEL.claudia, hair: '#F2CF6E', top: '#FFFFFF', bottom: '#FFFFFF', shoes: '#CBA54D'};
 /* travel clothes (default) */
 const LOOK: Record<Quien, Look> = {
   mama: {skin: PIEL.mama, hair: '#3A2218', top: '#B04FD8', bottom: '#B04FD8', shoes: '#CBA54D'},
   papa: {skin: PIEL.papa, hair: '#1E1410', top: '#2FA39A', bottom: '#2E2A5A', shoes: '#4A2E1F'},
   nina: {skin: PIEL.nina, hair: '#2A1A14', top: '#FF6FA5', bottom: '#5B2C91', shoes: '#FFFFFF'},
+  claudia: CLAUDIA,
 };
 /* vacation clothes, once they are at the destination */
 const LOOK_DESTINO: Record<Quien, Look> = {
   mama: {skin: PIEL.mama, hair: '#3A2218', top: '#FF7A59', bottom: '#FF7A59', shoes: '#FFD966'},
   papa: {skin: PIEL.papa, hair: '#1E1410', top: '#FFF6E0', bottom: '#E0C585', shoes: '#8C5A24'},
   nina: {skin: PIEL.nina, hair: '#2A1A14', top: '#3FB8AF', bottom: '#3FB8AF', shoes: '#FF6FA5'},
+  claudia: CLAUDIA,
 };
 
 const DIM = {
@@ -48,9 +52,13 @@ export type PersonaProps = {
   seed?: number;
   /** 'viaje' = travel clothes (default), 'destino' = vacation clothes with hats */
   ropa?: 'viaje' | 'destino';
+  /** talking on the phone: right arm bent, phone at the ear */
+  telefono?: boolean;
+  /** mouth moves as if talking */
+  habla?: boolean;
 };
 
-export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8, brazoD = 8, camina, salto = 0, boca = 'sonrisa', gafas, mirada = 0, mano, manoI, seed = 0, ropa = 'viaje'}) => {
+export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8, brazoD = 8, camina, salto = 0, boca = 'sonrisa', gafas, mirada = 0, mano, manoI, seed = 0, ropa = 'viaje', telefono, habla}) => {
   const f = useCurrentFrame();
   const dest = ropa === 'destino';
   const L = (dest ? LOOK_DESTINO : LOOK)[quien];
@@ -66,10 +74,12 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
   const bob = camina ? -Math.abs(Math.sin(ph)) * 7 : Math.sin((f + seed * 13) / 14) * 2;
   const armSwing = camina ? Math.sin(ph) * 14 : 0;
   const blink = (f + seed * 29) % 88 < 4;
+  const clipId = 'logo' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  if (habla) boca = Math.floor((f + seed * 3) / 4) % 3 === 0 ? 'sonrisa' : 'abierta';
 
   const leg = (side: number, ang: number) => (
     <g transform={`translate(${side * D.hw * 0.27} ${hipY}) rotate(${ang})`}>
-      <rect x={-D.lw / 2} y={-6} width={D.lw} height={D.leg + 6} rx={D.lw / 2} fill={quien === 'papa' && !dest ? L.bottom : L.skin} {...ln} />
+      <rect x={-D.lw / 2} y={-6} width={D.lw} height={D.leg + 6} rx={D.lw / 2} fill={(quien === 'papa' && !dest) || quien === 'claudia' ? L.bottom : L.skin} {...ln} />
       {shorts && <rect x={-D.lw / 2 - 3} y={-8} width={D.lw + 6} height={D.leg * 0.42} rx={8} fill={L.bottom} {...ln} />}
       <ellipse cx={side * 8} cy={D.leg} rx={D.lw * 0.85} ry={D.lw * 0.45} fill={L.shoes} {...ln} />
     </g>
@@ -114,6 +124,22 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             fill={L.hair}
             {...ln}
           />
+        )}
+        {quien === 'claudia' && (
+          <g>
+            {[...Array.from({length: 13}, (_, k) => {
+              const a = ((-200 + k * 18.3) * Math.PI) / 180;
+              return [Math.cos(a) * R * 1.02, hy + Math.sin(a) * R * 1.02, R * 0.44];
+            }),
+              ...[-1, 1].flatMap((sd) => [
+                [sd * R * 1.12, hy + R * 0.55, R * 0.42],
+                [sd * R * 1.05, hy + R * 1.05, R * 0.4],
+                [sd * R * 0.82, hy + R * 1.45, R * 0.36],
+              ]),
+            ].map(([cx, cy, rr], k) => (
+              <circle key={k} cx={cx} cy={cy} r={rr} fill={L.hair} stroke={INK} strokeWidth={5} />
+            ))}
+          </g>
         )}
         {quien === 'nina' && (
           <>
@@ -160,7 +186,7 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
           />
         )}
         {arm(-1, brazoI + armSwing, manoI)}
-        {arm(1, brazoD - armSwing, mano)}
+        {!telefono && arm(1, brazoD - armSwing, mano)}
         {/* neck and head */}
         <rect x={-R * 0.26} y={hy + R * 0.6} width={R * 0.52} height={shY - hy - R * 0.5} fill={L.skin} {...ln} />
         <circle cx={-R} cy={hy + 4} r={R * 0.2} fill={L.skin} {...ln} />
@@ -213,6 +239,23 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             <rect x={-R * 0.82} y={-R * 0.3} width={R * 1.64} height={R * 0.22} fill="#5B2C91" />
           </g>
         )}
+        {quien === 'claudia' && (
+          <>
+            {[-0.62, -0.3, 0.02, 0.34, 0.64].map((cx, k) => (
+              <circle key={k} cx={cx * R} cy={hy - R * (0.72 + (k % 2) * 0.1)} r={R * 0.3} fill={L.hair} stroke={INK} strokeWidth={4.5} />
+            ))}
+            <path d={`M ${-R * 0.5} ${hy - R * 0.98} q ${R * 0.12} ${-R * 0.1} ${R * 0.24} 0 M ${R * 0.2} ${hy - R * 0.95} q ${R * 0.12} ${-R * 0.1} ${R * 0.24} 0`} stroke="#FFF0B8" strokeWidth={4} fill="none" strokeLinecap="round" />
+            <circle cx={-R * 1.0} cy={hy + R * 0.38} r={R * 0.12} fill="#CBA54D" stroke={INK} strokeWidth={4} />
+            <circle cx={R * 1.0} cy={hy + R * 0.38} r={R * 0.12} fill="#CBA54D" stroke={INK} strokeWidth={4} />
+            <defs>
+              <clipPath id={clipId}>
+                <rect x={-28} y={shY + 30} width={56} height={40} rx={8} />
+              </clipPath>
+            </defs>
+            <image href={staticFile('img/logo.jpeg')} x={-28} y={shY + 30} width={56} height={40} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} />
+            <rect x={-28} y={shY + 30} width={56} height={40} rx={8} fill="none" stroke={INK} strokeWidth={3} />
+          </>
+        )}
         {/* face */}
         <g transform={`translate(${mirada * R * 0.12} ${hy})`}>
           <path d={`M ${-R * 0.52} ${-R * 0.3} q ${R * 0.16} ${-R * 0.12} ${R * 0.3} 0`} stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
@@ -250,6 +293,29 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
           )}
           {boca === 'o' && <ellipse cx={0} cy={R * 0.48} rx={R * 0.12} ry={R * 0.16} fill="#7A1F3D" stroke={INK} strokeWidth={4} />}
         </g>
+        {telefono &&
+          (() => {
+            const sx = D.sw / 2 - 6;
+            const sy = shY + 14;
+            const ex = sx + 40;
+            const ey = sy + 78;
+            const hx = R * 0.92;
+            const hy2 = hy + R * 0.42;
+            const d = `M ${sx} ${sy} L ${ex} ${ey} L ${hx} ${hy2}`;
+            return (
+              <g>
+                <path d={d} fill="none" stroke={INK} strokeWidth={D.aw + 12} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={d} fill="none" stroke={L.skin} strokeWidth={D.aw} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={`M ${sx} ${sy} L ${sx + 18} ${sy + 36}`} fill="none" stroke={INK} strokeWidth={D.aw + 16} strokeLinecap="round" />
+                <path d={`M ${sx} ${sy} L ${sx + 18} ${sy + 36}`} fill="none" stroke={L.top} strokeWidth={D.aw + 4} strokeLinecap="round" />
+                <g transform={`translate(${hx + 4} ${hy2 - 26}) rotate(14)`}>
+                  <rect x={-15} y={-34} width={30} height={64} rx={8} fill="#5B2C91" stroke={INK} strokeWidth={4} />
+                  <rect x={-10} y={-27} width={20} height={44} rx={3} fill="#C9B6F2" />
+                </g>
+                <circle cx={hx} cy={hy2} r={D.aw * 0.62} fill={L.skin} {...ln} />
+              </g>
+            );
+          })()}
       </g>
     </g>
   );
@@ -338,4 +404,11 @@ export const Maleta: React.FC<{color?: string}> = ({color = '#CBA54D'}) => (
     <circle cx={18} cy={156} r={9} fill={INK} />
     <circle cx={78} cy={156} r={9} fill={INK} />
   </g>
+);
+
+/* Claudia's face in a round frame, for chats (replaces the house doodle). */
+export const ClaudiaCara: React.FC<{size?: number}> = ({size = 64}) => (
+  <svg width={size} height={size} viewBox="-88 -498 176 176" style={{flex: 'none', borderRadius: '50%', background: '#C9B6F2', border: `4px solid ${INK}`, boxSizing: 'border-box'}}>
+    <Persona quien="claudia" x={0} y={0} seed={5} />
+  </svg>
 );

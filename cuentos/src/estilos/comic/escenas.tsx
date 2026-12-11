@@ -2,8 +2,8 @@
    (y 420) and the caption box (y 1360). Page coordinates are 1080 x 1920. */
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Celular, INK, Maleta, Perro, Persona, ln} from './personajes';
-import {Avatar, Corazon, Estrella, F, Globo, K, Nube, Panel, Rayos, Sfx, clamp, pop, puntos, tramo} from './kit';
+import {Celular, ClaudiaCara, INK, Maleta, Perro, Persona, ln} from './personajes';
+import {Corazon, Estrella, F, Globo, K, Nube, Panel, Rayos, Sfx, clamp, pop, puntos, tramo} from './kit';
 
 /* ---------- PORTADA ---------- */
 const Portada: React.FC = () => {
@@ -286,7 +286,7 @@ const Contacto: React.FC = () => {
             }}
           >
             <div style={{background: K.morado, padding: '28px 20px 16px', display: 'flex', alignItems: 'center', gap: 14, borderBottom: `4px solid ${INK}`}}>
-              <Avatar size={58} />
+              <ClaudiaCara size={62} />
               <div style={{fontFamily: F.titulo, fontWeight: 900, fontSize: 34, color: 'white'}}>77Rentals</div>
             </div>
             <div style={{display: 'flex', flexDirection: 'column', gap: 18, padding: 18}}>
@@ -315,6 +315,26 @@ const Contacto: React.FC = () => {
         }
       />
       <Sfx x={250} y={560} texto="¡PING!" size={104} delay={18} rot={-10} />
+      <div
+        style={{
+          position: 'absolute',
+          left: 790 - 155,
+          top: 1185 - 155,
+          width: 310,
+          height: 310,
+          borderRadius: '50%',
+          border: `9px solid ${INK}`,
+          boxShadow: `10px 10px 0 ${K.sombra}`,
+          overflow: 'hidden',
+          background: K.rosa,
+          transform: `scale(${pop(f, 80, 8)})`,
+        }}
+      >
+        <Rayos a={K.rosa} b="#F9B8D3" />
+        <svg width={292} height={292} viewBox="-150 -540 300 300" style={{position: 'absolute', inset: 0}}>
+          <Persona quien="claudia" x={0} y={0} telefono habla={f > 84} mirada={-1} seed={5} />
+        </svg>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -569,16 +589,26 @@ const Llegada: React.FC = () => {
       </Panel>
       <Sfx x={790} y={470} texto="¡RIIING!" size={92} delay={14} rot={8} />
       <Panel x={50} y={870} w={980} h={460} bg={K.lavanda} dots="rgba(91,44,145,0.12)" delay={18} rot={0.5}>
-        <Perro x={100} y={470} s={0.9} seed={1} />
-        <Persona quien="mama" x={330} y={640} brazoD={tramo(f, 22, 34, 10, 60)} mano={<Celular s={1.2} />} mirada={1} seed={2} />
+        {/* the phone line between them */}
+        <path
+          d="M 330 215 l 40 -30 l 30 40 l 40 -40 l 30 40 l 40 -40 l 30 40 l 40 -40 l 30 40 l 40 -30"
+          fill="none"
+          stroke={K.oro}
+          strokeWidth={10}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray={1}
+          strokeDashoffset={1 - tramo(f, 24, 40)}
+        />
+        <Perro x={420} y={452} s={0.62} seed={1} />
+        <Persona quien="mama" x={200} y={610} telefono habla={f > 66 && f < 90} mirada={1} seed={2} />
+        <Persona quien="claudia" x={780} y={610} telefono habla={f > 36 && f < 66} mirada={-1} seed={5} />
       </Panel>
-      <Globo x={500} y={900} w={500} delay={34} cola="izq" colaX={40} size={36}>
-        <div style={{display: 'flex', gap: 14, alignItems: 'center'}}>
-          <Avatar size={64} />
-          <span>¡Hola! Mañana es tu llegada. Coordinemos los detalles.</span>
-        </div>
+      <Globo x={360} y={884} w={420} delay={36} cola="der" colaX={10} size={31}>
+        ¡Hola! Soy Claudia. Mañana es tu llegada, coordinemos los detalles.
       </Globo>
-      <Globo x={540} y={1150} w={340} delay={62} cola="izq" colaX={20} bg={K.oroClaro} size={40}>
+      <Globo x={68} y={884} w={250} delay={66} cola="izq" colaX={110} bg={K.oroClaro} size={38} center>
         ¡Perfecto!
       </Globo>
     </AbsoluteFill>
@@ -705,7 +735,7 @@ const Disfruta: React.FC = () => {
       <Panel x={50} y={1070} w={980} h={260} bg={K.violeta} dots="rgba(255,255,255,0.1)" delay={14} rot={-0.8} />
       <Globo x={90} y={1100} w={600} delay={26} cola="no" size={36}>
         <div style={{display: 'flex', gap: 14, alignItems: 'center'}}>
-          <Avatar size={64} />
+          <ClaudiaCara size={70} />
           <span>¿Necesitas algo? ¡Aquí estamos!</span>
         </div>
       </Globo>
