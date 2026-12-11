@@ -37,7 +37,7 @@ Claudia sale como ella misma: `Persona quien="claudia"` (pelo rubio crespo, ropa
 - El cierre muestra "Encuéntranos en" con los 6 logos de `brand/platforms/` (copiados en `public/img/plataformas/`) en un recuadro blanco, igual que la historia de Beneficios. Claudia lo prefiere así.
 
 ## Cómo le muestras el video a Claudia
-No puede abrir GitHub. Publica una página (artifact) con el video y dale el enlace de claude.ai. La del video "cómo reservar" es https://claude.ai/artifact/NJGGLyKatTyTeKNRy1vT1m (slug ac78f68b-9777-4572-b2f9-c8ce5018899c): al republicar, no uses #t= en el video (se come el inicio), usa poster; cambia el nombre del archivo del video (video-v8.mp4...) para que el celular no muestre la versión vieja.
+No puede abrir GitHub. Publica una página (artifact) con el video y dale el enlace de claude.ai. La del video "cómo reservar" es https://claude.ai/artifact/NJGGLyKatTyTeKNRy1vT1m (slug ac78f68b-9777-4572-b2f9-c8ce5018899c): al republicar, no uses #t= en el video (se come el inicio), usa poster; cambia el nombre del archivo del video (video-v9.mp4...) para que el celular no muestre la versión vieja.
 
 ## Música
 `public/music.mp3` suena unos 54 s (luego silencio). En el cómic se repite sola con un cruce de 4 s (`Musica` en `Comic.tsx`), así cubre todo el video. La clave de ElevenLabs no tiene permiso para ver los créditos: antes de crear música nueva con ElevenLabs, pregúntale a Claudia y espera su sí.
