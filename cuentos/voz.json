@@ -5,6 +5,10 @@
   },
   "modelo": "eleven_v4",
   "ajustes": {
-    "speed": 1.08
+    "stability": 0.38,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.0
   }
 }
