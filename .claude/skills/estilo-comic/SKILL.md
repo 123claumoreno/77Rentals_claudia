@@ -28,3 +28,10 @@ npx remotion still src/index.ts Comic-<id> out/prueba.png --frame=60 --scale=0.5
 npx remotion render src/index.ts Comic-<id> out/<id>.mp4 --browser-executable=$B
 ```
 Mira tú los cuadros antes de mostrárselos. Voz: skill `voz-cuentacuentos` (la marca no se dice en voz alta).
+
+## Ropa y plataformas
+- `ropa="destino"` en `Persona` les pone ropa de vacaciones y sombreros (se usa desde el paso 9, ya en el destino).
+- El cierre muestra los logos de `public/img/plataformas/` (copiados tal cual de `brand/platforms/`). Expedia no está en la carpeta de la marca: pídeselo a Claudia antes de agregarlo.
+
+## Cómo le muestras el video a Claudia
+No puede abrir GitHub. Publica una página (artifact) con el video y dale el enlace de claude.ai. La del video "cómo reservar" es https://claude.ai/artifact/NJGGLyKatTyTeKNRy1vT1m (slug ac78f68b-9777-4572-b2f9-c8ce5018899c): al republicar, cambia el nombre del archivo del video (video-v3.mp4...) para que el celular no muestre la versión vieja.

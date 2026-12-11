@@ -691,9 +691,9 @@ const Disfruta: React.FC = () => {
           <path d="M -150 -230 Q -20 -360 110 -270 Z" fill={K.morado} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
           <path d="M -105 -260 Q -60 -330 -20 -305 L -20 -250 Z M 0 -306 Q 50 -320 70 -285 L -20 -250 Z" fill="white" opacity={0.9} />
         </g>
-        <Persona quien="papa" x={300} y={760} s={0.9} gafas brazoD={120 + Math.sin(f / 6) * 20} seed={1} />
-        <Persona quien="mama" x={460} y={760} s={0.9} gafas brazoI={20} brazoD={15} seed={2} />
-        <Persona quien="nina" x={600} y={640} s={0.95} brazoI={140} brazoD={140} boca="abierta" seed={3} />
+        <Persona ropa="destino" quien="papa" x={300} y={760} s={0.9} gafas brazoD={120 + Math.sin(f / 6) * 20} seed={1} />
+        <Persona ropa="destino" quien="mama" x={460} y={760} s={0.9} gafas brazoI={20} brazoD={15} seed={2} />
+        <Persona ropa="destino" quien="nina" x={600} y={640} s={0.95} brazoI={140} brazoD={140} boca="abierta" seed={3} />
         <Perro x={780} y={600} s={0.75} cara={-1} salto={Math.abs(Math.sin(ballT * Math.PI)) * 50} seed={1} />
         <g transform={`translate(${bx} ${by}) rotate(${f * 8})`}>
           <circle r={34} fill="white" {...ln} />
@@ -730,9 +730,9 @@ const Ayuda: React.FC = () => {
     <AbsoluteFill>
       <Panel x={50} y={420} w={980} h={910} bg={K.morado} rayos={['#5B2C91', '#6B3FA0']} rayosC={['50%', '80%']} delay={0}>
         <circle cx={490} cy={830} r={330} fill={K.oro} stroke={INK} strokeWidth={8} />
-        <Persona quien="papa" x={220} y={1000} brazoI={wave(0)} seed={1} boca="abierta" />
-        <Persona quien="mama" x={420} y={1000} brazoI={wave(1)} brazoD={20} seed={2} boca="abierta" />
-        <Persona quien="nina" x={600} y={960} brazoI={wave(2)} brazoD={wave(3)} seed={3} boca="abierta" salto={Math.abs(Math.sin(f / 6)) * 18} />
+        <Persona ropa="destino" quien="papa" x={220} y={1000} brazoI={wave(0)} seed={1} boca="abierta" />
+        <Persona ropa="destino" quien="mama" x={420} y={1000} brazoI={wave(1)} brazoD={20} seed={2} boca="abierta" />
+        <Persona ropa="destino" quien="nina" x={600} y={960} brazoI={wave(2)} brazoD={wave(3)} seed={3} boca="abierta" salto={Math.abs(Math.sin(f / 6)) * 18} />
         <Perro x={800} y={900} s={0.85} cara={-1} salto={Math.abs(Math.sin(f / 7)) * 24} seed={2} />
       </Panel>
       <Globo x={100} y={450} w={880} delay={8} cola="izq" colaX={330} size={54} center>
@@ -773,9 +773,9 @@ const Cierre: React.FC = () => {
       <div style={{position: 'absolute', inset: 0, ...puntos('rgba(255,255,255,0.05)', 30)}} />
       <Img
         src={staticFile('img/logo.jpeg')}
-        style={{position: 'absolute', left: 540 - 250, top: 170, width: 500, height: 359, borderRadius: 36, transform: `scale(${l})`}}
+        style={{position: 'absolute', left: 540 - 210, top: 150, width: 420, height: 302, borderRadius: 32, transform: `scale(${l})`}}
       />
-      <div style={{position: 'absolute', top: 560, width: '100%', textAlign: 'center', transform: `translateY(${(1 - a) * 60}px)`, opacity: a}}>
+      <div style={{position: 'absolute', top: 470, width: '100%', textAlign: 'center', transform: `translateY(${(1 - a) * 60}px)`, opacity: a}}>
         <div style={{fontFamily: F.globo, fontWeight: 700, fontSize: 40, color: '#E0C585'}}>Tu anfitriona</div>
         <div style={{fontFamily: F.titulo, fontWeight: 900, fontSize: 84, color: 'white', textShadow: `6px 6px 0 ${INK}`}}>Claudia Moreno</div>
       </div>
@@ -783,7 +783,7 @@ const Cierre: React.FC = () => {
         style={{
           position: 'absolute',
           left: 540,
-          top: 790,
+          top: 690,
           transform: `translate(-50%,-50%) scale(${b}) rotate(-2deg)`,
           background: K.oroClaro,
           border: `7px solid ${INK}`,
@@ -799,7 +799,7 @@ const Cierre: React.FC = () => {
       >
         WhatsApp +57 304 673 6241
       </div>
-      <div style={{position: 'absolute', top: 870, width: '100%', textAlign: 'center', fontFamily: F.titulo, fontWeight: 700, fontSize: 52, color: 'white', opacity: b}}>
+      <div style={{position: 'absolute', top: 760, width: '100%', textAlign: 'center', fontFamily: F.titulo, fontWeight: 700, fontSize: 52, color: 'white', opacity: b}}>
         77rentals.com
       </div>
       <div
@@ -807,7 +807,7 @@ const Cierre: React.FC = () => {
           position: 'absolute',
           left: 80,
           width: 920,
-          top: 990,
+          top: 860,
           background: '#F1EEF6',
           border: `8px solid ${INK}`,
           borderRadius: 14,
@@ -822,9 +822,38 @@ const Cierre: React.FC = () => {
           Contamos con más de 11 años de experiencia en hospitalidad y rentas cortas a nivel nacional.
         </div>
       </div>
+      <div style={{position: 'absolute', top: 1140, width: '100%', textAlign: 'center', fontFamily: F.globo, fontWeight: 700, fontSize: 38, color: '#E0C585', opacity: pop(f, 44, 12)}}>
+        También nos encuentras en
+      </div>
+      <div style={{position: 'absolute', top: 1196, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22}}>
+        {['airbnb', 'booking', 'despegar'].map((n, i) => {
+          const q = pop(f, 48 + i * 6, 9);
+          return (
+            <div
+              key={n}
+              style={{
+                width: 290,
+                height: 104,
+                background: 'white',
+                border: `6px solid ${INK}`,
+                borderRadius: 18,
+                boxShadow: `7px 7px 0 ${K.sombra}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '14px 22px',
+                boxSizing: 'border-box',
+                transform: `scale(${q}) rotate(${(i - 1) * 2}deg)`,
+              }}
+            >
+              <Img src={staticFile(`img/plataformas/${n}.svg`)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+            </div>
+          );
+        })}
+      </div>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
         <g transform={`translate(0 ${(1 - pop(f, 40, 10)) * 300})`}>
-          <Perro x={900} y={1372} s={0.55} cara={-1} seed={4} />
+          <Perro x={930} y={866} s={0.5} cara={-1} seed={4} />
         </g>
       </svg>
     </AbsoluteFill>
@@ -844,5 +873,5 @@ export const ESCENAS_COMIC: Record<string, {comp: React.FC; min: number; sinCabe
   granDia: {comp: GranDia, min: 150},
   disfruta: {comp: Disfruta, min: 130},
   ayuda: {comp: Ayuda, min: 130},
-  cierre: {comp: Cierre, min: 180, sinCabecera: true},
+  cierre: {comp: Cierre, min: 210, sinCabecera: true},
 };
