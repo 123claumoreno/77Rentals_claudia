@@ -29,3 +29,8 @@ working there, read `cuentos/CLAUDE.md`, then use the skills in
 `.claude/skills/` (`estilo-cuento`, `voz-cuentacuentos`, `mi-estilo`).
 Never ask for, print or commit the ElevenLabs key: this repo is public, and
 the key reaches ElevenLabs through the cloud environment's network secret.
+
+## Videos estilo cómic
+
+`cuentos/src/estilos/comic/` is the "Estilo Cómic" (purple comic pages with
+movement, a family of 3 and their dog). Use the `estilo-comic` skill.

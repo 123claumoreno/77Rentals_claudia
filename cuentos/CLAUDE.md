@@ -23,3 +23,4 @@ In her repo this kit is the `cuentos/` folder. Run every command from inside `cu
 - **Choosing a voice:** `node scripts/voz.mjs buscar ...` prints a list with "escuchar" links to free samples. Paste that list to her as-is so she can tap and listen.
 - After she approves something, commit with a short clear message. Don't merge or delete branches unless she asks.
 - **Her brand folder:** the repo root has `brand/BRAND.md` (logo `brand/logos/logo77.jpeg`, palette, fonts). The Estilo Cuento keeps its own watercolour palette, but a new style of her own (`mi-estilo`) should follow `brand/BRAND.md`.
+- Estilo Cómic (de Claudia): skill **`estilo-comic`**, carpeta `src/estilos/comic/`. Renderiza con `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.

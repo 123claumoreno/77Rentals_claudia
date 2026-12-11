@@ -9,8 +9,9 @@ export type Historia = {
   /** the family / guests (Estilo Cuento). Scenes read this: kids, dog, toddler, closing title, check-in line */
   reparto?: Cast;
   /** escena = a scene id from the style's library. texto = what shows on screen.
+      titulo = optional heading shown on top of the page (Estilo Cómic).
       dicho = optional: how the narrator should say it, when it differs (numbers in words, no brand). */
-  escenas: {escena: string; texto: string; dicho?: string}[];
+  escenas: {escena: string; texto: string; dicho?: string; titulo?: string}[];
   /** soft background music (public/music.mp3). Default: on */
   musica?: boolean;
   /** sea / splash / night sounds in their scenes. Default: on */
