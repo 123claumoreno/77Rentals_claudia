@@ -58,7 +58,7 @@ const Portada: React.FC = () => {
         <g transform={`translate(860 640) rotate(${12 + Math.sin(f / 8) * 4}) scale(${b})`}>
           <Estrella r={130} r2={100} puntas={14} fill="#FF5E8E" stroke={8} />
         </g>
-        <Persona quien="papa" x={330} y={1330} s={1.05} brazoD={wave(0)} seed={1} />
+        <Persona quien="papa" x={330} y={1330} s={1.05} brazoI={wave(0)} seed={1} />
         <Persona quien="mama" x={560} y={1330} s={1.05} brazoI={15} brazoD={wave(2)} seed={2} />
         <Persona quien="nina" x={760} y={1330} s={1.05} brazoI={150} brazoD={150} boca="abierta" salto={Math.abs(Math.sin(f / 6)) * 40} seed={3} />
         <Perro x={150} y={1330} s={0.95} salto={Math.abs(Math.sin(f / 7)) * 30} seed={1} />
@@ -325,7 +325,7 @@ const Tarjeta: React.FC<{ciudad: string; arte: React.ReactNode; fondo: string}> 
     <rect x={-135} y={0} width={270} height={380} rx={22} fill="white" {...ln} />
     <rect x={-117} y={18} width={234} height={230} rx={12} fill={fondo} stroke={INK} strokeWidth={4} />
     {arte}
-    <text x={0} y={310} textAnchor="middle" fontFamily={F.titulo} fontWeight={900} fontSize={ciudad.length > 7 ? 31 : 40} fill={K.morado}>
+    <text x={0} y={310} textAnchor="middle" fontFamily={F.titulo} fontWeight={900} fontSize={ciudad.length > 7 ? 27 : 38} fill={K.morado}>
       {ciudad}
     </text>
     <rect x={-60} y={330} width={120} height={14} rx={7} fill={K.lavanda} />
@@ -596,8 +596,8 @@ const GranDia: React.FC = () => {
   return (
     <AbsoluteFill>
       <Panel x={50} y={420} w={980} h={910} bg={`linear-gradient(${K.morado} 0%, #B57EDC 55%, #FFB38A 100%)`} delay={0}>
-        <circle cx={160} cy={170} r={70} fill="#FFD966" stroke={INK} strokeWidth={6} />
-        <Nube x={380} y={110 + Math.sin(f / 15) * 6} s={0.8} />
+        <circle cx={440} cy={110} r={64} fill="#FFD966" stroke={INK} strokeWidth={6} />
+        <Nube x={180} y={90 + Math.sin(f / 15) * 6} s={0.8} />
         {/* building */}
         <g>
           <rect x={560} y={130} width={390} height={760} fill={K.violeta} {...ln} strokeWidth={8} />
@@ -635,17 +635,17 @@ const GranDia: React.FC = () => {
         <Perro x={490 + wx} y={890} s={0.62} camina={walking} seed={2} />
         {/* step-by-step guide badges */}
         {[0, 1, 2].map((i) => (
-          <g key={i} transform={`translate(${130 + i * 120} ${330 + (i % 2) * 20}) scale(${pop(f, 20 + i * 10, 7)})`}>
+          <g key={i} transform={`translate(${110 + i * 120} ${250 + (i % 2) * 20}) scale(${pop(f, 20 + i * 10, 7)})`}>
             <circle r={44} fill="white" {...ln} />
             <text y={20} textAnchor="middle" fontFamily={F.sfx} fontSize={60} fill={K.morado}>
               {i + 1}
             </text>
           </g>
         ))}
-        <path d="M 180 345 L 200 345 M 300 360 L 320 360" stroke="white" strokeWidth={8} strokeLinecap="round" opacity={f > 40 ? 1 : 0} />
+        <path d="M 160 265 L 180 265 M 280 280 L 300 280" stroke="white" strokeWidth={8} strokeLinecap="round" opacity={f > 40 ? 1 : 0} />
       </Panel>
       <Sfx x={830} y={1250} texto="¡BIP BIP!" size={80} delay={60} rot={-8} color="white" />
-      <Sfx x={340} y={980} texto="¡BIENVENIDOS!" size={88} delay={90} rot={-6} />
+      <Sfx x={320} y={850} texto="¡BIENVENIDOS!" size={84} delay={90} rot={-6} />
     </AbsoluteFill>
   );
 };
