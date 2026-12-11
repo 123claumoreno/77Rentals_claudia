@@ -1,0 +1,888 @@
+[
+ {
+  "texto": "¡Reservar tu próximo hospedaje es muy fácil y seguro! Sigue estos 10 pasos.",
+  "dicho": "¡Reservar tu próximo hospedaje es muy fácil y seguro! Sigue estos diez pasos.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 5.436,
+  "palabras": [
+   {
+    "w": "¡Reservar",
+    "s": 0,
+    "e": 0.48
+   },
+   {
+    "w": "tu",
+    "s": 0.56,
+    "e": 0.64
+   },
+   {
+    "w": "próximo",
+    "s": 0.68,
+    "e": 1.04
+   },
+   {
+    "w": "hospedaje",
+    "s": 1.093,
+    "e": 1.6
+   },
+   {
+    "w": "es",
+    "s": 1.68,
+    "e": 1.92
+   },
+   {
+    "w": "muy",
+    "s": 2,
+    "e": 2.24
+   },
+   {
+    "w": "fácil",
+    "s": 2.32,
+    "e": 2.64
+   },
+   {
+    "w": "y",
+    "s": 2.68,
+    "e": 2.72
+   },
+   {
+    "w": "seguro!",
+    "s": 2.84,
+    "e": 3.4
+   },
+   {
+    "w": "Sigue",
+    "s": 3.6,
+    "e": 3.92
+   },
+   {
+    "w": "estos",
+    "s": 4,
+    "e": 4.4
+   },
+   {
+    "w": "diez",
+    "s": 4.48,
+    "e": 4.64
+   },
+   {
+    "w": "pasos.",
+    "s": 4.72,
+    "e": 5.36
+   }
+  ]
+ },
+ {
+  "texto": "¿Ya tienes pensadas las fechas de tus próximas vacaciones? ¡Ese es el primer paso!",
+  "dicho": "¿Ya tienes pensadas las fechas de tus próximas vacaciones? ¡Ese es el primer paso!",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 5.358,
+  "palabras": [
+   {
+    "w": "¿Ya",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "tienes",
+    "s": 0.24,
+    "e": 0.48
+   },
+   {
+    "w": "pensadas",
+    "s": 0.56,
+    "e": 1.04
+   },
+   {
+    "w": "las",
+    "s": 1.12,
+    "e": 1.2
+   },
+   {
+    "w": "fechas",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "w": "de",
+    "s": 1.64,
+    "e": 1.68
+   },
+   {
+    "w": "tus",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "w": "próximas",
+    "s": 1.96,
+    "e": 2.4
+   },
+   {
+    "w": "vacaciones?",
+    "s": 2.48,
+    "e": 3.52
+   },
+   {
+    "w": "¡Ese",
+    "s": 3.6,
+    "e": 3.84
+   },
+   {
+    "w": "es",
+    "s": 3.92,
+    "e": 4
+   },
+   {
+    "w": "el",
+    "s": 4.08,
+    "e": 4.24
+   },
+   {
+    "w": "primer",
+    "s": 4.44,
+    "e": 4.64
+   },
+   {
+    "w": "paso!",
+    "s": 4.72,
+    "e": 5.28
+   }
+  ]
+ },
+ {
+  "texto": "Compara tarifas en Google Flights o Skyscanner y realiza tu compra directamente con la aerolínea.",
+  "dicho": "Compara tarifas en Google Flights o Skyscanner y realiza tu compra directamente con la aerolínea.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 6.16,
+  "palabras": [
+   {
+    "w": "Compara",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "tarifas",
+    "s": 0.48,
+    "e": 0.88
+   },
+   {
+    "w": "en",
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "w": "Google",
+    "s": 1.2,
+    "e": 1.36
+   },
+   {
+    "w": "Flights",
+    "s": 1.44,
+    "e": 1.84
+   },
+   {
+    "w": "o",
+    "s": 1.88,
+    "e": 1.92
+   },
+   {
+    "w": "Skyscanner",
+    "s": 2.08,
+    "e": 2.88
+   },
+   {
+    "w": "y",
+    "s": 2.96,
+    "e": 3
+   },
+   {
+    "w": "realiza",
+    "s": 3.04,
+    "e": 3.44
+   },
+   {
+    "w": "tu",
+    "s": 3.52,
+    "e": 3.6
+   },
+   {
+    "w": "compra",
+    "s": 3.72,
+    "e": 4
+   },
+   {
+    "w": "directamente",
+    "s": 4.08,
+    "e": 4.88
+   },
+   {
+    "w": "con",
+    "s": 4.96,
+    "e": 5.04
+   },
+   {
+    "w": "la",
+    "s": 5.08,
+    "e": 5.12
+   },
+   {
+    "w": "aerolínea.",
+    "s": 5.173,
+    "e": 6.16
+   }
+  ]
+ },
+ {
+  "texto": "Escríbenos y cuéntanos tus fechas de viaje, destino y número de huéspedes.",
+  "dicho": "Escríbenos y cuéntanos tus fechas de viaje, destino y número de huéspedes.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 5.12,
+  "palabras": [
+   {
+    "w": "Escríbenos",
+    "s": 0,
+    "e": 0.72
+   },
+   {
+    "w": "y",
+    "s": 0.8,
+    "e": 0.88
+   },
+   {
+    "w": "cuéntanos",
+    "s": 0.92,
+    "e": 1.36
+   },
+   {
+    "w": "tus",
+    "s": 1.4,
+    "e": 1.52
+   },
+   {
+    "w": "fechas",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "w": "de",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "w": "viaje,",
+    "s": 2.16,
+    "e": 2.747
+   },
+   {
+    "w": "destino",
+    "s": 2.853,
+    "e": 3.36
+   },
+   {
+    "w": "y",
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "w": "número",
+    "s": 3.56,
+    "e": 3.84
+   },
+   {
+    "w": "de",
+    "s": 3.92,
+    "e": 4
+   },
+   {
+    "w": "huéspedes.",
+    "s": 4.04,
+    "e": 5.12
+   }
+  ]
+ },
+ {
+  "texto": "Te compartiremos disponibilidad, alternativas y tarifas para que elijas el hospedaje ideal.",
+  "dicho": "Te compartiremos disponibilidad, alternativas y tarifas para que elijas el hospedaje ideal.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 6.298,
+  "palabras": [
+   {
+    "w": "Te",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "compartiremos",
+    "s": 0.2,
+    "e": 0.8
+   },
+   {
+    "w": "disponibilidad,",
+    "s": 0.88,
+    "e": 2
+   },
+   {
+    "w": "alternativas",
+    "s": 2.2,
+    "e": 2.96
+   },
+   {
+    "w": "y",
+    "s": 3,
+    "e": 3.04
+   },
+   {
+    "w": "tarifas",
+    "s": 3.12,
+    "e": 3.68
+   },
+   {
+    "w": "para",
+    "s": 3.8,
+    "e": 3.92
+   },
+   {
+    "w": "que",
+    "s": 3.96,
+    "e": 4
+   },
+   {
+    "w": "elijas",
+    "s": 4.08,
+    "e": 4.48
+   },
+   {
+    "w": "el",
+    "s": 4.56,
+    "e": 4.64
+   },
+   {
+    "w": "hospedaje",
+    "s": 4.693,
+    "e": 5.2
+   },
+   {
+    "w": "ideal.",
+    "s": 5.44,
+    "e": 6.24
+   }
+  ]
+ },
+ {
+  "texto": "Una vez elijas tu alojamiento, puedes separar con el 20% del valor total de la reserva.",
+  "dicho": "Una vez elijas tu alojamiento, puedes separar con el veinte por ciento del valor total de la reserva.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 6.063,
+  "palabras": [
+   {
+    "w": "Una",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "vez",
+    "s": 0.24,
+    "e": 0.4
+   },
+   {
+    "w": "elijas",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "w": "tu",
+    "s": 0.84,
+    "e": 0.88
+   },
+   {
+    "w": "alojamiento,",
+    "s": 0.96,
+    "e": 1.76
+   },
+   {
+    "w": "puedes",
+    "s": 1.8,
+    "e": 2.08
+   },
+   {
+    "w": "separar",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "w": "con",
+    "s": 2.64,
+    "e": 2.72
+   },
+   {
+    "w": "el",
+    "s": 2.8,
+    "e": 2.88
+   },
+   {
+    "w": "veinte",
+    "s": 2.96,
+    "e": 3.2
+   },
+   {
+    "w": "por",
+    "s": 3.28,
+    "e": 3.44
+   },
+   {
+    "w": "ciento",
+    "s": 3.52,
+    "e": 3.84
+   },
+   {
+    "w": "del",
+    "s": 3.92,
+    "e": 4
+   },
+   {
+    "w": "valor",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "w": "total",
+    "s": 4.4,
+    "e": 4.72
+   },
+   {
+    "w": "de",
+    "s": 4.76,
+    "e": 4.8
+   },
+   {
+    "w": "la",
+    "s": 4.88,
+    "e": 4.92
+   },
+   {
+    "w": "reserva.",
+    "s": 4.96,
+    "e": 6
+   }
+  ]
+ },
+ {
+  "texto": "Te enviaremos al correo electrónico toda la información y los detalles de tu reserva.",
+  "dicho": "Te enviaremos al correo electrónico toda la información y los detalles de tu reserva.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 5.28,
+  "palabras": [
+   {
+    "w": "Te",
+    "s": 0,
+    "e": 0.04
+   },
+   {
+    "w": "enviaremos",
+    "s": 0.08,
+    "e": 0.64
+   },
+   {
+    "w": "al",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "w": "correo",
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "w": "electrónico",
+    "s": 1.28,
+    "e": 1.92
+   },
+   {
+    "w": "toda",
+    "s": 2,
+    "e": 2.24
+   },
+   {
+    "w": "la",
+    "s": 2.28,
+    "e": 2.32
+   },
+   {
+    "w": "información",
+    "s": 2.52,
+    "e": 3.12
+   },
+   {
+    "w": "y",
+    "s": 3.16,
+    "e": 3.2
+   },
+   {
+    "w": "los",
+    "s": 3.28,
+    "e": 3.36
+   },
+   {
+    "w": "detalles",
+    "s": 3.48,
+    "e": 3.84
+   },
+   {
+    "w": "de",
+    "s": 3.92,
+    "e": 4
+   },
+   {
+    "w": "tu",
+    "s": 4.04,
+    "e": 4.08
+   },
+   {
+    "w": "reserva.",
+    "s": 4.16,
+    "e": 5.28
+   }
+  ]
+ },
+ {
+  "texto": "Un día antes de tu check-in nos comunicaremos contigo para coordinar todos los detalles.",
+  "dicho": "Un día antes de tu check-in nos comunicaremos contigo para coordinar todos los detalles.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 5.92,
+  "palabras": [
+   {
+    "w": "Un",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "día",
+    "s": 0.28,
+    "e": 0.4
+   },
+   {
+    "w": "antes",
+    "s": 0.48,
+    "e": 0.72
+   },
+   {
+    "w": "de",
+    "s": 0.76,
+    "e": 0.8
+   },
+   {
+    "w": "tu",
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "w": "check-in",
+    "s": 1.04,
+    "e": 1.6
+   },
+   {
+    "w": "nos",
+    "s": 1.68,
+    "e": 1.84
+   },
+   {
+    "w": "comunicaremos",
+    "s": 1.92,
+    "e": 2.56
+   },
+   {
+    "w": "contigo",
+    "s": 2.72,
+    "e": 3.12
+   },
+   {
+    "w": "para",
+    "s": 3.24,
+    "e": 3.36
+   },
+   {
+    "w": "coordinar",
+    "s": 3.4,
+    "e": 4.08
+   },
+   {
+    "w": "todos",
+    "s": 4.24,
+    "e": 4.4
+   },
+   {
+    "w": "los",
+    "s": 4.48,
+    "e": 4.56
+   },
+   {
+    "w": "detalles.",
+    "s": 4.68,
+    "e": 5.92
+   }
+  ]
+ },
+ {
+  "texto": "Al llegar al edificio, realizarás tu self check-in. ¡Te guiaremos paso a paso! Es muy fácil.",
+  "dicho": "Al llegar al edificio, realizarás tu self check-in. ¡Te guiaremos paso a paso! Es muy fácil.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 6.8,
+  "palabras": [
+   {
+    "w": "Al",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "llegar",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "w": "al",
+    "s": 0.44,
+    "e": 0.48
+   },
+   {
+    "w": "edificio,",
+    "s": 0.56,
+    "e": 1.28
+   },
+   {
+    "w": "realizarás",
+    "s": 1.36,
+    "e": 1.92
+   },
+   {
+    "w": "tu",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "w": "self",
+    "s": 2.24,
+    "e": 2.48
+   },
+   {
+    "w": "check-in.",
+    "s": 2.56,
+    "e": 3.387
+   },
+   {
+    "w": "¡Te",
+    "s": 3.413,
+    "e": 3.52
+   },
+   {
+    "w": "guiaremos",
+    "s": 3.6,
+    "e": 4.16
+   },
+   {
+    "w": "paso",
+    "s": 4.24,
+    "e": 4.48
+   },
+   {
+    "w": "a",
+    "s": 4.56,
+    "e": 4.64
+   },
+   {
+    "w": "paso!",
+    "s": 4.68,
+    "e": 5.32
+   },
+   {
+    "w": "Es",
+    "s": 5.36,
+    "e": 5.6
+   },
+   {
+    "w": "muy",
+    "s": 5.64,
+    "e": 5.84
+   },
+   {
+    "w": "fácil.",
+    "s": 5.92,
+    "e": 6.8
+   }
+  ]
+ },
+ {
+  "texto": "Durante todo tu hospedaje estaremos atentos para acompañarte y ayudarte con cualquier necesidad.",
+  "dicho": "Durante todo tu hospedaje estaremos atentos para acompañarte y ayudarte con cualquier necesidad.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 6.559,
+  "palabras": [
+   {
+    "w": "Durante",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "todo",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "w": "tu",
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "w": "hospedaje",
+    "s": 1.013,
+    "e": 1.6
+   },
+   {
+    "w": "estaremos",
+    "s": 1.68,
+    "e": 2.16
+   },
+   {
+    "w": "atentos",
+    "s": 2.24,
+    "e": 2.8
+   },
+   {
+    "w": "para",
+    "s": 2.88,
+    "e": 2.96
+   },
+   {
+    "w": "acompañarte",
+    "s": 3.04,
+    "e": 3.84
+   },
+   {
+    "w": "y",
+    "s": 3.92,
+    "e": 3.96
+   },
+   {
+    "w": "ayudarte",
+    "s": 4,
+    "e": 4.48
+   },
+   {
+    "w": "con",
+    "s": 4.56,
+    "e": 4.8
+   },
+   {
+    "w": "cualquier",
+    "s": 4.907,
+    "e": 5.28
+   },
+   {
+    "w": "necesidad.",
+    "s": 5.36,
+    "e": 6.48
+   }
+  ]
+ },
+ {
+  "texto": "¿Tienes dudas o quieres realizar una reserva? ¡Contáctanos!",
+  "dicho": "¿Tienes dudas o quieres realizar una reserva? ¡Contáctanos!",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 4.078,
+  "palabras": [
+   {
+    "w": "¿Tienes",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "dudas",
+    "s": 0.4,
+    "e": 0.8
+   },
+   {
+    "w": "o",
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "w": "quieres",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "w": "realizar",
+    "s": 1.52,
+    "e": 1.92
+   },
+   {
+    "w": "una",
+    "s": 2,
+    "e": 2.08
+   },
+   {
+    "w": "reserva?",
+    "s": 2.16,
+    "e": 2.8
+   },
+   {
+    "w": "¡Contáctanos!",
+    "s": 2.96,
+    "e": 4
+   }
+  ]
+ },
+ {
+  "texto": "Tu tranquilidad comienza desde el momento en que reservas.",
+  "dicho": "Tu tranquilidad comienza desde el momento en que reservas.",
+  "vozId": "ns0NIIHj91pPryigxWWq",
+  "dur": 3.6,
+  "palabras": [
+   {
+    "w": "Tu",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "tranquilidad",
+    "s": 0.16,
+    "e": 0.88
+   },
+   {
+    "w": "comienza",
+    "s": 1,
+    "e": 1.52
+   },
+   {
+    "w": "desde",
+    "s": 1.64,
+    "e": 1.8
+   },
+   {
+    "w": "el",
+    "s": 1.84,
+    "e": 1.92
+   },
+   {
+    "w": "momento",
+    "s": 2.16,
+    "e": 2.427
+   },
+   {
+    "w": "en",
+    "s": 2.453,
+    "e": 2.48
+   },
+   {
+    "w": "que",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "w": "reservas.",
+    "s": 2.76,
+    "e": 3.6
+   }
+  ]
+ }
+]
