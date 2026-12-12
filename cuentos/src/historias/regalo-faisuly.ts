@@ -19,7 +19,7 @@ export const regaloFaisuly: Historia = {
     {escena: 'cuenta', titulo: 'Cuenta regresiva', texto: 'Su primer viaje ya tiene fecha: ¡faltan 34 días!', dicho: 'Su primer viaje ya tiene fecha: ¡faltan treinta y cuatro días!'},
     {escena: 'rumbo', titulo: 'Rumbo al mar', texto: 'El 15 de enero, con las maletas listas, iremos de las montañas al mar Caribe.', dicho: 'El quince de enero, con las maletas listas, iremos de las montañas al mar Caribe.'},
     {escena: 'vistaMar', titulo: '¡Nos espera Cartagena!', texto: 'Allá nos espera nuestro hospedaje, con el mar justo frente a la ventana.'},
-    {escena: 'elMar', titulo: '¡Por fin, el mar!', texto: 'Y por primera vez en su vida, van a ver el mar, inmenso y azul.'},
+    {escena: 'elMar', titulo: '¡Por fin, el mar!', texto: 'Este será su primer viaje, el primero de los muchos que vamos a hacer de aquí en adelante.'},
     {escena: 'gracias', titulo: 'Gracias, papá y mamá', texto: 'Gracias por tanto, papá y mamá. Este viaje es para ustedes.'},
     {escena: 'cierre', texto: 'Nos encanta ser parte de momentos como este.'},
   ],
