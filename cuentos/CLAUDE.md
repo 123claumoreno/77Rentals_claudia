@@ -26,3 +26,4 @@ In her repo this kit is the `cuentos/` folder. Run every command from inside `cu
 - Estilo Cómic (de Claudia): skill **`estilo-comic`**, carpeta `src/estilos/comic/`. Renderiza con `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 - **Claudia no puede abrir GitHub.** Para que vea un video, publícalo en una página de claude.ai (artifact) con el video adentro y mándale ese enlace.
 - **Voz que suena artificial o cambios de entonación:** usa el agente `voz-entonacion` (`.claude/agents/voz-entonacion.md`). Ojo: si cambias ajustes o voz, narra con `--todo`.
+- **Siempre dale a Claudia un enlace para descargar cada video** (lo pidió así): súbelo a `videos/cuentos/`, haz commit y push, y dale `https://raw.githubusercontent.com/123claumoreno/77Rentals_claudia/<rama>/videos/cuentos/<archivo>.mp4` (lo descarga directo al celular). Revisa que responda 200 antes de dárselo. Puedes mandarle también el archivo con SendUserFile.
