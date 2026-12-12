@@ -193,6 +193,20 @@ const PortadaRegalo: React.FC = () => {
       >
         para papá y mamá
       </div>
+      <div
+        style={{
+          position: 'absolute',
+          top: 470,
+          left: 60,
+          fontFamily: F.mano,
+          fontSize: 52,
+          color: 'white',
+          textShadow: `4px 4px 0 ${INK}`,
+          transform: `scale(${pop(f, 34, 8)}) rotate(-4deg)`,
+        }}
+      >
+        Con amor, Faisuly
+      </div>
       <svg width={1080} height={1360} style={{position: 'absolute', left: 0, top: 0}}>
         <defs>
           <clipPath id="regaloCirculo">
@@ -548,13 +562,13 @@ const Sorpresa: React.FC = () => {
   return (
     <AbsoluteFill>
       <Panel x={50} y={420} w={980} h={910} bg={K.rosa} rayos={[K.rosa, '#F9B8D3']} rayosC={['50%', '30%']} delay={0}>
-        <g transform={`translate(481 170) scale(${tarjeta}) rotate(${-4 + Math.sin(f / 10) * 2})`}>
+        <g transform={`translate(481 150) scale(${tarjeta * 0.9}) rotate(${-4 + Math.sin(f / 10) * 2})`}>
           <rect x={-230} y={-120} width={460} height={240} rx={18} fill="white" {...ln} strokeWidth={7} />
           <rect x={-230} y={-120} width={460} height={60} rx={18} fill={K.morado} />
           <rect x={-230} y={-80} width={460} height={20} fill={K.morado} />
           <path d="M -230 -60 L 230 -60" stroke={INK} strokeWidth={7} />
           <text x={0} y={-75} textAnchor="middle" fontFamily={F.sfx} fontSize={40} fill="white" letterSpacing={3}>
-            ¡SE VAN AL MAR!
+            ¡NOS VAMOS AL MAR!
           </text>
           <text x={0} y={10} textAnchor="middle" fontFamily={F.titulo} fontWeight={900} fontSize={58} fill={K.morado}>
             Cartagena
@@ -564,15 +578,15 @@ const Sorpresa: React.FC = () => {
           </text>
           <path d="M -200 100 q 25 -14 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke={K.turquesa} strokeWidth={6} strokeLinecap="round" />
         </g>
-        <Persona quien="abuela" x={210} y={890} s={0.95} brazoI={150} brazoD={150} boca="o" seed={2} />
-        <Lagrima x={190} y={500} d={0} />
-        <Lagrima x={232} y={500} d={15} />
-        <Persona quien="abuelo" x={420} y={890} s={0.95} brazoI={140} brazoD={150} boca="abierta" salto={brinco} seed={1} />
-        <Persona quien="faisuly" x={640} y={890} s={0.95} brazoD={70} mano={<Regalo s={0.8} />} seed={3} />
-        <Persona quien="esposo" x={835} y={890} s={0.95} brazoI={30} brazoD={130 + Math.sin(f / 5) * 15} seed={4} />
-        <Corazones x={600} y={560} n={3} alto={220} />
+        {/* the news is still a secret: Faisuly and her husband hand the gift to whoever is watching */}
+        <Persona quien="faisuly" x={300} y={890} s={1.08} brazoD={55} boca="abierta" seed={3} />
+        <Persona quien="esposo" x={662} y={890} s={1.08} brazoI={55} brazoD={140 + Math.sin(f / 5) * 15} seed={4} />
+        <g transform={`translate(481 ${800 - Math.abs(Math.sin(f / 8)) * 10})`}>
+          <Regalo s={2.1} />
+        </g>
+        <Corazones x={420} y={600} n={3} alto={240} />
       </Panel>
-      <Sfx x={540} y={770} texto="¡¿EL MAR?!" size={118} delay={30} rot={-6} />
+      <Sfx x={540} y={762} texto="¡SORPRESA!" size={100} delay={30} rot={-6} />
     </AbsoluteFill>
   );
 };
@@ -755,12 +769,61 @@ const Gracias: React.FC = () => {
         <Persona quien="abuelo" ropa="destino" x={580} y={860} s={1.0} brazoI={62} brazoD={62} seed={1} />
         <Corazones x={430} y={380} n={4} alto={300} />
       </Panel>
-      <Globo x={80} y={470} w={400} delay={24} cola="izq" colaX={120} size={36}>
+      <Globo x={80} y={470} w={470} delay={24} cola="izq" colaX={120} size={40}>
         ¡Gracias por todo! Los amo.
       </Globo>
-      <Globo x={620} y={540} w={360} delay={56} cola="der" colaX={140} bg={K.lavanda} size={36} center>
-        ¡Gracias, mija!
-      </Globo>
+
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- CUENTA REGRESIVA: days left until the trip ---------- */
+const DIAS_FALTAN = 34; // from 12 Dec 2026 to 15 Jan 2027
+const Cuenta: React.FC = () => {
+  const f = useCurrentFrame();
+  const n = Math.round(interpolate(f, [8, 62], [DIAS_FALTAN + 31, DIAS_FALTAN], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)}));
+  const golpe = pop(f, 62, 6);
+  const tic = Math.sin(f / 3) * 8;
+  return (
+    <AbsoluteFill>
+      <Panel x={50} y={420} w={980} h={600} bg={K.morado} rayos={[K.morado, '#6634A3']} rayosC={['50%', '52%']} delay={0}>
+        <g transform={`translate(481 300) rotate(${f * 0.4}) scale(${0.9 + golpe * 0.1})`}>
+          <Estrella r={260} r2={205} puntas={18} fill={K.oroClaro} stroke={8} />
+        </g>
+        {/* little clock */}
+        <g transform={`translate(110 110) rotate(${tic})`}>
+          <circle r={62} fill="white" {...ln} />
+          <circle cx={-44} cy={-52} r={18} fill={K.coral} {...ln} strokeWidth={5} />
+          <circle cx={44} cy={-52} r={18} fill={K.coral} {...ln} strokeWidth={5} />
+          <path d={`M 0 0 L 0 -40 M 0 0 L ${Math.cos(f / 4) * 30} ${Math.sin(f / 4) * 30}`} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+        </g>
+        <g transform={`translate(850 ${400 + Math.abs(Math.sin(f / 6)) * -16}) rotate(8) scale(1.25)`}><Maleta color={K.turquesa} /></g>
+      </Panel>
+      <div
+        style={{
+          position: 'absolute',
+          left: 540,
+          top: 728,
+          transform: `translate(-50%,-50%) rotate(-4deg)`,
+          textAlign: 'center',
+          fontFamily: F.sfx,
+          color: K.morado,
+          lineHeight: 0.86,
+        }}
+      >
+        <div style={{fontSize: 70, letterSpacing: 3}}>¡FALTAN</div>
+        <div style={{fontSize: 250, color: 'white', WebkitTextStroke: `12px ${INK}`, paintOrder: 'stroke fill', textShadow: `10px 10px 0 ${INK}`, transform: `scale(${1 + golpe * 0.08})`}}>{n}</div>
+        <div style={{fontSize: 70, letterSpacing: 3}}>DÍAS!</div>
+      </div>
+      <Sfx x={880} y={520} texto="¡TIC TAC!" size={72} delay={20} rot={10} />
+      <Panel x={50} y={1050} w={980} h={280} bg={K.lila} dots="rgba(91,44,145,0.14)" delay={14} rot={-0.6}>
+        <rect x={0} y={232} width={962} height={40} fill={K.violeta} />
+        <Persona quien="abuela" x={200} y={250} s={0.48} brazoI={140 + Math.sin(f / 5) * 12} boca="abierta" seed={2} />
+        <Persona quien="abuelo" x={330} y={250} s={0.48} brazoD={20} mano={<Maleta color={K.coral} />} seed={1} />
+        <Persona quien="faisuly" x={630} y={250} s={0.48} brazoD={130 + Math.sin(f / 4) * 14} seed={3} />
+        <Persona quien="esposo" x={760} y={250} s={0.48} brazoI={20} mano={<Maleta color={K.oroClaro} />} seed={4} />
+        <Corazones x={460} y={150} n={3} alto={120} />
+      </Panel>
     </AbsoluteFill>
   );
 };
@@ -772,6 +835,7 @@ export const ESCENAS_REGALO: Record<string, {comp: React.FC; min: number; sinCab
   momento: {comp: Momento, min: 140},
   reservaRegalo: {comp: ReservaRegalo, min: 150},
   sorpresa: {comp: Sorpresa, min: 140},
+  cuenta: {comp: Cuenta, min: 140},
   rumbo: {comp: Rumbo, min: 140},
   vistaMar: {comp: VistaMar, min: 140},
   elMar: {comp: ElMar, min: 150},
