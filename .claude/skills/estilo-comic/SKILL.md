@@ -32,6 +32,9 @@ Mira tú los cuadros antes de mostrárselos. Voz: skill `voz-cuentacuentos` (la 
 ## Claudia en el cómic
 Claudia sale como ella misma: `Persona quien="claudia"` (pelo rubio crespo, ropa blanca, el logo real de 77Rentals como tarjetita en la blusa). `telefono` la pone hablando por teléfono y `habla` le mueve la boca. `ClaudiaCara` es su carita redonda para los chats. Sale en el paso 3 (contesta) y en el paso 7 (la llamada con la mamá).
 
+## Historia "Un regalo para papá y mamá" (Faisuly)
+`src/historias/regalo-faisuly.ts`, escenas en `src/estilos/comic/escenas-regalo.tsx`. Personajes nuevos en `Persona`: `abuelo` (canas, bigote, sombrero aguadeño, carriel), `abuela` (canas en moño, delantal), `faisuly` (pelo largo con flor), `esposo`. `joven` les pone el pelo oscuro (recuerdos). `cabecera: 'corazon'` en la historia cambia "PASO n" por un corazón.
+
 ## Ropa y plataformas
 - `ropa="destino"` en `Persona` les pone ropa de vacaciones y sombreros (se usa desde el paso 9, ya en el destino).
 - El cierre muestra "Encuéntranos en" con los 6 logos de `brand/platforms/` (copiados en `public/img/plataformas/`) en un recuadro blanco, igual que la historia de Beneficios. Claudia lo prefiere así.

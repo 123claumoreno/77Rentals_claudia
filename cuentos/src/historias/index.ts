@@ -4,6 +4,7 @@ import {macondo} from './macondo';
 import {bienvenida} from './bienvenida';
 import {ejemploPlantilla} from './ejemplo-plantilla';
 import {comoReservar} from './como-reservar';
+import {regaloFaisuly} from './regalo-faisuly';
 import type {Historia} from './tipos';
 
-export const HISTORIAS: Historia[] = [macondo, bienvenida, ejemploPlantilla, comoReservar];
+export const HISTORIAS: Historia[] = [macondo, bienvenida, ejemploPlantilla, comoReservar, regaloFaisuly];

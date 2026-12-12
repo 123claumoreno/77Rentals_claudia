@@ -6,7 +6,7 @@ import {AbsoluteFill, Audio, Sequence, getStaticFiles, interpolate, staticFile, 
 import {Narracion, VOZ_INICIO, momentoPalabra, tieneVoz, vozDe, type LineaVoz} from '../../motor/voz';
 import type {Historia} from '../../historias/tipos';
 import {ESCENAS_COMIC} from './escenas';
-import {Estrella, F, FPS, K, clamp, pop, puntos} from './kit';
+import {Corazon, Estrella, F, FPS, K, clamp, pop, puntos} from './kit';
 import {INK} from './personajes';
 
 const CAMBIO = 16; // frames of the page wipe
@@ -43,7 +43,7 @@ const Pagina: React.FC = () => {
   );
 };
 
-const Cabecera: React.FC<{paso: number; titulo: string}> = ({paso, titulo}) => {
+const Cabecera: React.FC<{paso: number; titulo: string; corazon?: boolean}> = ({paso, titulo, corazon}) => {
   const f = useCurrentFrame();
   const b = pop(f, 0, 7);
   const t = pop(f, 5, 11);
@@ -53,9 +53,15 @@ const Cabecera: React.FC<{paso: number; titulo: string}> = ({paso, titulo}) => {
         <g transform={`translate(150 150) rotate(${f * 0.6}) scale(${b})`}>
           <Estrella r={128} r2={102} puntas={16} fill={K.oroClaro} stroke={8} />
         </g>
+        {corazon && (
+          <g transform={`translate(150 158) scale(${b * 3.3 * (1 + Math.sin(f / 5) * 0.06)}) rotate(-8)`}>
+            <Corazon x={0} y={0} fill="#FF5E8E" />
+          </g>
+        )}
       </svg>
       <div
         style={{
+          display: corazon ? 'none' : undefined,
           position: 'absolute',
           left: 180,
           top: 290,
@@ -192,7 +198,7 @@ export const Comic: React.FC<{historia: Historia}> = ({historia: h}) => {
           <Sequence key={s.i} from={s.from} durationInFrames={s.dur + CAMBIO}>
             <Cambio activo={s.i > 0}>
               <Pagina />
-              {!s.def.sinCabecera && <Cabecera paso={s.paso} titulo={s.titulo ?? ''} />}
+              {!s.def.sinCabecera && <Cabecera paso={s.paso} titulo={s.titulo ?? ''} corazon={h.cabecera === 'corazon'} />}
               <Scene />
               {s.texto && <Recuadro texto={s.texto} voz={s.voz} inicio={s.inicio} />}
             </Cambio>

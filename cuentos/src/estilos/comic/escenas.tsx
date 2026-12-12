@@ -3,6 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Celular, ClaudiaCara, INK, Maleta, Perro, Persona, ln} from './personajes';
+import {ESCENAS_REGALO} from './escenas-regalo';
 import {Corazon, Estrella, F, Globo, K, Nube, Panel, Rayos, Sfx, clamp, pop, puntos, tramo} from './kit';
 
 /* ---------- PORTADA ---------- */
@@ -914,4 +915,6 @@ export const ESCENAS_COMIC: Record<string, {comp: React.FC; min: number; sinCabe
   disfruta: {comp: Disfruta, min: 130},
   ayuda: {comp: Ayuda, min: 130},
   cierre: {comp: Cierre, min: 210, sinCabecera: true},
+  /* "Un regalo para papá y mamá" (Faisuly) */
+  ...ESCENAS_REGALO,
 };

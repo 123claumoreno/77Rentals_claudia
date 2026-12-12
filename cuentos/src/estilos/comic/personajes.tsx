@@ -7,10 +7,14 @@ export const INK = '#1B1235';
 export const ln = {stroke: INK, strokeWidth: 6, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 
 /** claudia = the host: blonde curly hair, dressed in white with the 77Rentals logo on her blouse */
-export type Quien = 'mama' | 'papa' | 'nina' | 'claudia';
+export type Quien = 'mama' | 'papa' | 'nina' | 'claudia' | 'abuela' | 'abuelo' | 'faisuly' | 'esposo';
+/* every character is drawn from one of four body types */
+type Base = 'mama' | 'papa' | 'nina' | 'claudia';
+const BASE: Record<Quien, Base> = {mama: 'mama', papa: 'papa', nina: 'nina', claudia: 'claudia', abuela: 'mama', abuelo: 'papa', faisuly: 'mama', esposo: 'papa'};
+const CANAS = '#E4E0EA';
 
 type Look = {skin: string; hair: string; top: string; bottom: string; shoes: string};
-const PIEL = {mama: '#E6B595', papa: '#D69F7B', nina: '#E2AE8C', claudia: '#F0C6A8'};
+const PIEL = {mama: '#E6B595', papa: '#D69F7B', nina: '#E2AE8C', claudia: '#F0C6A8', abuela: '#D9A684', abuelo: '#C98F6B', faisuly: '#E4B08E', esposo: '#D7A07C'};
 const CLAUDIA: Look = {skin: PIEL.claudia, hair: '#F2CF6E', top: '#FFFFFF', bottom: '#FFFFFF', shoes: '#CBA54D'};
 /* travel clothes (default) */
 const LOOK: Record<Quien, Look> = {
@@ -18,6 +22,11 @@ const LOOK: Record<Quien, Look> = {
   papa: {skin: PIEL.papa, hair: '#1E1410', top: '#2FA39A', bottom: '#2E2A5A', shoes: '#4A2E1F'},
   nina: {skin: PIEL.nina, hair: '#2A1A14', top: '#FF6FA5', bottom: '#5B2C91', shoes: '#FFFFFF'},
   claudia: CLAUDIA,
+  /* the parents from the coffee region: grey hair, she with an apron, he with an aguadeño hat and carriel */
+  abuela: {skin: PIEL.abuela, hair: CANAS, top: '#7B4FC4', bottom: '#7B4FC4', shoes: '#4A2E1F'},
+  abuelo: {skin: PIEL.abuelo, hair: CANAS, top: '#FFFFFF', bottom: '#3A3550', shoes: '#4A2E1F'},
+  faisuly: {skin: PIEL.faisuly, hair: '#3B2216', top: '#F4C542', bottom: '#F4C542', shoes: '#5B2C91'},
+  esposo: {skin: PIEL.esposo, hair: '#1E1410', top: '#FF7A59', bottom: '#2E2A5A', shoes: '#2A1A14'},
 };
 /* vacation clothes, once they are at the destination */
 const LOOK_DESTINO: Record<Quien, Look> = {
@@ -25,6 +34,10 @@ const LOOK_DESTINO: Record<Quien, Look> = {
   papa: {skin: PIEL.papa, hair: '#1E1410', top: '#FFF6E0', bottom: '#E0C585', shoes: '#8C5A24'},
   nina: {skin: PIEL.nina, hair: '#2A1A14', top: '#3FB8AF', bottom: '#3FB8AF', shoes: '#FF6FA5'},
   claudia: CLAUDIA,
+  abuela: {skin: PIEL.abuela, hair: CANAS, top: '#F7A1C4', bottom: '#F7A1C4', shoes: '#FFD966'},
+  abuelo: {skin: PIEL.abuelo, hair: CANAS, top: '#FFF6E0', bottom: '#E0C585', shoes: '#8C5A24'},
+  faisuly: {skin: PIEL.faisuly, hair: '#3B2216', top: '#C9B6F2', bottom: '#C9B6F2', shoes: '#FF7A59'},
+  esposo: {skin: PIEL.esposo, hair: '#1E1410', top: '#3FB8AF', bottom: '#F4E3B5', shoes: '#8C5A24'},
 };
 
 const DIM = {
@@ -56,15 +69,19 @@ export type PersonaProps = {
   telefono?: boolean;
   /** mouth moves as if talking */
   habla?: boolean;
+  /** abuela / abuelo when they were young (dark hair), for memories */
+  joven?: boolean;
 };
 
-export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8, brazoD = 8, camina, salto = 0, boca = 'sonrisa', gafas, mirada = 0, mano, manoI, seed = 0, ropa = 'viaje', telefono, habla}) => {
+export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8, brazoD = 8, camina, salto = 0, boca = 'sonrisa', gafas, mirada = 0, mano, manoI, seed = 0, ropa = 'viaje', telefono, habla, joven}) => {
   const f = useCurrentFrame();
   const dest = ropa === 'destino';
-  const L = (dest ? LOOK_DESTINO : LOOK)[quien];
-  const vestido = quien === 'mama' || (quien === 'nina' && dest);
-  const shorts = (quien === 'nina' && !dest) || (quien === 'papa' && dest);
-  const D = quien === 'nina' ? DIM.nina : DIM.adulto;
+  const L0 = (dest ? LOOK_DESTINO : LOOK)[quien];
+  const L = joven && (quien === 'abuela' || quien === 'abuelo') ? {...L0, hair: '#2E1E16'} : L0;
+  const b = BASE[quien];
+  const vestido = b === 'mama' || (b === 'nina' && dest);
+  const shorts = (b === 'nina' && !dest) || (b === 'papa' && dest);
+  const D = b === 'nina' ? DIM.nina : DIM.adulto;
   const R = D.head;
   const hipY = -D.leg;
   const shY = hipY - D.torso;
@@ -79,7 +96,7 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
 
   const leg = (side: number, ang: number) => (
     <g transform={`translate(${side * D.hw * 0.27} ${hipY}) rotate(${ang})`}>
-      <rect x={-D.lw / 2} y={-6} width={D.lw} height={D.leg + 6} rx={D.lw / 2} fill={(quien === 'papa' && !dest) || quien === 'claudia' ? L.bottom : L.skin} {...ln} />
+      <rect x={-D.lw / 2} y={-6} width={D.lw} height={D.leg + 6} rx={D.lw / 2} fill={(b === 'papa' && !dest) || b === 'claudia' ? L.bottom : L.skin} {...ln} />
       {shorts && <rect x={-D.lw / 2 - 3} y={-8} width={D.lw + 6} height={D.leg * 0.42} rx={8} fill={L.bottom} {...ln} />}
       <ellipse cx={side * 8} cy={D.leg} rx={D.lw * 0.85} ry={D.lw * 0.45} fill={L.shoes} {...ln} />
     </g>
@@ -118,14 +135,15 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
     <g transform={`translate(${x} ${y - salto}) scale(${s})`}>
       <g transform={`translate(0 ${bob})`}>
         {/* hair behind the head */}
-        {quien === 'mama' && (
+        {quien === 'abuela' && <circle cx={0} cy={hy - R * 1.02} r={R * 0.45} fill={L.hair} {...ln} />}
+        {b === 'mama' && quien !== 'abuela' && (
           <path
             d={`M ${-R * 1.05} ${hy - R * 0.3} Q ${-R * 1.35} ${hy + R * 1.5} ${-R * 0.55} ${hy + R * 1.7} L ${R * 0.55} ${hy + R * 1.7} Q ${R * 1.35} ${hy + R * 1.5} ${R * 1.05} ${hy - R * 0.3} Q 0 ${hy - R * 1.6} ${-R * 1.05} ${hy - R * 0.3} Z`}
             fill={L.hair}
             {...ln}
           />
         )}
-        {quien === 'claudia' && (
+        {b === 'claudia' && (
           <g>
             {[...Array.from({length: 13}, (_, k) => {
               const a = ((-200 + k * 18.3) * Math.PI) / 180;
@@ -141,7 +159,7 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             ))}
           </g>
         )}
-        {quien === 'nina' && (
+        {b === 'nina' && (
           <>
             <circle cx={-R * 0.98} cy={hy - R * 0.62} r={R * 0.52} fill={L.hair} {...ln} />
             <circle cx={R * 0.98} cy={hy - R * 0.62} r={R * 0.52} fill={L.hair} {...ln} />
@@ -151,24 +169,24 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
         )}
         {leg(-1, camina ? sw : 3)}
         {leg(1, camina ? -sw : -3)}
-        {!vestido && <rect x={-D.hw / 2 - 2} y={hipY - 14} width={D.hw + 4} height={quien === 'nina' ? 34 : 40} rx={10} fill={L.bottom} {...ln} />}
+        {!vestido && <rect x={-D.hw / 2 - 2} y={hipY - 14} width={D.hw + 4} height={b === 'nina' ? 34 : 40} rx={10} fill={L.bottom} {...ln} />}
         {torso}
         {/* shirt details */}
-        {quien === 'papa' && dest && (
+        {b === 'papa' && dest && (
           <>
             {[[-30, 60], [26, 100], [-20, 130], [30, 40]].map(([fx, fy], k) => (
               <circle key={k} cx={fx} cy={shY + fy} r={9} fill={k % 2 ? '#FF7A59' : '#3FB8AF'} stroke={INK} strokeWidth={3} />
             ))}
           </>
         )}
-        {quien === 'papa' && (
+        {b === 'papa' && (
           <>
             <path d={`M -16 ${shY + 2} L 0 ${shY + 26} L 16 ${shY + 2}`} fill="none" {...ln} strokeWidth={5} />
             {[50, 85, 120].map((d) => <circle key={d} cx={0} cy={shY + d} r={4} fill={INK} />)}
           </>
         )}
-        {quien === 'mama' && <path d={`M -24 ${shY + 4} Q 0 ${shY + 34} 24 ${shY + 4}`} fill="none" stroke="#CBA54D" strokeWidth={6} />}
-        {quien === 'nina' && dest && (
+        {b === 'mama' && <path d={`M -24 ${shY + 4} Q 0 ${shY + 34} 24 ${shY + 4}`} fill="none" stroke="#CBA54D" strokeWidth={6} />}
+        {b === 'nina' && dest && (
           <g transform={`translate(0 ${shY + 50})`}>
             {[0, 72, 144, 216, 288].map((a) => (
               <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 12} cy={Math.sin((a * Math.PI) / 180) * 12} r={9} fill="white" stroke={INK} strokeWidth={3} />
@@ -176,7 +194,7 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             <circle r={7} fill="#FFD966" stroke={INK} strokeWidth={3} />
           </g>
         )}
-        {quien === 'nina' && !dest && (
+        {b === 'nina' && !dest && (
           <path
             d={`M 0 ${shY + 30} l 9 18 l 20 3 l -15 14 l 4 20 l -18 -10 l -18 10 l 4 -20 l -15 -14 l 20 -3 Z`}
             fill="#FFD966"
@@ -185,6 +203,21 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             strokeLinejoin="round"
           />
         )}
+        {quien === 'abuela' && !dest && (
+          <>
+            <path d={`M ${-D.hw * 0.5} ${hipY - 44} L ${D.hw * 0.5} ${hipY - 44} L ${D.hw * 0.62} ${hipY + 56} Q 0 ${hipY + 68} ${-D.hw * 0.62} ${hipY + 56} Z`} fill="#FFF8E7" {...ln} strokeWidth={5} />
+            <path d={`M ${-D.hw * 0.52} ${hipY - 44} L ${D.hw * 0.52} ${hipY - 44}`} stroke="#F7A1C4" strokeWidth={9} />
+            {[-18, 10].map((dx) => <circle key={dx} cx={dx} cy={hipY + 10} r={6} fill="#F7A1C4" stroke={INK} strokeWidth={3} />)}
+          </>
+        )}
+        {quien === 'abuelo' && !dest && (
+          <>
+            <path d={`M ${D.sw / 2 - 14} ${shY + 6} L ${-D.hw * 0.45} ${hipY - 14}`} stroke={INK} strokeWidth={14} strokeLinecap="round" />
+            <path d={`M ${D.sw / 2 - 14} ${shY + 6} L ${-D.hw * 0.45} ${hipY - 14}`} stroke="#8C5A24" strokeWidth={7} strokeLinecap="round" />
+            <rect x={-D.hw * 0.45 - 30} y={hipY - 22} width={50} height={46} rx={8} fill="#8C5A24" {...ln} strokeWidth={4} />
+            <path d={`M ${-D.hw * 0.45 - 30} ${hipY - 14} Q ${-D.hw * 0.45 - 5} ${hipY + 8} ${-D.hw * 0.45 + 20} ${hipY - 14}`} fill="#5E3A17" stroke={INK} strokeWidth={4} />
+          </>
+        )}
         {arm(-1, brazoI + armSwing, manoI)}
         {!telefono && arm(1, brazoD - armSwing, mano)}
         {/* neck and head */}
@@ -192,7 +225,7 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
         <circle cx={-R} cy={hy + 4} r={R * 0.2} fill={L.skin} {...ln} />
         <circle cx={R} cy={hy + 4} r={R * 0.2} fill={L.skin} {...ln} />
         <circle cx={0} cy={hy} r={R} fill={L.skin} {...ln} />
-        {quien === 'mama' && (
+        {b === 'mama' && (
           <>
             <path
               d={`M ${-R} ${hy - R * 0.05} Q ${-R * 1.05} ${hy - R * 1.15} 0 ${hy - R * 1.08} Q ${R * 1.05} ${hy - R * 1.08} ${R} ${hy - R * 0.1} Q ${R * 0.6} ${hy - R * 0.65} ${-R * 0.05} ${hy - R * 0.55} Q ${-R * 0.6} ${hy - R * 0.45} ${-R} ${hy - R * 0.05} Z`}
@@ -203,43 +236,59 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             <circle cx={R * 1.0} cy={hy + R * 0.38} r={R * 0.13} fill="#CBA54D" stroke={INK} strokeWidth={4} />
           </>
         )}
-        {quien === 'papa' && (
+        {b === 'papa' && (
           <>
             <path
               d={`M ${-R * 0.98} ${hy - R * 0.12} Q ${-R * 1.08} ${hy - R * 1.15} 0 ${hy - R * 1.1} Q ${R * 1.08} ${hy - R * 1.15} ${R * 0.98} ${hy - R * 0.12} Q ${R * 0.85} ${hy - R * 0.6} ${R * 0.2} ${hy - R * 0.6} Q ${-R * 0.6} ${hy - R * 0.62} ${-R * 0.98} ${hy - R * 0.12} Z`}
               fill={L.hair}
               {...ln}
             />
-            <path
+            {quien === 'papa' && <path
               d={`M ${-R * 0.95} ${hy + R * 0.1} Q ${-R * 0.85} ${hy + R * 1.18} 0 ${hy + R * 1.14} Q ${R * 0.85} ${hy + R * 1.18} ${R * 0.95} ${hy + R * 0.1} Q ${R * 0.6} ${hy + R * 0.72} 0 ${hy + R * 0.7} Q ${-R * 0.6} ${hy + R * 0.72} ${-R * 0.95} ${hy + R * 0.1} Z`}
               fill={L.hair}
               {...ln}
               strokeWidth={4}
-            />
+            />}
           </>
         )}
-        {quien === 'nina' && (
+        {b === 'nina' && (
           <path
             d={`M ${-R} ${hy - R * 0.1} Q ${-R * 1.02} ${hy - R * 1.12} 0 ${hy - R * 1.06} Q ${R * 1.02} ${hy - R * 1.12} ${R} ${hy - R * 0.1} Q ${R * 0.7} ${hy - R * 0.55} ${R * 0.1} ${hy - R * 0.62} L 0 ${hy - R * 0.4} L ${-R * 0.1} ${hy - R * 0.62} Q ${-R * 0.7} ${hy - R * 0.55} ${-R} ${hy - R * 0.1} Z`}
             fill={L.hair}
             {...ln}
           />
         )}
-        {dest && quien === 'mama' && (
+        {dest && b === 'mama' && (
           <g transform={`translate(0 ${hy - R * 0.72}) rotate(-6)`}>
             <ellipse cx={0} cy={0} rx={R * 1.9} ry={R * 0.38} fill="#FFF1CF" {...ln} />
             <path d={`M ${-R * 0.95} 0 Q ${-R * 0.9} ${-R * 1.05} 0 ${-R * 1.05} Q ${R * 0.9} ${-R * 1.05} ${R * 0.95} 0 Z`} fill="#FFF1CF" {...ln} />
             <path d={`M ${-R * 0.93} ${-R * 0.22} Q 0 ${-R * 0.05} ${R * 0.93} ${-R * 0.22}`} stroke="#B04FD8" strokeWidth={R * 0.2} fill="none" />
           </g>
         )}
-        {dest && quien === 'papa' && (
+        {quien === 'abuelo' && (
+          <g transform={`translate(0 ${hy - R * 0.74}) rotate(-3)`}>
+            <ellipse cx={0} cy={0} rx={R * 1.75} ry={R * 0.34} fill="#F4EFE2" {...ln} />
+            <path d={`M ${-R * 0.88} 0 L ${-R * 0.78} ${-R * 0.86} Q 0 ${-R * 1.12} ${R * 0.78} ${-R * 0.86} L ${R * 0.88} 0 Z`} fill="#F4EFE2" {...ln} />
+            <path d={`M 0 ${-R * 1.0} L 0 ${-R * 0.55}`} stroke={INK} strokeWidth={4} opacity={0.5} />
+            <rect x={-R * 0.86} y={-R * 0.34} width={R * 1.72} height={R * 0.24} fill={INK} />
+          </g>
+        )}
+        {quien === 'faisuly' && (
+          <g transform={`translate(${R * 0.72} ${hy - R * 0.72})`}>
+            {[0, 72, 144, 216, 288].map((a) => (
+              <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 11} cy={Math.sin((a * Math.PI) / 180) * 11} r={9} fill="#FF7A59" stroke={INK} strokeWidth={3} />
+            ))}
+            <circle r={7} fill="#FFD966" stroke={INK} strokeWidth={3} />
+          </g>
+        )}
+        {dest && b === 'papa' && quien !== 'abuelo' && (
           <g transform={`translate(0 ${hy - R * 0.78}) rotate(4)`}>
             <ellipse cx={0} cy={0} rx={R * 1.45} ry={R * 0.3} fill="#E8C878" {...ln} />
             <path d={`M ${-R * 0.85} 0 L ${-R * 0.75} ${-R * 0.8} Q 0 ${-R * 1.0} ${R * 0.75} ${-R * 0.8} L ${R * 0.85} 0 Z`} fill="#E8C878" {...ln} />
             <rect x={-R * 0.82} y={-R * 0.3} width={R * 1.64} height={R * 0.22} fill="#5B2C91" />
           </g>
         )}
-        {quien === 'claudia' && (
+        {b === 'claudia' && (
           <>
             {[-0.62, -0.3, 0.02, 0.34, 0.64].map((cx, k) => (
               <circle key={k} cx={cx * R} cy={hy - R * (0.72 + (k % 2) * 0.1)} r={R * 0.3} fill={L.hair} stroke={INK} strokeWidth={4.5} />
@@ -292,6 +341,18 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             </>
           )}
           {boca === 'o' && <ellipse cx={0} cy={R * 0.48} rx={R * 0.12} ry={R * 0.16} fill="#7A1F3D" stroke={INK} strokeWidth={4} />}
+          {quien === 'abuelo' && (
+            <path
+              d={`M ${-R * 0.44} ${R * 0.36} Q ${-R * 0.22} ${R * 0.14} 0 ${R * 0.27} Q ${R * 0.22} ${R * 0.14} ${R * 0.44} ${R * 0.36} Q ${R * 0.2} ${R * 0.34} 0 ${R * 0.38} Q ${-R * 0.2} ${R * 0.34} ${-R * 0.44} ${R * 0.36} Z`}
+              fill={L.hair}
+              stroke={INK}
+              strokeWidth={4}
+              strokeLinejoin="round"
+            />
+          )}
+          {(quien === 'abuela' || quien === 'abuelo') && !joven && (
+            <path d={`M ${-R * 0.78} ${-R * 0.02} l -${R * 0.1} -${R * 0.06} M ${-R * 0.78} ${R * 0.06} l -${R * 0.1} ${R * 0.04} M ${R * 0.78} ${-R * 0.02} l ${R * 0.1} -${R * 0.06} M ${R * 0.78} ${R * 0.06} l ${R * 0.1} ${R * 0.04}`} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+          )}
         </g>
         {telefono &&
           (() => {
