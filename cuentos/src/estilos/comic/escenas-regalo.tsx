@@ -438,7 +438,7 @@ const Momento: React.FC = () => {
           </g>
         </g>
         <Persona quien="esposo" x={560} y={890} s={1.12} brazoI={20} seed={4} mirada={-1} />
-        <Persona quien="faisuly" x={300} y={890} s={1.15} brazoD={tramo(f, 40, 52, 10, 150)} boca={f > 50 ? 'abierta' : 'sonrisa'} mirada={1} seed={3} />
+        <Persona quien="faisuly" x={300} y={890} s={1.12} brazoD={tramo(f, 40, 52, 10, 150)} boca={f > 50 ? 'abierta' : 'sonrisa'} mirada={1} seed={3} />
         <Corazones x={760} y={700} n={3} alto={240} />
       </Panel>
       <Sfx x={260} y={560} texto="¡YA SÉ!" size={110} delay={48} rot={-10} />
@@ -480,7 +480,7 @@ const ReservaRegalo: React.FC = () => {
     <AbsoluteFill>
       <Panel x={50} y={420} w={440} h={910} bg={K.rosa} dots="rgba(91,44,145,0.14)" delay={2} rot={-1}>
         <Persona quien="esposo" x={320} y={890} s={1.12} brazoI={20} seed={4} mirada={-1} />
-        <Persona quien="faisuly" x={150} y={890} s={1.2} brazoD={tramo(f, 8, 20, 10, 55)} mano={<Celular s={1.2} brillo={f % 20 < 10 && f > 20} />} mirada={1} seed={3} />
+        <Persona quien="faisuly" x={150} y={890} s={1.12} brazoD={tramo(f, 8, 20, 10, 55)} mano={<Celular s={1.2} brillo={f % 20 < 10 && f > 20} />} mirada={1} seed={3} />
       </Panel>
       <Panel
         x={520}
@@ -579,12 +579,10 @@ const Sorpresa: React.FC = () => {
           <path d="M -200 100 q 25 -14 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke={K.turquesa} strokeWidth={6} strokeLinecap="round" />
         </g>
         {/* the news is still a secret: Faisuly and her husband hand the gift to whoever is watching */}
-        <Persona quien="faisuly" x={300} y={890} s={1.08} brazoD={55} boca="abierta" seed={3} />
-        <Persona quien="esposo" x={662} y={890} s={1.08} brazoI={55} brazoD={140 + Math.sin(f / 5) * 15} seed={4} />
-        <g transform={`translate(481 ${800 - Math.abs(Math.sin(f / 8)) * 10})`}>
-          <Regalo s={2.1} />
-        </g>
-        <Corazones x={420} y={600} n={3} alto={240} />
+        <Persona quien="esposo" x={690} y={890} s={1.08} brazoI={20} brazoD={140 + Math.sin(f / 5) * 15} seed={4} />
+        {/* the gift is Faisuly's: she holds it out to her parents */}
+        <Persona quien="faisuly" x={360} y={890} s={1.08} brazoD={tramo(f, 6, 18, 20, 75)} mano={<Regalo s={1.5} />} boca="abierta" seed={3} />
+        <Corazones x={520} y={600} n={3} alto={240} />
       </Panel>
       <Sfx x={540} y={762} texto="¡SORPRESA!" size={100} delay={30} rot={-6} />
     </AbsoluteFill>

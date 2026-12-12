@@ -14,7 +14,7 @@ export const regaloFaisuly: Historia = {
     {escena: 'campo', titulo: 'Una vida en el campo', texto: 'En el campo del Eje Cafetero, ustedes trabajaron toda la vida, de sol a sol.'},
     {escena: 'pensando', titulo: 'Siempre pensando en mí', texto: 'Siempre pensaron en mí, su única hija, y con mucho esfuerzo me dieron lo mejor.'},
     {escena: 'momento', titulo: '¡Llegó el momento!', texto: 'Hoy quiero devolverles un poquito de lo mucho que hicieron por mí.'},
-    {escena: 'reservaRegalo', titulo: 'Un regalo con vista al mar', texto: 'Con mi esposo les reservamos un hospedaje en Cartagena con vista al mar.'},
+    {escena: 'reservaRegalo', titulo: 'Un regalo con vista al mar', texto: 'Por eso les reservé un hospedaje en Cartagena con vista al mar.'},
     {escena: 'sorpresa', titulo: 'Un regalo para ustedes', texto: 'Sí, leyeron bien: ¡nos vamos juntos a conocer el mar!'},
     {escena: 'cuenta', titulo: 'Cuenta regresiva', texto: 'Su primer viaje ya tiene fecha: ¡faltan 34 días!', dicho: 'Su primer viaje ya tiene fecha: ¡faltan treinta y cuatro días!'},
     {escena: 'rumbo', titulo: 'Rumbo al mar', texto: 'El 15 de enero, con las maletas listas, iremos de las montañas al mar Caribe.', dicho: 'El quince de enero, con las maletas listas, iremos de las montañas al mar Caribe.'},

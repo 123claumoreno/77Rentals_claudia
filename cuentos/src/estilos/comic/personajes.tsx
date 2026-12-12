@@ -12,6 +12,8 @@ export type Quien = 'mama' | 'papa' | 'nina' | 'claudia' | 'abuela' | 'abuelo' |
 type Base = 'mama' | 'papa' | 'nina' | 'claudia';
 const BASE: Record<Quien, Base> = {mama: 'mama', papa: 'papa', nina: 'nina', claudia: 'claudia', abuela: 'mama', abuelo: 'papa', faisuly: 'mama', esposo: 'papa'};
 const CANAS = '#E4E0EA';
+/* height of each character relative to the others (Faisuly is a bit shorter than her husband) */
+const ALTURA: Partial<Record<Quien, number>> = {faisuly: 0.92, esposo: 1.05};
 
 type Look = {skin: string; hair: string; top: string; bottom: string; shoes: string};
 const PIEL = {mama: '#E6B595', papa: '#D69F7B', nina: '#E2AE8C', claudia: '#F0C6A8', abuela: '#D9A684', abuelo: '#C98F6B', faisuly: '#E4B08E', esposo: '#D7A07C'};
@@ -132,7 +134,7 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
     );
 
   return (
-    <g transform={`translate(${x} ${y - salto}) scale(${s})`}>
+    <g transform={`translate(${x} ${y - salto}) scale(${s * (ALTURA[quien] ?? 1)})`}>
       <g transform={`translate(0 ${bob})`}>
         {/* hair behind the head */}
         {quien === 'abuela' && <circle cx={0} cy={hy - R * 1.02} r={R * 0.45} fill={L.hair} {...ln} />}
