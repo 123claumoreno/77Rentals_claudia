@@ -776,44 +776,101 @@ const Gracias: React.FC = () => {
 };
 
 /* ---------- CUENTA REGRESIVA: days left until the trip ---------- */
-const DIAS_FALTAN = 22; // from 24 Dec 2026 (the day Faisuly shows the video) to 15 Jan 2027
+/* the days from 24 Dec (when Faisuly gives the video) to 15 Jan, ticked one by one on a calendar */
+const DIAS: {d: number; mes: 'dic' | 'ene'}[] = [
+  ...[25, 26, 27, 28, 29, 30, 31].map((d) => ({d, mes: 'dic' as const})),
+  ...Array.from({length: 15}, (_, i) => ({d: i + 1, mes: 'ene' as const})),
+];
+const HojaCalendario: React.FC<{x: number; y: number; mes: string; dia: string; color: string; rot: number; delay: number; children?: React.ReactNode}> = ({x, y, mes, dia, color, rot, delay, children}) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${pop(f, delay, 9)})`}>
+      <rect x={-105} y={-110} width={210} height={220} rx={16} fill="white" {...ln} strokeWidth={7} />
+      <rect x={-105} y={-110} width={210} height={62} rx={16} fill={color} />
+      <rect x={-105} y={-70} width={210} height={22} fill={color} />
+      <path d="M -105 -48 L 105 -48" stroke={INK} strokeWidth={6} />
+      <text x={0} y={-62} textAnchor="middle" fontFamily={F.sfx} fontSize={38} fill="white" letterSpacing={2}>
+        {mes}
+      </text>
+      <text x={0} y={62} textAnchor="middle" fontFamily={F.sfx} fontSize={112} fill={INK}>
+        {dia}
+      </text>
+      {children}
+    </g>
+  );
+};
+
 const Cuenta: React.FC = () => {
   const f = useCurrentFrame();
-  const n = Math.round(interpolate(f, [8, 62], [DIAS_FALTAN + 31, DIAS_FALTAN], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)}));
-  const golpe = pop(f, 62, 6);
-  const tic = Math.sin(f / 3) * 8;
+  const inicio = 26;
+  const cada = 3;
+  const hechos = Math.max(0, Math.min(DIAS.length, Math.floor((f - inicio) / cada) + 1));
+  const listo = pop(f, inicio + DIAS.length * cada, 6);
+  const celda = 76;
+  const gap = 6;
+  const x0 = (962 - (11 * celda + 10 * gap)) / 2;
   return (
     <AbsoluteFill>
-      <Panel x={50} y={420} w={980} h={600} bg={K.morado} rayos={[K.morado, '#6634A3']} rayosC={['50%', '52%']} delay={0}>
-        <g transform={`translate(481 300) rotate(${f * 0.4}) scale(${0.9 + golpe * 0.1})`}>
-          <Estrella r={260} r2={205} puntas={18} fill={K.oroClaro} stroke={8} />
-        </g>
-        {/* little clock */}
-        <g transform={`translate(110 110) rotate(${tic})`}>
-          <circle r={62} fill="white" {...ln} />
-          <circle cx={-44} cy={-52} r={18} fill={K.coral} {...ln} strokeWidth={5} />
-          <circle cx={44} cy={-52} r={18} fill={K.coral} {...ln} strokeWidth={5} />
-          <path d={`M 0 0 L 0 -40 M 0 0 L ${Math.cos(f / 4) * 30} ${Math.sin(f / 4) * 30}`} stroke={INK} strokeWidth={6} strokeLinecap="round" />
-        </g>
-        <g transform={`translate(850 ${400 + Math.abs(Math.sin(f / 6)) * -16}) rotate(8) scale(1.25)`}><Maleta color={K.turquesa} /></g>
+      <Panel x={50} y={420} w={980} h={600} bg={K.morado} rayos={[K.morado, '#6634A3']} rayosC={['50%', '30%']} delay={0}>
+        <HojaCalendario x={150} y={150} mes="DICIEMBRE" dia="24" color={K.violeta} rot={-6} delay={4}>
+          <g transform="translate(70 -10) rotate(12)">
+            <Regalo s={0.55} />
+          </g>
+        </HojaCalendario>
+        <HojaCalendario x={812} y={150} mes="ENERO" dia="15" color={K.coral} rot={6} delay={10}>
+          <ellipse cx={0} cy={28} rx={78} ry={60} fill="none" stroke="#E63946" strokeWidth={7} strokeDasharray={420} strokeDashoffset={420 * (1 - tramo(f, inicio + DIAS.length * cada, inicio + DIAS.length * cada + 16))} />
+        </HojaCalendario>
+        {/* dashed arrow from the gift day to the trip day */}
+        <path d="M 270 150 Q 481 60 690 150" fill="none" stroke={K.oroClaro} strokeWidth={8} strokeDasharray="18 14" strokeLinecap="round" />
+        <path d="M 668 128 L 694 152 L 662 166" fill="none" stroke={K.oroClaro} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        {DIAS.map((c, i) => {
+          const col = i % 11;
+          const fila = Math.floor(i / 11);
+          const x = x0 + col * (celda + gap);
+          const y = 345 + fila * (celda + 34);
+          const ok = i < hechos;
+          const ultimo = i === DIAS.length - 1;
+          const p = pop(f, 14 + i, 10);
+          return (
+            <g key={i} transform={`translate(${x + celda / 2} ${y + celda / 2}) scale(${p})`}>
+              <rect x={-celda / 2} y={-celda / 2} width={celda} height={celda} rx={10} fill={ultimo ? K.coral : c.mes === 'dic' ? K.lavanda : '#FFE29A'} stroke={INK} strokeWidth={5} />
+              <text x={0} y={-celda / 2 + 20} textAnchor="middle" fontFamily={F.globo} fontWeight={700} fontSize={16} fill={INK}>
+                {c.mes === 'dic' ? 'DIC' : 'ENE'}
+              </text>
+              <text x={0} y={22} textAnchor="middle" fontFamily={F.sfx} fontSize={42} fill={INK}>
+                {c.d}
+              </text>
+              {ok && !ultimo && (
+                <g transform="translate(29 29) scale(0.8)">
+                  <circle r={14} fill={K.turquesa} stroke={INK} strokeWidth={3} />
+                  <path d="M -7 0 L -2 6 L 8 -6" fill="none" stroke="white" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+              )}
+              {ultimo && ok && <Corazon x={24} y={-26} s={0.7} fill="#FF5E8E" />}
+            </g>
+          );
+        })}
       </Panel>
       <div
         style={{
           position: 'absolute',
           left: 540,
-          top: 728,
-          transform: `translate(-50%,-50%) rotate(-4deg)`,
+          top: 545,
+          transform: `translate(-50%,-50%) rotate(-3deg) scale(${1 + listo * 0.12})`,
           textAlign: 'center',
           fontFamily: F.sfx,
-          color: K.morado,
-          lineHeight: 0.86,
+          color: 'white',
+          WebkitTextStroke: `8px ${INK}`,
+          paintOrder: 'stroke fill',
+          textShadow: `6px 6px 0 ${INK}`,
+          lineHeight: 0.9,
+          whiteSpace: 'nowrap',
         }}
       >
-        <div style={{fontSize: 70, letterSpacing: 3}}>¡FALTAN</div>
-        <div style={{fontSize: 250, color: 'white', WebkitTextStroke: `12px ${INK}`, paintOrder: 'stroke fill', textShadow: `10px 10px 0 ${INK}`, transform: `scale(${1 + golpe * 0.08})`}}>{n}</div>
-        <div style={{fontSize: 70, letterSpacing: 3}}>DÍAS!</div>
+        <div style={{fontSize: 46, color: K.oroClaro}}>¡FALTAN</div>
+        <div style={{fontSize: 130}}>{hechos}</div>
+        <div style={{fontSize: 46, color: K.oroClaro}}>DÍAS!</div>
       </div>
-      <Sfx x={880} y={520} texto="¡TIC TAC!" size={72} delay={20} rot={10} />
       <Panel x={50} y={1050} w={980} h={280} bg={K.lila} dots="rgba(91,44,145,0.14)" delay={14} rot={-0.6}>
         <rect x={0} y={232} width={962} height={40} fill={K.violeta} />
         <Persona quien="abuela" x={200} y={250} s={0.48} brazoI={140 + Math.sin(f / 5) * 12} boca="abierta" seed={2} />
