@@ -776,7 +776,7 @@ const Gracias: React.FC = () => {
 };
 
 /* ---------- CUENTA REGRESIVA: days left until the trip ---------- */
-const DIAS_FALTAN = 34; // from 12 Dec 2026 to 15 Jan 2027
+const DIAS_FALTAN = 33; // from 13 Dec 2026 to 15 Jan 2027
 const Cuenta: React.FC = () => {
   const f = useCurrentFrame();
   const n = Math.round(interpolate(f, [8, 62], [DIAS_FALTAN + 31, DIAS_FALTAN], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)}));
