@@ -137,7 +137,7 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
     <g transform={`translate(${x} ${y - salto}) scale(${s * (ALTURA[quien] ?? 1)})`}>
       <g transform={`translate(0 ${bob})`}>
         {/* hair behind the head */}
-        {quien === 'abuela' && <circle cx={0} cy={hy - R * 1.02} r={R * 0.45} fill={L.hair} {...ln} />}
+        {quien === 'abuela' && dest && <circle cx={0} cy={hy - R * 1.02} r={R * 0.45} fill={L.hair} {...ln} />}
         {b === 'mama' && quien !== 'abuela' && (
           <path
             d={`M ${-R * 1.05} ${hy - R * 0.3} Q ${-R * 1.35} ${hy + R * 1.5} ${-R * 0.55} ${hy + R * 1.7} L ${R * 0.55} ${hy + R * 1.7} Q ${R * 1.35} ${hy + R * 1.5} ${R * 1.05} ${hy - R * 0.3} Q 0 ${hy - R * 1.6} ${-R * 1.05} ${hy - R * 0.3} Z`}
@@ -205,13 +205,6 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             strokeLinejoin="round"
           />
         )}
-        {quien === 'abuela' && !dest && (
-          <>
-            <path d={`M ${-D.hw * 0.5} ${hipY - 44} L ${D.hw * 0.5} ${hipY - 44} L ${D.hw * 0.62} ${hipY + 56} Q 0 ${hipY + 68} ${-D.hw * 0.62} ${hipY + 56} Z`} fill="#FFF8E7" {...ln} strokeWidth={5} />
-            <path d={`M ${-D.hw * 0.52} ${hipY - 44} L ${D.hw * 0.52} ${hipY - 44}`} stroke="#F7A1C4" strokeWidth={9} />
-            {[-18, 10].map((dx) => <circle key={dx} cx={dx} cy={hipY + 10} r={6} fill="#F7A1C4" stroke={INK} strokeWidth={3} />)}
-          </>
-        )}
         {quien === 'abuelo' && !dest && (
           <>
             <path d={`M ${D.sw / 2 - 14} ${shY + 6} L ${-D.hw * 0.45} ${hipY - 14}`} stroke={INK} strokeWidth={14} strokeLinecap="round" />
@@ -265,6 +258,18 @@ export const Persona: React.FC<PersonaProps> = ({quien, x, y, s = 1, brazoI = 8,
             <ellipse cx={0} cy={0} rx={R * 1.9} ry={R * 0.38} fill="#FFF1CF" {...ln} />
             <path d={`M ${-R * 0.95} 0 Q ${-R * 0.9} ${-R * 1.05} 0 ${-R * 1.05} Q ${R * 0.9} ${-R * 1.05} ${R * 0.95} 0 Z`} fill="#FFF1CF" {...ln} />
             <path d={`M ${-R * 0.93} ${-R * 0.22} Q 0 ${-R * 0.05} ${R * 0.93} ${-R * 0.22}`} stroke="#B04FD8" strokeWidth={R * 0.2} fill="none" />
+          </g>
+        )}
+        {quien === 'abuela' && !dest && (
+          /* straw work hat for the sun in the field, tied under the chin */
+          <g>
+            <path d={`M ${-R * 0.9} ${hy - R * 0.5} Q ${-R * 1.0} ${hy + R * 0.7} ${-R * 0.35} ${hy + R * 0.95} M ${R * 0.9} ${hy - R * 0.5} Q ${R * 1.0} ${hy + R * 0.7} ${R * 0.35} ${hy + R * 0.95}`} fill="none" stroke="#8C5A24" strokeWidth={4} />
+            <g transform={`translate(0 ${hy - R * 0.62}) rotate(4)`}>
+              <ellipse cx={0} cy={0} rx={R * 1.95} ry={R * 0.4} fill="#E8C878" {...ln} />
+              <path d={`M ${-R * 0.92} 0 Q ${-R * 0.88} ${-R * 1.0} 0 ${-R * 1.0} Q ${R * 0.88} ${-R * 1.0} ${R * 0.92} 0 Z`} fill="#E8C878" {...ln} />
+              <path d={`M ${-R * 1.6} ${R * 0.05} Q 0 ${R * 0.3} ${R * 1.6} ${R * 0.05}`} fill="none" stroke="#C9A24E" strokeWidth={4} />
+              <path d={`M ${-R * 0.9} ${-R * 0.22} Q 0 ${-R * 0.05} ${R * 0.9} ${-R * 0.22}`} stroke="#5B2C91" strokeWidth={R * 0.2} fill="none" />
+            </g>
           </g>
         )}
         {quien === 'abuelo' && (
