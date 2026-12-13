@@ -12,121 +12,184 @@
   @font-face { font-family: "Poppins"; src: url(fonts/Poppins-Bold.ttf); font-weight: 700; }
 
   :root {
-    --cream: #FBF5EC;
-    --cream-2: #F6EAD6;
+    --cream: #FBF3E4;
     --brown: #3A2414;
     --copper: #B8693A;
-    --amber: #D9A03A;
-    --green: #25A244;
+    --sun: #F6B73C;
+    --night: #2F5DA8;
+    --leaf: #7DB86A;
+    --rose: #E98A9B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; }
   body {
-    background: radial-gradient(ellipse at 50% 46%, #FFFDF8 0%, var(--cream) 55%, var(--cream-2) 100%);
+    background: var(--cream);
     color: var(--brown);
     font-family: "Poppins", sans-serif;
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
   }
-  .frame {
-    position: absolute; inset: 34px;
-    border: 3px solid var(--copper);
-    border-radius: 44px;
-    opacity: .55;
+
+  /* sunburst behind the logo */
+  .rays {
+    position: absolute; left: -460px; top: -560px; width: 2000px; height: 2000px;
+    background: repeating-conic-gradient(from 0deg, #F7E2BC 0deg 7.5deg, transparent 7.5deg 15deg);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 30%, transparent 62%);
+            mask-image: radial-gradient(circle at 50% 50%, #000 0 30%, transparent 62%);
   }
-  .frame::after {
-    content: ""; position: absolute; inset: 12px;
-    border: 1.5px solid var(--copper); border-radius: 34px;
+  .confetti { position: absolute; inset: 0; }
+  .confetti svg { position: absolute; }
+
+  .ribbon {
+    position: absolute; top: 132px; left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    background: var(--brown); color: var(--sun);
+    font-weight: 700; font-size: 46px; letter-spacing: 6px;
+    padding: 14px 44px 12px; border-radius: 999px;
+    box-shadow: 0 8px 0 var(--copper);
+    z-index: 5; white-space: nowrap;
   }
 
   .logo {
-    position: absolute; top: 92px; left: 50%; transform: translateX(-50%);
-    width: 330px;
+    position: absolute; top: 205px; left: 50%;
+    width: 620px; margin-left: -310px;
+    transform: rotate(-9deg);
+    filter: drop-shadow(0 22px 26px rgba(58,36,20,.35));
+    z-index: 3;
   }
 
-  .kicker {
-    position: absolute; top: 470px; width: 100%; text-align: center;
-    font-weight: 600; font-size: 38px; letter-spacing: 12px; text-transform: uppercase;
-    color: var(--copper);
+  .badge {
+    position: absolute; top: 545px; left: 715px; width: 320px; height: 320px;
+    transform: rotate(14deg); z-index: 6;
   }
-  .kicker .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); vertical-align: middle; margin: 0 22px 8px; }
+  .badge svg { position: absolute; inset: 0; width: 100%; height: 100%;
+    filter: drop-shadow(0 10px 0 rgba(58,36,20,.25)); }
+  .badge .txt { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; }
+  .badge .n { font-family: "Caladea", serif; font-weight: 700; font-size: 122px; line-height: .9; color: var(--brown); }
+  .badge .n small { font-size: 70px; }
+  .badge .d { font-weight: 700; font-size: 23px; letter-spacing: 1px; color: var(--brown); margin-top: 4px; }
 
-  .big {
-    position: absolute; top: 520px; width: 100%; text-align: center;
-    font-family: "Caladea", serif; font-weight: 700;
-    font-size: 330px; line-height: 1; color: var(--brown);
-    letter-spacing: -6px;
-  }
-  .big small { font-size: 150px; vertical-align: 120px; letter-spacing: 0; margin-left: 6px; }
-  .dcto {
-    position: absolute; top: 845px; width: 100%; text-align: center;
-    font-family: "Caladea", serif; font-weight: 700; font-style: italic;
-    font-size: 66px; color: var(--copper);
-  }
-  .que {
-    position: absolute; top: 935px; width: 100%; text-align: center;
-    font-weight: 500; font-size: 44px; line-height: 1.3;
-  }
-  .que b { font-weight: 700; }
+  .peek { position: absolute; mix-blend-mode: multiply; z-index: 4; }
+  .peek.a { width: 360px; left: -40px; top: 640px; transform: rotate(24deg); }
 
-  .pastries { position: absolute; top: 965px; left: 0; width: 100%; height: 470px; }
+  .title {
+    position: absolute; top: 905px; width: 100%; text-align: center;
+    font-family: "Caladea", serif; font-weight: 700; font-size: 126px; line-height: 1;
+    z-index: 5;
+  }
+  .title .h { color: var(--copper); font-style: italic; }
+  .wave { position: absolute; top: 1040px; left: 50%; width: 560px; margin-left: -280px; z-index: 5; }
+
+  .sub {
+    position: absolute; top: 1080px; width: 100%; text-align: center;
+    font-weight: 500; font-size: 42px; line-height: 1.3; z-index: 5;
+  }
+  .sub b { font-weight: 700; background: linear-gradient(transparent 58%, #F9D58A 58%); padding: 0 4px; margin: 0 -4px; }
+
+  .pastries { position: absolute; top: 1185px; left: 0; width: 100%; height: 330px; }
   .pastries img { position: absolute; mix-blend-mode: multiply; }
-  .p1 { width: 560px; left: 260px; top: 20px; z-index: 3; }
-  .p2 { width: 440px; left: -20px; top: -40px; transform: rotate(-14deg); }
-  .p3 { width: 440px; left: 660px; top: -40px; transform: rotate(12deg); }
-  .p4 { width: 400px; left: 10px; top: 150px; transform: rotate(8deg); }
-  .p5 { width: 400px; left: 670px; top: 150px; transform: rotate(-8deg); }
+  .q1 { width: 330px; left: 20px;  top: 0;    transform: rotate(-12deg); }
+  .q2 { width: 330px; left: 255px; top: 50px; transform: rotate(6deg); }
+  .q3 { width: 330px; left: 490px; top: 0;    transform: rotate(-6deg); }
+  .q4 { width: 330px; left: 730px; top: 40px; transform: rotate(14deg); }
 
-  .domicilio {
-    position: absolute; top: 1420px; left: 90px; right: 90px;
+  .delivery {
+    position: absolute; top: 1495px; left: 110px; right: 110px;
     background: var(--brown); color: var(--cream);
-    border-radius: 36px; padding: 30px 40px 32px;
-    text-align: center;
+    border-radius: 34px; padding: 26px 30px 28px; text-align: center;
+    transform: rotate(-2deg); z-index: 6;
+    box-shadow: 0 10px 0 var(--sun);
   }
-  .domicilio .t1 { font-family: "Caladea", serif; font-weight: 700; font-size: 64px; line-height: 1.05; }
-  .domicilio .t3 { font-family: "Caladea", serif; font-weight: 700; font-style: italic; font-size: 64px; line-height: 1.1; color: var(--amber); }
-  .domicilio .t1 span { color: var(--amber); }
-  
+  .delivery .t1 { font-family: "Caladea", serif; font-weight: 700; font-size: 58px; line-height: 1.05; }
+  .delivery .t2 { font-family: "Caladea", serif; font-weight: 700; font-style: italic; font-size: 62px; line-height: 1.1; color: var(--sun); }
 
   .wa {
-    position: absolute; top: 1665px; width: 100%;
-    display: flex; justify-content: center; align-items: center; gap: 22px;
-    font-weight: 700; font-size: 58px; letter-spacing: 1px;
+    position: absolute; top: 1712px; left: 50%; transform: translateX(-50%) rotate(1.5deg);
+    display: flex; align-items: center; gap: 20px;
+    background: #fff; border: 4px solid var(--brown); border-radius: 999px;
+    padding: 12px 40px 12px 16px; z-index: 6; white-space: nowrap;
   }
-  .wa svg { width: 66px; height: 66px; }
-  .wa-label {
-    position: absolute; top: 1622px; width: 100%; text-align: center;
-    font-size: 30px; font-weight: 500; color: var(--copper); letter-spacing: 2px;
-  }
+  .wa svg { width: 76px; height: 76px; }
+  .wa .l { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: var(--copper); line-height: 1; }
+  .wa .num { font-weight: 700; font-size: 56px; line-height: 1.05; }
 </style>
 </head>
 <body>
-  <div class="frame"></div>
+  <div class="rays"></div>
 
-  <img class="logo" src="img/logo-equinoccio.png" alt="Equinoccio Café Libro">
+  <div class="confetti" id="confetti"></div>
 
-  <div class="kicker">Solo por hoy<span class="dot"></span>Hojaldre</div>
-  <div class="big">20<small>%</small></div>
-  <div class="dcto">de descuento</div>
-  <div class="que">en <b>todos</b> nuestros productos de hojaldre</div>
+  <div class="ribbon">¡SOLO POR HOY!</div>
+
+  <img class="logo" src="img/logo-equinoccio-madera.png" alt="Equinoccio Café Libro">
+
+  <img class="peek a" src="img/croissant-chocolate.jpg" alt="">
+
+  <div class="badge">
+    <svg viewBox="0 0 200 200" id="burst"></svg>
+    <div class="txt"><div class="n">20<small>%</small></div><div class="d">DE DESCUENTO</div></div>
+  </div>
+
+  <div class="title">¡Día de <span class="h">hojaldre!</span></div>
+  <svg class="wave" viewBox="0 0 560 30"><path d="M5 15 Q 40 0 75 15 T 145 15 T 215 15 T 285 15 T 355 15 T 425 15 T 495 15 T 555 15" fill="none" stroke="#F6B73C" stroke-width="9" stroke-linecap="round"/></svg>
+
+  <div class="sub"><b>Todos</b> nuestros productos de hojaldre<br>con <b>20% de descuento</b></div>
 
   <div class="pastries">
-    <img class="p2" src="img/croissant-almendras.jpg" alt="">
-    <img class="p3" src="img/pan-chocolate.jpg" alt="">
-    <img class="p4" src="img/pastel.jpg" alt="">
-    <img class="p5" src="img/croissant-multicereal.jpg" alt="">
-    <img class="p1" src="img/croissant-chocolate.jpg" alt="">
+    <img class="q1" src="img/croissant-almendras.jpg" alt="">
+    <img class="q2" src="img/pastel.jpg" alt="">
+    <img class="q3" src="img/pan-chocolate.jpg" alt="">
+    <img class="q4" src="img/croissant-multicereal.jpg" alt="">
   </div>
 
-  <div class="domicilio">
+  <div class="delivery">
     <div class="t1">Te lo traemos a domicilio</div>
-    <div class="t3">sin ningún costo</div>
+    <div class="t2">sin ningún costo</div>
   </div>
 
-  <div class="wa-label">PIDE POR WHATSAPP</div>
   <div class="wa">
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25A244"/><path fill="#fff" d="M16 6.6a9.3 9.3 0 0 0-8 14.1l-1.3 4.7 4.8-1.3A9.3 9.3 0 1 0 16 6.6Zm0 17a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 16 23.6Zm4.2-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.4 10.6 10.6 0 0 0 4 3.6c1.5.6 2.1.7 2.8.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.2-.2-.2-.4-.4Z"/></svg>
-    <span>304 673 6241</span>
+    <div><div class="l">PIDE POR WHATSAPP</div><div class="num">310 292 2345</div></div>
   </div>
+
+<script>
+  // starburst badge
+  (function () {
+    const n = 22, R = 98, r = 84, pts = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = Math.PI * i / n, rad = i % 2 ? r : R;
+      pts.push((100 + rad * Math.cos(a)).toFixed(1) + ',' + (100 + rad * Math.sin(a)).toFixed(1));
+    }
+    document.getElementById('burst').innerHTML =
+      '<polygon points="' + pts.join(' ') + '" fill="#F6B73C" stroke="#3A2414" stroke-width="4" stroke-linejoin="round"/>' +
+      '<circle cx="100" cy="100" r="70" fill="none" stroke="#3A2414" stroke-width="2" stroke-dasharray="5 6"/>';
+  })();
+
+  // confetti in the colors of the seasons from the logo (fixed positions)
+  (function () {
+    const star = c => `<svg viewBox="0 0 20 20" width="S" height="S"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="${c}"/></svg>`;
+    const dot  = c => `<svg viewBox="0 0 20 20" width="S" height="S"><circle cx="10" cy="10" r="9" fill="${c}"/></svg>`;
+    const leaf = c => `<svg viewBox="0 0 20 20" width="S" height="S"><path d="M3 17C3 8 9 3 18 3c0 9-5 15-15 14z" fill="${c}"/></svg>`;
+    const sun  = c => `<svg viewBox="0 0 20 20" width="S" height="S"><circle cx="10" cy="10" r="4.5" fill="${c}"/><g stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2.1 2.1M14.3 14.3l2.1 2.1M3.6 16.4l2.1-2.1M14.3 5.7l2.1-2.1"/></g></svg>`;
+    const items = [
+      [star,'#2F5DA8',80,70,250],[sun,'#F6B73C',62,950,250],[leaf,'#7DB86A',58,70,520],
+      [dot,'#E98A9B',26,180,400],[star,'#F6B73C',44,900,470],[dot,'#2F5DA8',22,990,620],
+      [leaf,'#7DB86A',52,960,1010],[star,'#2F5DA8',40,60,1010],[dot,'#F6B73C',28,140,880],
+      [sun,'#F6B73C',56,40,1450],[star,'#E98A9B',40,1000,1430],[dot,'#7DB86A',24,995,1180],
+      [star,'#2F5DA8',36,60,1690],[leaf,'#7DB86A',48,985,1690],[dot,'#E98A9B',22,880,1830],
+      [dot,'#2F5DA8',20,210,1840],[star,'#F6B73C',34,520,1860],[dot,'#F6B73C',20,300,175],
+      [dot,'#7DB86A',18,790,190],[leaf,'#7DB86A',40,240,40],[star,'#E98A9B',34,820,60]
+    ];
+    const box = document.getElementById('confetti');
+    items.forEach(([f, c, s, x, y], i) => {
+      const w = document.createElement('div');
+      w.innerHTML = f(c).replace(/width="S" height="S"/, `width="${s}" height="${s}"`);
+      const el = w.firstChild;
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.transform = `rotate(${(i * 37) % 360}deg)`;
+      box.appendChild(el);
+    });
+  })();
+</script>
 </body>
 </html>
