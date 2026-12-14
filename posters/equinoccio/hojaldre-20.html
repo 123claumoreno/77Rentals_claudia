@@ -70,7 +70,11 @@
   .badge .d { font-weight: 700; font-size: 20px; line-height: 1.15; letter-spacing: .5px; color: var(--brown); margin-top: 4px; }
 
   .peek { position: absolute; mix-blend-mode: multiply; z-index: 4; }
-  .peek.a { width: 320px; left: -30px; top: 545px; transform: rotate(24deg); }
+  .torta { position: absolute; left: 18px; top: 505px; width: 300px; z-index: 5; transform: rotate(-6deg); }
+  .torta img { display: block; width: 100%; filter: drop-shadow(0 10px 12px rgba(58,36,20,.25)); }
+  .torta .tag { position: absolute; left: 34px; top: 206px; transform: rotate(4deg);
+    background: var(--leaf); color: #fff; font-weight: 700; font-size: 25px; letter-spacing: .5px;
+    padding: 6px 18px 5px; border-radius: 999px; white-space: nowrap; box-shadow: 0 5px 0 rgba(58,36,20,.25); }
 
   .title {
     position: absolute; top: 768px; width: 100%; text-align: center;
@@ -149,7 +153,10 @@
 
   <img class="logo" src="img/logo-equinoccio-madera.png" alt="Equinoccio Café Libro">
 
-  <img class="peek a" src="img/croissant-chocolate.jpg" alt="">
+  <div class="torta">
+    <img src="img/torta-zanahoria.svg" alt="Porción de torta de zanahoria">
+    <div class="tag">¡Torta de zanahoria!</div>
+  </div>
 
   <div class="badge">
     <svg viewBox="0 0 200 200" id="burst"></svg>
@@ -206,7 +213,7 @@
     const leaf = c => `<svg viewBox="0 0 20 20" width="S" height="S"><path d="M3 17C3 8 9 3 18 3c0 9-5 15-15 14z" fill="${c}"/></svg>`;
     const sun  = c => `<svg viewBox="0 0 20 20" width="S" height="S"><circle cx="10" cy="10" r="4.5" fill="${c}"/><g stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2.1 2.1M14.3 14.3l2.1 2.1M3.6 16.4l2.1-2.1M14.3 5.7l2.1-2.1"/></g></svg>`;
     const items = [
-      [star,'#2F5DA8',80,70,250],[sun,'#F6B73C',62,950,250],[leaf,'#7DB86A',58,70,520],
+      [star,'#2F5DA8',80,70,250],[sun,'#F6B73C',62,950,250],
       [dot,'#E98A9B',26,180,400],[star,'#F6B73C',44,900,470],[dot,'#2F5DA8',22,990,620],
       
       
