@@ -1,0 +1,828 @@
+[
+ {
+  "texto": "Papá, mamá: esta historia es para ustedes.",
+  "dicho": "Papá... mamá... esta historia es para ustedes.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 4.391,
+  "palabras": [
+   {
+    "w": "Papá...",
+    "s": 0,
+    "e": 1.12
+   },
+   {
+    "w": "mamá...",
+    "s": 1.173,
+    "e": 2.24
+   },
+   {
+    "w": "esta",
+    "s": 2.36,
+    "e": 2.48
+   },
+   {
+    "w": "historia",
+    "s": 2.56,
+    "e": 3.2
+   },
+   {
+    "w": "es",
+    "s": 3.28,
+    "e": 3.36
+   },
+   {
+    "w": "para",
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "w": "ustedes.",
+    "s": 3.6,
+    "e": 4.32
+   }
+  ]
+ },
+ {
+  "texto": "En el campo del Eje Cafetero, ustedes trabajaron toda la vida, de sol a sol.",
+  "dicho": "En el campo del Eje Cafetero, ustedes trabajaron toda la vida, de sol a sol.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 5.92,
+  "palabras": [
+   {
+    "w": "En",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "el",
+    "s": 0.24,
+    "e": 0.32
+   },
+   {
+    "w": "campo",
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "w": "del",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "w": "Eje",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "w": "Cafetero,",
+    "s": 1.08,
+    "e": 1.88
+   },
+   {
+    "w": "ustedes",
+    "s": 1.92,
+    "e": 2.32
+   },
+   {
+    "w": "trabajaron",
+    "s": 2.4,
+    "e": 3.2
+   },
+   {
+    "w": "toda",
+    "s": 3.28,
+    "e": 3.52
+   },
+   {
+    "w": "la",
+    "s": 3.56,
+    "e": 3.6
+   },
+   {
+    "w": "vida,",
+    "s": 3.68,
+    "e": 4.293
+   },
+   {
+    "w": "de",
+    "s": 4.347,
+    "e": 4.4
+   },
+   {
+    "w": "sol",
+    "s": 4.48,
+    "e": 4.8
+   },
+   {
+    "w": "a",
+    "s": 4.88,
+    "e": 4.96
+   },
+   {
+    "w": "sol.",
+    "s": 5.04,
+    "e": 5.92
+   }
+  ]
+ },
+ {
+  "texto": "Siempre pensaron en mí y, con mucho esfuerzo y amor, me dieron lo mejor.",
+  "dicho": "Siempre pensaron en mí y, con mucho esfuerzo y amor, me dieron lo mejor.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 5.097,
+  "palabras": [
+   {
+    "w": "Siempre",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "pensaron",
+    "s": 0.48,
+    "e": 0.96
+   },
+   {
+    "w": "en",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "w": "mí",
+    "s": 1.2,
+    "e": 1.36
+   },
+   {
+    "w": "y,",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "w": "con",
+    "s": 2,
+    "e": 2.08
+   },
+   {
+    "w": "mucho",
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "w": "esfuerzo",
+    "s": 2.6,
+    "e": 3.04
+   },
+   {
+    "w": "y",
+    "s": 3.08,
+    "e": 3.12
+   },
+   {
+    "w": "amor,",
+    "s": 3.2,
+    "e": 3.76
+   },
+   {
+    "w": "me",
+    "s": 3.84,
+    "e": 3.92
+   },
+   {
+    "w": "dieron",
+    "s": 3.96,
+    "e": 4.24
+   },
+   {
+    "w": "lo",
+    "s": 4.32,
+    "e": 4.4
+   },
+   {
+    "w": "mejor.",
+    "s": 4.48,
+    "e": 5.04
+   }
+  ]
+ },
+ {
+  "texto": "Hoy quiero devolverles un poquito de lo mucho que hicieron por mí.",
+  "dicho": "Y hoy... quiero devolverles un poquito de todo lo que hicieron por mí.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 4.861,
+  "palabras": [
+   {
+    "w": "Y",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "hoy...",
+    "s": 0.16,
+    "e": 0.96
+   },
+   {
+    "w": "quiero",
+    "s": 1.04,
+    "e": 1.2
+   },
+   {
+    "w": "devolverles",
+    "s": 1.28,
+    "e": 1.92
+   },
+   {
+    "w": "un",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "w": "poquito",
+    "s": 2.28,
+    "e": 2.72
+   },
+   {
+    "w": "de",
+    "s": 2.84,
+    "e": 2.96
+   },
+   {
+    "w": "todo",
+    "s": 3.04,
+    "e": 3.28
+   },
+   {
+    "w": "lo",
+    "s": 3.32,
+    "e": 3.36
+   },
+   {
+    "w": "que",
+    "s": 3.44,
+    "e": 3.493
+   },
+   {
+    "w": "hicieron",
+    "s": 3.547,
+    "e": 3.84
+   },
+   {
+    "w": "por",
+    "s": 3.92,
+    "e": 4.08
+   },
+   {
+    "w": "mí.",
+    "s": 4.12,
+    "e": 4.8
+   }
+  ]
+ },
+ {
+  "texto": "Por eso les reservé un hospedaje en Cartagena con vista al mar.",
+  "dicho": "Por eso les reservé un hospedaje en Cartagena con vista al mar.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 4.234,
+  "palabras": [
+   {
+    "w": "Por",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "eso",
+    "s": 0.28,
+    "e": 0.4
+   },
+   {
+    "w": "les",
+    "s": 0.48,
+    "e": 0.56
+   },
+   {
+    "w": "reservé",
+    "s": 0.64,
+    "e": 1.04
+   },
+   {
+    "w": "un",
+    "s": 1.08,
+    "e": 1.12
+   },
+   {
+    "w": "hospedaje",
+    "s": 1.2,
+    "e": 1.68
+   },
+   {
+    "w": "en",
+    "s": 1.72,
+    "e": 1.76
+   },
+   {
+    "w": "Cartagena",
+    "s": 1.84,
+    "e": 2.48
+   },
+   {
+    "w": "con",
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "w": "vista",
+    "s": 2.84,
+    "e": 3.12
+   },
+   {
+    "w": "al",
+    "s": 3.2,
+    "e": 3.36
+   },
+   {
+    "w": "mar.",
+    "s": 3.72,
+    "e": 4.16
+   }
+  ]
+ },
+ {
+  "texto": "Sí, leyeron bien: ¡nos vamos juntos a conocer el mar!",
+  "dicho": "Sí, sí, leyeron bien... ¡nos vamos juntos a conocer el mar!",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 4.94,
+  "palabras": [
+   {
+    "w": "Sí,",
+    "s": 0,
+    "e": 0.28
+   },
+   {
+    "w": "sí,",
+    "s": 0.32,
+    "e": 0.8
+   },
+   {
+    "w": "leyeron",
+    "s": 0.88,
+    "e": 1.36
+   },
+   {
+    "w": "bien...",
+    "s": 1.467,
+    "e": 2.16
+   },
+   {
+    "w": "¡nos",
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "w": "vamos",
+    "s": 2.44,
+    "e": 2.8
+   },
+   {
+    "w": "juntos",
+    "s": 2.88,
+    "e": 3.28
+   },
+   {
+    "w": "a",
+    "s": 3.36,
+    "e": 3.44
+   },
+   {
+    "w": "conocer",
+    "s": 3.52,
+    "e": 3.84
+   },
+   {
+    "w": "el",
+    "s": 3.92,
+    "e": 4
+   },
+   {
+    "w": "mar!",
+    "s": 4.08,
+    "e": 4.88
+   }
+  ]
+ },
+ {
+  "texto": "Su primer viaje ya tiene fecha: ¡faltan 22 días!",
+  "dicho": "Su primer viaje ya tiene fecha: ¡faltan veintidós días!",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 4.626,
+  "palabras": [
+   {
+    "w": "Su",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "primer",
+    "s": 0.32,
+    "e": 0.48
+   },
+   {
+    "w": "viaje",
+    "s": 0.56,
+    "e": 1.04
+   },
+   {
+    "w": "ya",
+    "s": 1.16,
+    "e": 1.28
+   },
+   {
+    "w": "tiene",
+    "s": 1.32,
+    "e": 1.52
+   },
+   {
+    "w": "fecha:",
+    "s": 1.6,
+    "e": 2.32
+   },
+   {
+    "w": "¡faltan",
+    "s": 2.36,
+    "e": 2.8
+   },
+   {
+    "w": "veintidós",
+    "s": 2.88,
+    "e": 3.44
+   },
+   {
+    "w": "días!",
+    "s": 3.6,
+    "e": 4.56
+   }
+  ]
+ },
+ {
+  "texto": "El 15 de enero, con las maletas listas, iremos de las montañas al mar Caribe.",
+  "dicho": "El quince de enero, con las maletas listas, iremos de las montañas al mar Caribe.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 5.76,
+  "palabras": [
+   {
+    "w": "El",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "w": "quince",
+    "s": 0.24,
+    "e": 0.56
+   },
+   {
+    "w": "de",
+    "s": 0.6,
+    "e": 0.64
+   },
+   {
+    "w": "enero,",
+    "s": 0.72,
+    "e": 1.333
+   },
+   {
+    "w": "con",
+    "s": 1.387,
+    "e": 1.44
+   },
+   {
+    "w": "las",
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "w": "maletas",
+    "s": 1.68,
+    "e": 2.08
+   },
+   {
+    "w": "listas,",
+    "s": 2.16,
+    "e": 2.92
+   },
+   {
+    "w": "iremos",
+    "s": 2.96,
+    "e": 3.28
+   },
+   {
+    "w": "de",
+    "s": 3.36,
+    "e": 3.4
+   },
+   {
+    "w": "las",
+    "s": 3.44,
+    "e": 3.6
+   },
+   {
+    "w": "montañas",
+    "s": 3.76,
+    "e": 4.32
+   },
+   {
+    "w": "al",
+    "s": 4.4,
+    "e": 4.56
+   },
+   {
+    "w": "mar",
+    "s": 4.68,
+    "e": 4.8
+   },
+   {
+    "w": "Caribe.",
+    "s": 4.92,
+    "e": 5.76
+   }
+  ]
+ },
+ {
+  "texto": "Allá nos espera nuestro hospedaje, con el mar justo frente a la ventana.",
+  "dicho": "Allá nos espera nuestro hospedaje, con el mar justo frente a la ventana.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 4.705,
+  "palabras": [
+   {
+    "w": "Allá",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "nos",
+    "s": 0.32,
+    "e": 0.4
+   },
+   {
+    "w": "espera",
+    "s": 0.6,
+    "e": 0.84
+   },
+   {
+    "w": "nuestro",
+    "s": 0.88,
+    "e": 1.2
+   },
+   {
+    "w": "hospedaje,",
+    "s": 1.28,
+    "e": 2.16
+   },
+   {
+    "w": "con",
+    "s": 2.24,
+    "e": 2.32
+   },
+   {
+    "w": "el",
+    "s": 2.36,
+    "e": 2.4
+   },
+   {
+    "w": "mar",
+    "s": 2.48,
+    "e": 2.8
+   },
+   {
+    "w": "justo",
+    "s": 2.96,
+    "e": 3.2
+   },
+   {
+    "w": "frente",
+    "s": 3.24,
+    "e": 3.44
+   },
+   {
+    "w": "a",
+    "s": 3.52,
+    "e": 3.547
+   },
+   {
+    "w": "la",
+    "s": 3.573,
+    "e": 3.6
+   },
+   {
+    "w": "ventana.",
+    "s": 3.68,
+    "e": 4.64
+   }
+  ]
+ },
+ {
+  "texto": "Juntos conocerán la costa colombiana, en el primero de los muchos viajes que haremos de aquí en adelante.",
+  "dicho": "Juntos conocerán la costa colombiana, en el primero de los muchos viajes que haremos de aquí en adelante.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 6.795,
+  "palabras": [
+   {
+    "w": "Juntos",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "conocerán",
+    "s": 0.48,
+    "e": 0.96
+   },
+   {
+    "w": "la",
+    "s": 1,
+    "e": 1.04
+   },
+   {
+    "w": "costa",
+    "s": 1.2,
+    "e": 1.48
+   },
+   {
+    "w": "colombiana,",
+    "s": 1.52,
+    "e": 2.48
+   },
+   {
+    "w": "en",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "w": "el",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "primero",
+    "s": 2.96,
+    "e": 3.28
+   },
+   {
+    "w": "de",
+    "s": 3.32,
+    "e": 3.36
+   },
+   {
+    "w": "los",
+    "s": 3.48,
+    "e": 3.6
+   },
+   {
+    "w": "muchos",
+    "s": 3.68,
+    "e": 4.08
+   },
+   {
+    "w": "viajes",
+    "s": 4.16,
+    "e": 4.48
+   },
+   {
+    "w": "que",
+    "s": 4.56,
+    "e": 4.6
+   },
+   {
+    "w": "haremos",
+    "s": 4.64,
+    "e": 5.04
+   },
+   {
+    "w": "de",
+    "s": 5.08,
+    "e": 5.12
+   },
+   {
+    "w": "aquí",
+    "s": 5.2,
+    "e": 5.4
+   },
+   {
+    "w": "en",
+    "s": 5.44,
+    "e": 5.52
+   },
+   {
+    "w": "adelante.",
+    "s": 5.6,
+    "e": 6.72
+   }
+  ]
+ },
+ {
+  "texto": "Gracias por tanto, papá y mamá. Este viaje es para ustedes.",
+  "dicho": "Gracias por tanto, papá y mamá. Este viaje... es para ustedes.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 5.175,
+  "palabras": [
+   {
+    "w": "Gracias",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "por",
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "w": "tanto,",
+    "s": 0.72,
+    "e": 1.28
+   },
+   {
+    "w": "papá",
+    "s": 1.32,
+    "e": 1.68
+   },
+   {
+    "w": "y",
+    "s": 1.76,
+    "e": 1.84
+   },
+   {
+    "w": "mamá.",
+    "s": 1.88,
+    "e": 2.52
+   },
+   {
+    "w": "Este",
+    "s": 2.8,
+    "e": 3.04
+   },
+   {
+    "w": "viaje...",
+    "s": 3.12,
+    "e": 4
+   },
+   {
+    "w": "es",
+    "s": 4.08,
+    "e": 4.16
+   },
+   {
+    "w": "para",
+    "s": 4.24,
+    "e": 4.32
+   },
+   {
+    "w": "ustedes.",
+    "s": 4.4,
+    "e": 5.12
+   }
+  ]
+ },
+ {
+  "texto": "Nos encanta ser parte de momentos como este.",
+  "dicho": "Nos encanta ser parte de momentos como este.",
+  "vozId": "LFPF8KKa6I80gVC8r51Z",
+  "dur": 3.12,
+  "palabras": [
+   {
+    "w": "Nos",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "encanta",
+    "s": 0.4,
+    "e": 0.88
+   },
+   {
+    "w": "ser",
+    "s": 1,
+    "e": 1.12
+   },
+   {
+    "w": "parte",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "w": "de",
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "w": "momentos",
+    "s": 1.8,
+    "e": 2.16
+   },
+   {
+    "w": "como",
+    "s": 2.28,
+    "e": 2.4
+   },
+   {
+    "w": "este.",
+    "s": 2.6,
+    "e": 3.12
+   }
+  ]
+ }
+]

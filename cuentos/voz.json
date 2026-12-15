@@ -1,7 +1,7 @@
 {
   "voz": {
-    "nombre": "Nani",
-    "id": "ns0NIIHj91pPryigxWWq"
+    "nombre": "Lina",
+    "id": "LFPF8KKa6I80gVC8r51Z"
   },
   "modelo": "eleven_v4",
   "ajustes": {
@@ -9,6 +9,6 @@
     "similarity_boost": 0.75,
     "style": 0.3,
     "use_speaker_boost": true,
-    "speed": 1.0
+    "speed": 1
   }
 }

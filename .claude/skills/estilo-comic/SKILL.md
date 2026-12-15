@@ -35,6 +35,8 @@ Claudia sale como ella misma: `Persona quien="claudia"` (pelo rubio crespo, ropa
 ## Historia "Un regalo para papá y mamá" (Faisuly)
 `src/historias/regalo-faisuly.ts`, escenas en `src/estilos/comic/escenas-regalo.tsx`. Personajes nuevos en `Persona`: `abuelo` (canas, bigote, sombrero aguadeño, carriel), `abuela` (canas en moño, delantal), `faisuly` (pelo largo con flor), `esposo`. `joven` les pone el pelo oscuro (recuerdos). `cabecera: 'corazon'` en la historia cambia "PASO n" por un corazón.
 
+Voces: "cómo reservar" está narrado con Nani (ns0NIIHj91pPryigxWWq); "regalo-faisuly" con Lina (LFPF8KKa6I80gVC8r51Z), que es la que quedó en `voz.json`. Si vuelves a narrar el de cómo reservar, primero vuelve a poner a Nani en `voz.json` (`node scripts/voz.mjs agregar 4526ce7b03b42371179855036b1cef4552c12f149cd712b75b956603a0488ca8 ns0NIIHj91pPryigxWWq "Nani"`).
+
 ## Ropa y plataformas
 - `ropa="destino"` en `Persona` les pone ropa de vacaciones y sombreros (se usa desde el paso 9, ya en el destino).
 - El cierre muestra "Encuéntranos en" con los 6 logos de `brand/platforms/` (copiados en `public/img/plataformas/`) en un recuadro blanco, igual que la historia de Beneficios. Claudia lo prefiere así.
