@@ -1,7 +1,7 @@
 # Booking.com 2026: video de celebración
 
-- `booking-2026-lina.mp4`: video vertical 1080x1920 (20,5 s) para historias y reels.
-  Póster `posters/hospitalidad/hospitalidad-es.html` + voz "Lina alegre" (ElevenLabs) + música suave.
+- `booking-2026.mp4`: video vertical 1080x1920 (19,6 s) para historias y reels. Se rehace con `bash render.sh`.
+  Póster `posters/hospitalidad/hospitalidad-es.html` + voz "Lina Botero" (ElevenLabs, guardada en `voz-lina-botero.mp3`) + música suave.
 - `musica.py`: compone la música de fondo (original, hecha con código, sin derechos de terceros).
   `python3 musica.py musica.wav 20.5`
 - `fondo.html`: el fondo con confeti y el póster centrado.
