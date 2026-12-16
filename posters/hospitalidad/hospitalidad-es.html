@@ -2,14 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Hospitalidad 77Rentals</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<title>Celebramos 2026 77Rentals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
 <style>
   :root {
     --purple: #341D63; --purple-dark: #251547; --purple-light: #F1EEF6; --purple-logo: #3B2055;
     --gold: #CBA54D; --gold-light: #E0C585; --white: #FFFFFF; --muted: #6F677E; --border: #DFDCE5;
+    /* festive accents, only for confetti and small highlights */
+    --pink: #E8559B; --teal: #2EC4B6; --coral: #FF8A5B; --lilac: #B79CFF;
     --font-heading: 'Fraunces', Georgia, serif; --font-body: 'General Sans', system-ui, sans-serif;
+    --font-script: 'Great Vibes', 'Brush Script MT', cursive;
   }
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,114 +20,130 @@
 
   .poster { position: relative; width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column;
     background:
-      radial-gradient(120mm 90mm at 100% 0%, rgba(203,165,77,.35), transparent 70%),
-      radial-gradient(140mm 110mm at 0% 55%, rgba(122,78,190,.55), transparent 70%),
-      radial-gradient(120mm 100mm at 100% 100%, rgba(224,197,133,.28), transparent 70%),
-      linear-gradient(165deg, #4A2A78 0%, var(--purple) 45%, var(--purple-dark) 100%); }
+      radial-gradient(110mm 80mm at 100% 0%, rgba(232,85,155,.45), transparent 70%),
+      radial-gradient(110mm 90mm at 0% 8%, rgba(203,165,77,.40), transparent 70%),
+      radial-gradient(130mm 110mm at 0% 62%, rgba(46,196,182,.28), transparent 70%),
+      radial-gradient(120mm 100mm at 100% 70%, rgba(183,156,255,.35), transparent 70%),
+      radial-gradient(120mm 90mm at 60% 105%, rgba(255,138,91,.35), transparent 70%),
+      linear-gradient(170deg, #4A2A78 0%, var(--purple) 45%, var(--purple-dark) 100%); }
 
-  /* decorative arches and dots */
-  .deco { position: absolute; inset: 0; pointer-events: none; }
-  .arch { position: absolute; border: .5mm solid rgba(224,197,133,.55); border-bottom: 0; border-radius: 999px 999px 0 0; }
-  .a1 { width: 52mm; height: 62mm; right: -22mm; top: 6mm; }
-  .a2 { width: 38mm; height: 50mm; right: -15mm; top: 18mm; border-color: rgba(224,197,133,.3); }
-  .a3 { width: 44mm; height: 34mm; left: -22mm; bottom: 0; border-color: rgba(255,255,255,.14); }
-  .dot { position: absolute; border-radius: 50%; }
-  .d1 { width: 34mm; height: 34mm; left: -12mm; top: -10mm; background: rgba(203,165,77,.9); }
-  .d2 { width: 9mm; height: 9mm; left: 26mm; top: 20mm; background: var(--gold-light); }
-  .d3 { width: 4mm; height: 4mm; right: 46mm; top: 30mm; background: rgba(255,255,255,.7); }
-  .d4 { width: 46mm; height: 46mm; right: -16mm; bottom: -16mm; background: rgba(203,165,77,.22); }
+  #confetti { position: absolute; inset: 0; pointer-events: none; }
+  #confetti i { position: absolute; display: block; }
 
-  .content { position: relative; flex: 1; display: flex; flex-direction: column; padding: 14mm 17mm 0; }
+  .content { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; padding: 9mm 14mm 0; text-align: center; }
 
-  .logo { align-self: center; background: var(--purple-logo); border-radius: 5mm; overflow: hidden; box-shadow: 0 3mm 9mm rgba(0,0,0,.3), 0 0 0 .5mm rgba(224,197,133,.5); }
-  .logo img { height: 27mm; display: block; }
+  .top { display: flex; align-items: center; justify-content: center; gap: 7mm; }
+  .logo { background: var(--purple-logo); border-radius: 5mm; overflow: hidden; box-shadow: 0 3mm 9mm rgba(0,0,0,.3), 0 0 0 .6mm var(--gold-light); }
+  .logo img { height: 22mm; display: block; }
+  .badge { width: 27mm; height: 27mm; border-radius: 50%; background: conic-gradient(from 0deg, var(--gold), var(--gold-light), var(--gold), var(--gold-light), var(--gold));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--purple-dark); transform: rotate(-10deg);
+    box-shadow: 0 0 0 1.2mm rgba(255,255,255,.9), 0 3mm 8mm rgba(0,0,0,.35); }
+  .badge small { font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .badge b { font-family: var(--font-heading); font-weight: 600; font-size: 24pt; line-height: 1; }
 
-  .kicker { margin-top: 8mm; text-align: center; font-size: 10pt; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-light); }
-  h1 { margin-top: 3mm; text-align: center; font-family: var(--font-heading); font-weight: 400; font-optical-sizing: auto; font-size: 40pt; line-height: 1.04; }
-  h1 em { font-style: italic; color: var(--gold-light); }
-  .rule { display: flex; align-items: center; justify-content: center; gap: 3mm; margin: 5mm auto 0; }
-  .rule i { width: 18mm; height: .5mm; background: var(--gold); }
-  .rule b { width: 2.4mm; height: 2.4mm; background: var(--gold); transform: rotate(45deg); }
+  .script { margin-top: 3mm; font-family: var(--font-script); font-size: 48pt; line-height: 1; color: var(--gold-light); text-shadow: 0 1mm 4mm rgba(0,0,0,.3); }
+  h1 { font-family: var(--font-heading); font-weight: 600; font-size: 41pt; line-height: 1; margin-top: 0; letter-spacing: -.01em; white-space: nowrap; }
+  h1 span { background: linear-gradient(90deg, var(--gold-light), #FFD08A, var(--gold-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  .intro { margin: 6mm auto 0; max-width: 158mm; text-align: center; font-size: 12.5pt; line-height: 1.55; color: rgba(255,255,255,.92); }
+  .booking { margin-top: 5.5mm; background: var(--white); color: var(--purple); border-radius: 99px; padding: 3.5mm 8mm 3.5mm 6mm; display: inline-flex; align-items: center; gap: 4mm;
+    box-shadow: 0 0 0 1mm var(--pink), 0 0 0 2mm var(--gold-light), 0 4mm 10mm rgba(0,0,0,.3); }
+  .booking img { height: 7mm; display: block; }
+  .booking p { font-size: 15pt; font-weight: 600; line-height: 1.2; text-align: left; }
+
+  .intro { margin-top: 7mm; max-width: 182mm; font-size: 15.5pt; line-height: 1.5; color: rgba(255,255,255,.95); }
   .intro strong { color: var(--gold-light); font-weight: 600; }
 
-  .pillars { margin-top: 8mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-  .pillar { background: rgba(255,255,255,.08); border: .3mm solid rgba(224,197,133,.45); border-radius: 4mm; padding: 5mm 4mm; text-align: center; }
-  .pillar svg { width: 11mm; height: 11mm; display: block; margin: 0 auto 2.5mm; }
-  .pillar h3 { font-family: var(--font-heading); font-weight: 400; font-size: 15pt; line-height: 1.15; color: var(--white); }
-  .pillar p { margin-top: 1.5mm; font-size: 9.5pt; line-height: 1.4; color: rgba(255,255,255,.75); }
+  .pills { margin-top: 7mm; display: flex; gap: 4mm; justify-content: center; }
+  .pill { font-family: var(--font-heading); font-size: 19pt; padding: 2.5mm 7mm; border-radius: 99px; color: var(--white); box-shadow: 0 2mm 5mm rgba(0,0,0,.25); }
+  .p1 { background: linear-gradient(135deg, #E8559B, #B8336F); }
+  .p2 { background: linear-gradient(135deg, #2EC4B6, #168C82); }
+  .p3 { background: linear-gradient(135deg, #FF8A5B, #D9603A); }
 
-  .card { margin-top: 8mm; background: var(--white); color: var(--purple); border-radius: 5mm; padding: 7mm 9mm 7mm; position: relative; box-shadow: 0 4mm 12mm rgba(0,0,0,.28); }
-  .card::before { content: ""; position: absolute; left: 9mm; right: 9mm; top: 0; height: 1.3mm; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); border-radius: 0 0 1mm 1mm; }
-  .card h2 { font-family: var(--font-heading); font-weight: 400; font-size: 23pt; line-height: 1.12; }
-  .card h2 em { font-style: italic; }
-  .card p { margin-top: 2.5mm; font-size: 11.5pt; line-height: 1.5; color: #4B4360; }
-  .card p svg { width: 4.2mm; height: 4.2mm; vertical-align: -.7mm; }
-  .chips { margin-top: 4.5mm; display: flex; gap: 3mm; }
-  .chip { display: flex; align-items: center; gap: 2mm; background: var(--purple-light); border: .3mm solid var(--border); border-radius: 99px; padding: 1.8mm 4.5mm 1.8mm 2.2mm; font-size: 10.5pt; font-weight: 600; }
-  .chip span { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--purple); display: flex; align-items: center; justify-content: center; }
-  .chip svg { width: 4mm; height: 4mm; }
+  .card { margin-top: 9mm; width: 100%; background: var(--white); color: var(--purple); border-radius: 6mm; padding: 7mm 8mm; position: relative; box-shadow: 0 4mm 12mm rgba(0,0,0,.3); }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2mm; border-radius: 6mm 6mm 0 0;
+    background: linear-gradient(90deg, var(--pink), var(--coral), var(--gold), var(--teal), var(--lilac)); }
+  .card h2 { font-family: var(--font-heading); font-weight: 400; font-size: 29pt; line-height: 1.1; }
+  .card h2 em { font-style: italic; color: #8B3FA8; }
+  .card p { margin-top: 3mm; font-size: 15.5pt; line-height: 1.45; color: #3F3654; }
+  .card p svg { width: 5mm; height: 5mm; vertical-align: -.8mm; }
+  .chips { margin-top: 5mm; display: flex; gap: 3.5mm; justify-content: center; }
+  .chip { display: flex; align-items: center; gap: 2.5mm; border-radius: 99px; padding: 2mm 5mm 2mm 2.2mm; font-size: 14.5pt; font-weight: 600; }
+  .chip span { width: 8mm; height: 8mm; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .chip svg { width: 4.6mm; height: 4.6mm; }
+  .c1 { background: #FDE7F1; } .c1 span { background: var(--pink); }
+  .c2 { background: #FFEDE4; } .c2 span { background: var(--coral); }
+  .c3 { background: #DDF6F3; } .c3 span { background: #1FA89B; }
 
-  footer { position: relative; margin-top: auto; padding: 7mm 17mm 9mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
-  .cta { font-family: var(--font-heading); font-size: 21pt; line-height: 1.15; }
+  footer { position: relative; margin-top: auto; padding: 5mm 14mm 8mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
+  .cta { font-family: var(--font-heading); font-size: 25pt; line-height: 1.1; }
   .cta span { color: var(--gold-light); font-style: italic; }
-  .contact { margin-top: 2.5mm; font-size: 10.5pt; line-height: 1.55; color: rgba(255,255,255,.88); }
+  .contact { margin-top: 3mm; font-size: 13pt; line-height: 1.5; color: rgba(255,255,255,.92); }
   .contact b { color: var(--gold-light); font-weight: 600; }
-  .qr { background: var(--white); padding: 2.5mm; border-radius: 3mm; flex: none; text-align: center; box-shadow: 0 0 0 .6mm var(--gold); }
+  .qr { background: var(--white); padding: 2.5mm; border-radius: 3mm; flex: none; text-align: center; box-shadow: 0 0 0 .8mm var(--gold), 0 0 0 1.8mm var(--pink); }
   .qr img { width: 25mm; height: 25mm; display: block; }
-  .qr small { display: block; color: var(--purple); font-size: 7.5pt; font-weight: 600; margin-top: 1.3mm; letter-spacing: .06em; }
+  .qr small { display: block; color: var(--purple); font-size: 8pt; font-weight: 700; margin-top: 1.3mm; letter-spacing: .06em; }
 </style>
 </head>
 <body>
 <div class="poster">
-  <div class="deco">
-    <div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div>
-    <div class="arch a1"></div><div class="arch a2"></div>
-  </div>
+  <div id="confetti"></div>
 
   <div class="content">
-    <div class="logo"><img src="../../brand/logos/logo77.jpeg" alt="77Rentals"></div>
+    <div class="top">
+      <div class="logo"><img src="../../brand/logos/logo77.jpeg" alt="77Rentals"></div>
+      <div class="badge"><small>Gracias</small><b>2026</b></div>
+    </div>
 
-    <div class="kicker">Lo que nos distingue</div>
-    <h1>Hospitalidad con<br><em>calidez humana</em></h1>
-    <div class="rule"><i></i><b></b><i></i></div>
+    <div class="script">¡Estamos de fiesta!</div>
+    <h1>Cerramos <span>2026</span> celebrando</h1>
+
+    <div class="booking">
+      <img src="../../brand/platforms/booking.svg" alt="Booking.com">
+      <p>nos felicitó por nuestro<br>buen trabajo este año</p>
+    </div>
 
     <p class="intro">En 77Rentals nos distinguimos por nuestra hospitalidad, la calidez humana y un servicio <strong>cercano, profesional y personalizado</strong>. Cuidamos cada detalle porque sabemos que detrás de cada estadía hay momentos por compartir, experiencias por vivir y recuerdos por construir.</p>
 
-    <div class="pillars">
-      <div class="pillar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#E0C585" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
-        <h3>Cercano</h3><p>Te acompañamos con calidez en cada momento.</p>
-      </div>
-      <div class="pillar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#E0C585" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
-        <h3>Profesional</h3><p>Cuidamos cada detalle de tu estadía.</p>
-      </div>
-      <div class="pillar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#E0C585" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/></svg>
-        <h3>Personalizado</h3><p>Una atención pensada para ti.</p>
-      </div>
+    <div class="pills">
+      <div class="pill p1">Cercano</div><div class="pill p2">Profesional</div><div class="pill p3">Personalizado</div>
     </div>
 
     <div class="card">
       <h2>Mucho más que <em>un alojamiento</em></h2>
       <p>Nuestro compromiso es brindar experiencias memorables a familias, parejas y amigos, haciendo de cada viaje una experiencia especial. <svg viewBox="0 0 24 24"><path fill="#8B5CF6" d="M12 21s-8.5-5.2-8.5-11.5A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21z"/></svg></p>
       <div class="chips">
-        <div class="chip"><span><svg viewBox="0 0 24 24" fill="none" stroke="#E0C585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5"/></svg></span>Familias</div>
-        <div class="chip"><span><svg viewBox="0 0 24 24" fill="none" stroke="#E0C585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.4A4 4 0 0 1 12 8.1a4 4 0 0 1 7 2.5C19 15.7 12 20 12 20z"/></svg></span>Parejas</div>
-        <div class="chip"><span><svg viewBox="0 0 24 24" fill="none" stroke="#E0C585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c.5-3.5 2.8-5.5 5.5-5.5S13.5 15.5 14 19M14.5 14c2.8-.6 5.6 1 6.5 5"/></svg></span>Amigos</div>
+        <div class="chip c1"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5"/></svg></span>Familias</div>
+        <div class="chip c2"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.4A4 4 0 0 1 12 8.1a4 4 0 0 1 7 2.5C19 15.7 12 20 12 20z"/></svg></span>Parejas</div>
+        <div class="chip c3"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c.5-3.5 2.8-5.5 5.5-5.5S13.5 15.5 14 19M14.5 14c2.8-.6 5.6 1 6.5 5"/></svg></span>Amigos</div>
       </div>
     </div>
   </div>
 
   <footer>
     <div>
-      <div class="cta">Tu próximo viaje,<br><span>a tu manera.</span></div>
-      <div class="contact"><b>Escríbenos por WhatsApp</b> +57 304 673 6241<br>77rentals.com · @co77rentals</div>
+      <div class="cta">¡Gracias por elegirnos!<br><span>Nos vemos en 2027.</span></div>
+      <div class="contact"><b>WhatsApp</b> +57 304 673 6241<br>77rentals.com · @co77rentals</div>
     </div>
     <div class="qr"><img src="qr-whatsapp.svg" alt="QR WhatsApp"><small>ESCRÍBENOS</small></div>
   </footer>
 </div>
+<script>
+  // Confetti in the margins and the top band only, so it never sits on text. Seeded so every render matches.
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const colors = ['#E8559B', '#2EC4B6', '#FF8A5B', '#B79CFF', '#CBA54D', '#E0C585', '#FFFFFF'];
+  const box = document.getElementById('confetti');
+  const zones = [ [0, 0, 210, 12], [0, 0, 40, 50], [170, 0, 40, 50], [0, 50, 11, 200], [199, 50, 11, 200] ];
+  for (let n = 0; n < 150; n++) {
+    const z = zones[n % zones.length];
+    const x = z[0] + r() * z[2], y = z[1] + r() * z[3], c = colors[Math.floor(r() * colors.length)];
+    const e = document.createElement('i'), kind = r();
+    if (kind < .45) { e.style.width = (1.2 + r() * 1.5) + 'mm'; e.style.height = (2.5 + r() * 3) + 'mm'; e.style.borderRadius = '.4mm'; }
+    else if (kind < .8) { const d = (1.2 + r() * 2) + 'mm'; e.style.width = d; e.style.height = d; e.style.borderRadius = '50%'; }
+    else { e.style.width = '4mm'; e.style.height = '4mm'; e.style.background = 'none'; e.style.border = '.7mm solid ' + c; e.style.borderRadius = '50% 50% 0 0'; e.style.borderBottom = '0'; }
+    if (kind < .8) e.style.background = c;
+    e.style.left = x + 'mm'; e.style.top = y + 'mm'; e.style.transform = 'rotate(' + Math.floor(r() * 360) + 'deg)'; e.style.opacity = .75 + r() * .25;
+    box.appendChild(e);
+  }
+</script>
 </body>
 </html>
