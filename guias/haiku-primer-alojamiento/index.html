@@ -4,86 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guía primer alojamiento · 77Rentals</title>
-<meta name="claude:search" content="Folleto de 12 páginas de 77Rentals para alguien que abre su primer alojamiento de rentas cortas en Airbnb o Booking: una casa para 6 personas en Curití, Santander. Explica cómo sacar el RNT, las obligaciones legales, cómo estudiar precios y la zona, la identidad y decoración, la dotación para clima cálido, las preguntas sobre el conjunto residencial, las fotos y cómo escribir el anuncio. En morado y dorado, con listas para chequear y espacios para llenar, como un cuadernillo imprimible.">
+<meta name="claude:search" content="Folleto de 12 páginas de 77Rentals para alguien que abre su primer alojamiento de rentas cortas en Airbnb o Booking: una casa para 6 personas en Curití, Santander. Explica cómo sacar el RNT, las obligaciones legales, cómo estudiar precios y la zona, la identidad y decoración, la dotación para clima cálido, las preguntas sobre el conjunto residencial, las fotos y cómo escribir el anuncio. Alegre y colorido, en morado uva con amarillo, rosado, azul y verde, con listas para chequear y espacios para llenar, como un cuadernillo imprimible.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'General Sans';src:url(fonts/gs-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'General Sans';src:url(fonts/gs-500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'General Sans';src:url(fonts/gs-600.woff2) format('woff2');font-weight:600;font-display:swap}
-:root{color-scheme:light dark;--p:#341D63;--pd:#251547;--pl:#F1EEF6;--logo:#3B2055;--g:#CBA54D;--gl:#E0C585;--m:#6F677E;--b:#DFDCE5;--desk:light-dark(#E7E2EF,#110920)}
+:root{color-scheme:light dark;--uva:#5b2a86;--ink:#241536;--m:#6b5a7e;--b:#e6dcf1;--sun:#ffc83d;--pink:#e2459b;--coral:#ff6b5b;--mint:#2fbf8f;--sky:#3a8dde;--lila:#8e5bd1;--desk:light-dark(#f3ecfb,#150d1f);--a:var(--uva)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--desk);color:var(--p);font:15.5px/1.5 'General Sans',system-ui,sans-serif;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-optical-sizing:auto;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,5.4vw,42px);margin:6px 0 10px}
-h3{font-size:21px;margin:0 0 8px}
+body{margin:0;background:var(--desk);color:var(--ink);font:15.5px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5.4vw,42px);margin:4px 0 10px;color:var(--uva)}
+h3{font-size:20px;font-weight:600;margin:0 0 8px;color:var(--uva)}
 p{margin:0 0 10px}
-b,strong{font-weight:600}
+b,strong{font-weight:800}
 img{max-width:100%;height:auto}
-a{color:var(--p);text-decoration-color:var(--g);text-underline-offset:3px}
-.kick{font:italic 400 19px Fraunces,Georgia,serif;color:#8a6a1f}
+a{color:var(--uva);font-weight:800;text-decoration-color:var(--a);text-decoration-thickness:2px;text-underline-offset:3px}
+.kick{font:700 27px Caveat,cursive;color:var(--a);display:block;line-height:1}
 .lead{color:var(--m);font-size:16.5px;max-width:62ch;margin-bottom:16px}
 .book{padding:24px 16px 48px;display:grid;gap:24px;justify-items:center}
-.page{background:#fff;color:var(--p);width:100%;max-width:820px;min-height:1100px;padding:56px 56px 64px;position:relative;box-shadow:0 10px 30px rgba(37,21,71,.12);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.page>.foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--m);border-top:1px solid var(--b)}
-.num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--p);color:var(--gl);font:400 22px Fraunces,Georgia,serif;margin-bottom:10px}
+.page{background:#fff;color:var(--ink);width:100%;max-width:820px;min-height:1100px;padding:56px 56px 64px;position:relative;box-shadow:0 10px 30px rgba(60,20,100,.14);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.page::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--a);opacity:.9;right:-70px;top:-80px;z-index:-1}
+.page::after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:var(--sun);right:96px;top:-34px;z-index:-1}
+.page:nth-child(3){--a:var(--pink)}.page:nth-child(4){--a:var(--sky)}.page:nth-child(5){--a:var(--mint)}.page:nth-child(6){--a:var(--coral)}.page:nth-child(7){--a:var(--lila)}.page:nth-child(8){--a:var(--pink)}.page:nth-child(9){--a:var(--sky)}.page:nth-child(10){--a:var(--coral)}.page:nth-child(11){--a:var(--mint)}
+.page:nth-child(6)::after,.page:nth-child(10)::after{background:var(--lila)}
+.page>.foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--m);border-top:2px dashed var(--b)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 26px}
-.card{background:var(--pl);border-radius:14px;padding:16px 18px}
-.card.d{background:var(--p);color:#fff}.card.d h3{color:var(--gl)}.card.d a{color:#fff}
-.note{border:1.5px solid var(--g);border-radius:14px;padding:12px 16px;font-size:14.5px;margin-top:14px}
-.note b{color:#8a6a1f}
-ul,ol{margin:0;padding-left:20px}li{margin:3px 0}
+.card{background:color-mix(in srgb,var(--a) 12%,#fff);border-radius:18px;padding:16px 18px}
+.card.d{background:var(--a);color:#fff}.card.d h3{color:#fff}.card.d a{color:#fff}
+.note{border-left:6px solid var(--sun);background:#fff8e1;border-radius:14px;padding:12px 16px;font-size:14.5px;margin-top:14px}
+.note b{color:#8a5a00}
+ul,ol{margin:0;padding-left:20px}li{margin:3px 0}li::marker{color:var(--a)}
 ul.ck{list-style:none;padding:0}
 ul.ck li{position:relative;padding-left:28px}
-ul.ck li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border:1.5px solid var(--p);border-radius:4px}
+ul.ck li::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border:2.5px solid var(--a);border-radius:6px}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;margin:0}
-.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--g);color:var(--pd);font:500 19px Fraunces,Georgia,serif;display:grid;place-items:center}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--a);color:#fff;font:700 19px Fredoka,sans-serif;display:grid;place-items:center}
 .fill{display:grid;gap:12px}
-.fill div{font-weight:500;font-size:14.5px}
-.fill div::after{content:"";display:block;height:26px;border-bottom:1.5px solid var(--b)}
-.fill div.two::after{height:52px;background:repeating-linear-gradient(transparent 0 25px,var(--b) 25px 26.5px)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;background:var(--p);color:#fff;padding:8px 10px}
-td{border-bottom:1px solid var(--b);height:34px;padding:4px 10px}
+.fill div{font-weight:700;font-size:14.5px}
+.fill div::after{content:"";display:block;height:26px;border-bottom:2px dotted color-mix(in srgb,var(--a) 55%,#fff)}
+.fill div.two::after{height:52px;border:0;background:repeating-linear-gradient(transparent 0 24px,color-mix(in srgb,var(--a) 45%,#fff) 24px 26px)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th{text-align:left;font-weight:800;background:var(--a);color:#fff;padding:8px 10px}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{border-bottom:2px dashed var(--b);height:34px;padding:4px 10px}
 .scroll{overflow-x:auto}
 .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
-.route div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;background:var(--pl);border-radius:14px;padding:12px 14px}
-.route b{font:400 30px Fraunces,Georgia,serif;color:var(--g);text-align:center}
+.route div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;background:color-mix(in srgb,var(--c) 13%,#fff);border-radius:18px;padding:12px 14px}
+.route b{font:700 24px Fredoka,sans-serif;color:#fff;background:var(--c);border-radius:14px;width:46px;height:46px;display:grid;place-items:center}
 .route strong{display:block;font-size:16px}.route span{font-size:14px;color:var(--m)}
-.route .phase{grid-column:1/-1;display:block;background:none;padding:6px 0 0;font:italic 18px Fraunces,Georgia,serif;color:#8a6a1f}
-.pill{display:inline-block;background:var(--gl);color:var(--pd);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
-.yes{color:#1d6b4a}.no{color:#9b2c3a}
+.route .phase{grid-column:1/-1;display:block;background:none;padding:6px 0 0;font:700 26px Caveat,cursive;color:var(--pink)}
+.route div:nth-of-type(1),.route div:nth-of-type(6){--c:var(--pink)}.route div:nth-of-type(2),.route div:nth-of-type(7){--c:var(--sky)}.route div:nth-of-type(3),.route div:nth-of-type(8){--c:var(--mint)}.route div:nth-of-type(4),.route div:nth-of-type(9){--c:var(--coral)}.route div:nth-of-type(5),.route div:nth-of-type(10){--c:var(--lila)}
+.yes{color:#16805b}.no{color:#c73a2c}
 /* Portada */
-.cover{background:var(--logo);color:#fff;padding:0}
+.cover{background:var(--uva);color:#fff;padding:0}
+.cover::before{background:var(--sun);width:260px;height:260px;right:-80px;top:-90px}
+.cover::after{background:var(--pink);width:120px;height:120px;right:150px;top:150px}
 .cover .top{padding:48px 56px 0;position:relative;z-index:1}
-.cover img.logo{width:190px;display:block}
-.cover h1{font-size:clamp(44px,8vw,72px);margin:36px 0 14px;max-width:11ch}
-.cover .sub{font-size:19px;max-width:34ch;opacity:.92}
-.cover .for{margin-top:22px;display:inline-block;border:1.5px solid var(--g);border-radius:99px;padding:6px 16px;color:var(--gl)}
+.cover img.logo{width:170px;display:block;border-radius:20px;box-shadow:0 8px 22px rgba(20,8,40,.35)}
+.cover .hand{font:700 34px Caveat,cursive;color:var(--sun);display:block;margin-top:30px}
+.cover h1{font-size:clamp(46px,8.4vw,74px);margin:2px 0 14px;max-width:11ch}
+.cover .sub{font-size:19px;max-width:34ch;font-weight:600}
+.cover .for{margin-top:20px;display:inline-block;background:var(--sun);color:#3a2600;font-weight:800;border-radius:99px;padding:6px 16px}
 .cover svg{display:block;width:100%;height:auto;margin-top:auto;flex:none}
-.cover .foot{border:0;color:#cfc4e3;padding:0 56px 30px;background:#2a1640}
-.back{background:var(--p);color:#fff}
-.back h2{color:#fff}.back .lead{color:#d9d1e8}.back a{color:var(--gl)}
-.back .card{background:rgba(255,255,255,.07)}
-.back .foot{color:#cfc4e3;border-color:rgba(255,255,255,.15)}
-.back img.logo{width:170px;border-radius:14px}
-.wa{display:inline-flex;align-items:center;min-height:48px;background:var(--g);color:var(--pd)!important;font-weight:600;border-radius:99px;padding:10px 24px;text-decoration:none;margin-top:8px}
-.src{font-size:13px;color:#cfc4e3}.src li{margin:2px 0}
+.cover .foot{border:0;color:#e9dcf7;padding:0 56px 30px;background:#3d1a5e}
+.back{background:var(--uva);color:#fff}
+.back::before{background:var(--sun)}.back::after{background:var(--pink)}
+.back h2,.back h3{color:#fff}.back .lead{color:#efe3fb}.back a{color:var(--sun)}
+.back .card{background:rgba(255,255,255,.12)}
+.back .foot{color:#e9dcf7;border-color:rgba(255,255,255,.25)}
+.back img.logo{width:160px;border-radius:20px}
+.wa{display:inline-flex;align-items:center;min-height:50px;background:var(--sun);color:#3a2600!important;font-weight:800;border-radius:99px;padding:10px 24px;text-decoration:none;margin-top:8px}
+.src{font-size:13px;color:#efe3fb}.src li{margin:2px 0}
 @media(max-width:640px){.page{padding:34px 20px 40px;min-height:0}.cover .top{padding:34px 20px 0}.cover .foot{padding:0 20px 24px}}
 @page{size:A4;margin:0}
 @media print{
- .cover h1{margin-top:28px}
- body{background:#fff;font-size:13.6px}
+ body{background:#fff;font-size:14.6px}
  .book{padding:0;gap:0;display:block}
  .page{width:210mm;height:297mm;min-height:0;max-width:none;box-shadow:none;border-radius:0;padding:15mm 15mm 12mm;break-after:page}
  .cover{padding:0}.cover .top{padding:16mm 15mm 0}.cover .foot{padding:0 15mm 10mm}
- h2{font-size:34px}h3{font-size:18.5px}.lead{font-size:14.5px}.note{font-size:13px}
- .fill div{font-size:13.2px}.fill div::after{height:24px}.fill div.two::after{height:48px;background:repeating-linear-gradient(transparent 0 23px,var(--b) 23px 24.5px)}
- td{height:30px}.route strong{font-size:14.5px}.route span{font-size:12.8px}.route div{padding:14px}.route b{font-size:24px}
- .cover h1{font-size:62px}
+ h2{font-size:38px}h3{font-size:20px}.lead{font-size:15.4px}.note{font-size:13.8px}.kick{font-size:27px}
+ .fill div{font-size:14px}.fill div::after{height:24px}.fill div.two::after{height:48px;background:repeating-linear-gradient(transparent 0 22px,color-mix(in srgb,var(--a) 45%,#fff) 22px 24px)}
+ td{height:34px}.route strong{font-size:15.5px}.route span{font-size:13.6px}.route div{padding:13px}
+ .cover h1{font-size:64px}
 }
 </style>
 </head>
@@ -94,17 +98,17 @@ td{border-bottom:1px solid var(--b);height:34px;padding:4px 10px}
 <section class="page cover" id="portada">
   <div class="top">
     <img class="logo" src="logo77.jpeg" alt="77Rentals" width="661" height="475">
-    <h1>Tu primer alojamiento en Curití</h1>
+    <span class="hand">¡Arranquemos!</span><h1>Tu primer alojamiento en Curití</h1>
     <p class="sub">Todo lo que necesitas antes de publicar tu casa en Airbnb o Booking: papeles, precios, dotación, fotos y anuncio.</p>
     <span class="for">Guía para Haiku · Casa para 6 personas · Curití, Santander</span>
   </div>
   <svg viewBox="0 0 820 430" aria-hidden="true">
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2055"/><stop offset="1" stop-color="#5a3a7a"/></linearGradient></defs>
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2a86"/><stop offset="1" stop-color="#8e5bd1"/></linearGradient></defs>
     <rect width="820" height="430" fill="url(#sky)"/>
-    <circle cx="640" cy="120" r="62" fill="#E0C585"/>
-    <path d="M0 250 C120 170 220 190 320 220 C430 150 560 140 820 210 V430 H0Z" fill="#4d3070"/>
-    <path d="M0 300 C160 240 300 270 420 280 C560 230 680 250 820 270 V430 H0Z" fill="#5e3d86"/>
-    <path d="M0 360 C200 320 520 330 820 345 V430 H0Z" fill="#2a1640"/>
+    <circle cx="640" cy="120" r="62" fill="#ffc83d"/>
+    <path d="M0 250 C120 170 220 190 320 220 C430 150 560 140 820 210 V430 H0Z" fill="#7a44b0"/>
+    <path d="M0 300 C160 240 300 270 420 280 C560 230 680 250 820 270 V430 H0Z" fill="#a066d6"/>
+    <path d="M0 360 C200 320 520 330 820 345 V430 H0Z" fill="#3d1a5e"/>
     <!-- casa -->
     <g transform="translate(250 205)">
       <rect x="10" y="78" width="300" height="110" fill="#f4ece0"/>
@@ -112,18 +116,18 @@ td{border-bottom:1px solid var(--b);height:34px;padding:4px 10px}
       <path d="M-14 84 L160 6 L334 84Z" fill="#b5573a"/>
       <path d="M-14 84 L160 6 L160 20 L8 84Z" fill="#cf6a49"/>
       <path d="M0 84 H320" stroke="#8a3f2a" stroke-width="6"/>
-      <rect x="132" y="112" width="56" height="76" rx="26" fill="#341D63"/>
-      <rect x="40" y="110" width="58" height="44" fill="#341D63"/><path d="M69 110 V154 M40 132 H98" stroke="#CBA54D" stroke-width="3"/>
-      <rect x="222" y="110" width="58" height="44" fill="#341D63"/><path d="M251 110 V154 M222 132 H280" stroke="#CBA54D" stroke-width="3"/>
+      <rect x="132" y="112" width="56" height="76" rx="26" fill="#5b2a86"/>
+      <rect x="40" y="110" width="58" height="44" fill="#5b2a86"/><path d="M69 110 V154 M40 132 H98" stroke="#ffc83d" stroke-width="3"/>
+      <rect x="222" y="110" width="58" height="44" fill="#5b2a86"/><path d="M251 110 V154 M222 132 H280" stroke="#ffc83d" stroke-width="3"/>
       <rect x="40" y="154" width="58" height="8" fill="#b5573a"/><rect x="222" y="154" width="58" height="8" fill="#b5573a"/>
       <circle cx="54" cy="150" r="6" fill="#d9475f"/><circle cx="70" cy="149" r="6" fill="#e0a13a"/><circle cx="86" cy="150" r="6" fill="#d9475f"/>
       <circle cx="236" cy="150" r="6" fill="#e0a13a"/><circle cx="252" cy="149" r="6" fill="#d9475f"/><circle cx="268" cy="150" r="6" fill="#e0a13a"/>
     </g>
     <!-- fique / palma -->
-    <g fill="#7aa36b"><path d="M150 400 C140 330 110 300 80 290 C120 300 145 330 158 398Z"/><path d="M160 400 C165 320 190 280 225 268 C195 290 178 330 170 400Z"/><path d="M155 400 C150 340 150 300 160 250 C166 300 166 345 165 400Z"/></g>
-    <g fill="#6a925c"><path d="M660 405 C650 345 620 318 590 310 C630 318 655 348 668 403Z"/><path d="M670 405 C676 335 700 300 735 290 C705 310 688 345 680 405Z"/></g>
+    <g fill="#2fbf8f"><path d="M150 400 C140 330 110 300 80 290 C120 300 145 330 158 398Z"/><path d="M160 400 C165 320 190 280 225 268 C195 290 178 330 170 400Z"/><path d="M155 400 C150 340 150 300 160 250 C166 300 166 345 165 400Z"/></g>
+    <g fill="#25a57a"><path d="M660 405 C650 345 620 318 590 310 C630 318 655 348 668 403Z"/><path d="M670 405 C676 335 700 300 735 290 C705 310 688 345 680 405Z"/></g>
     <!-- piscina -->
-    <rect x="300" y="395" width="220" height="18" rx="9" fill="#6fb2c9"/>
+    <rect x="300" y="395" width="220" height="18" rx="9" fill="#3a8dde"/>
   </svg>
   <div class="foot"><span>77Rentals · 77rentals.com</span><span>Diciembre de 2026</span></div>
 </section>
@@ -402,8 +406,8 @@ td{border-bottom:1px solid var(--b);height:34px;padding:4px 10px}
   <p class="lead">Empieza por la página 9: pide el reglamento del conjunto. Con eso claro, sigue con el RUT y el RNT. Si quieres que revisemos tu anuncio, tus fotos o tus precios antes de publicar, escríbenos.</p>
   <a class="wa" href="https://wa.me/573046736241" target="_blank" rel="noopener">Escríbenos por WhatsApp · 304 673 6241</a>
   <div class="cols" style="margin-top:30px">
-    <div class="card"><h3 style="color:var(--gl)">Enlaces útiles</h3><ul style="padding-left:18px"><li>RNT: <a href="https://rnt.confecamaras.co" target="_blank" rel="noopener">rnt.confecamaras.co</a></li><li>TRA: <a href="https://tra.mincit.gov.co" target="_blank" rel="noopener">tra.mincit.gov.co</a></li><li>SIRE: <a href="https://www.migracioncolombia.gov.co" target="_blank" rel="noopener">migracioncolombia.gov.co</a></li><li>RUT: <a href="https://www.dian.gov.co" target="_blank" rel="noopener">dian.gov.co</a></li><li>77Rentals: <a href="https://77rentals.com" target="_blank" rel="noopener">77rentals.com</a></li></ul></div>
-    <div class="card"><h3 style="color:var(--gl)">Normas citadas</h3><ul class="src" style="padding-left:18px"><li>Ley 1558 de 2012, art. 34: autorización expresa en propiedad horizontal</li><li>Ley 2068 de 2020: RNT, TRA, póliza y plataformas digitales</li><li>Decreto 1836 de 2021: requisitos del RNT</li><li>Ley 1101 de 2006: contribución a FONTUR</li></ul></div>
+    <div class="card"><h3 style="color:var(--sun)">Enlaces útiles</h3><ul style="padding-left:18px"><li>RNT: <a href="https://rnt.confecamaras.co" target="_blank" rel="noopener">rnt.confecamaras.co</a></li><li>TRA: <a href="https://tra.mincit.gov.co" target="_blank" rel="noopener">tra.mincit.gov.co</a></li><li>SIRE: <a href="https://www.migracioncolombia.gov.co" target="_blank" rel="noopener">migracioncolombia.gov.co</a></li><li>RUT: <a href="https://www.dian.gov.co" target="_blank" rel="noopener">dian.gov.co</a></li><li>77Rentals: <a href="https://77rentals.com" target="_blank" rel="noopener">77rentals.com</a></li></ul></div>
+    <div class="card"><h3 style="color:var(--sun)">Normas citadas</h3><ul class="src" style="padding-left:18px"><li>Ley 1558 de 2012, art. 34: autorización expresa en propiedad horizontal</li><li>Ley 2068 de 2020: RNT, TRA, póliza y plataformas digitales</li><li>Decreto 1836 de 2021: requisitos del RNT</li><li>Ley 1101 de 2006: contribución a FONTUR</li></ul></div>
   </div>
   <p class="src" style="margin-top:24px">Información revisada en diciembre de 2026. Las normas de vivienda turística están cambiando: antes de cada trámite, confirma los requisitos con la Cámara de Comercio y con tu contador. Esta guía no reemplaza una asesoría legal o tributaria.</p>
   <div class="foot"><span>77Rentals · Cartagena, Santa Marta y Bogotá</span><span>12</span></div>
