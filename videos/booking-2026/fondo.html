@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;
+background:radial-gradient(700px 600px at 100% 0%,rgba(232,85,155,.5),transparent 70%),radial-gradient(700px 600px at 0% 10%,rgba(203,165,77,.45),transparent 70%),radial-gradient(800px 700px at 0% 80%,rgba(46,196,182,.3),transparent 70%),radial-gradient(800px 700px at 100% 95%,rgba(255,138,91,.4),transparent 70%),linear-gradient(170deg,#4A2A78,#341D63 50%,#251547)}
+img{position:absolute;left:50%;top:50%;width:960px;transform:translate(-50%,-50%);border-radius:28px;box-shadow:0 0 0 6px #E0C585,0 30px 80px rgba(0,0,0,.5)}
+i{position:absolute;display:block}
+</style></head><body><img src="../../posters/exports/hospitalidad-es.png"><script>
+let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;const c=['#E8559B','#2EC4B6','#FF8A5B','#B79CFF','#CBA54D','#E0C585','#FFFFFF'];
+for(let k=0;k<160;k++){const top=k%2?r()*230:1690+r()*230;const e=document.createElement('i');const w=8+r()*12,h=r()<.5?w:w*2.2;
+e.style.cssText=`left:${r()*1080}px;top:${top}px;width:${w}px;height:${h}px;background:${c[Math.floor(r()*7)]};border-radius:${h==w?'50%':'3px'};transform:rotate(${r()*360}deg);opacity:${.7+r()*.3}`;document.body.appendChild(e)}
+</script></body></html>
